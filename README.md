@@ -150,23 +150,24 @@ version increments reflecting both user-visible and operational impact.
 
 &nbsp;
 
-### 🔐 `static/pgp/` Directory Structure
+### 🔐 `src/lib/pgp/` Directory Structure
 
-This directory contains public PGP key files. Their corresponding QR code images are now loaded dynamically from `src/lib/img/qr`. A dynamic QR code import utility in `src/lib/images.js` allows these files to be imported directly from `#lib`.
+This directory contains public PGP key files. They are kept out of `static/` on purpose: a static file at the same URL would be served instead of the `/pgp/[key]` route, with the host's default `Content-Type`. Their corresponding QR code images are loaded dynamically from `src/lib/img/qr`. A dynamic QR code import utility in `src/lib/images.js` allows these files to be imported directly from `#lib`.
 
 ```bash
-static/
+src/lib/
 ├── pgp/
 │   ├── contact@s.neteng.pro.asc       # Public key for secure email
+│   ├── github@sl.neteng.cc.asc        # Public key (served by URL; not listed on the site)
 │   ├── security@s.neteng.pro.asc      # Public key for security contact
-│   ├── support@netwk.pro.asc          # Public key for general support
+│   └── support@netwk.pro.asc          # Public key for general support
 └── ...
 ```
 
-- `.asc` files are **excluded from service worker precaching** but served directly via the `/pgp/[key]` route.
+- `.asc` files are **excluded from service worker precaching** and served at `/pgp/<file name>` by the `/pgp/[key]` route.
 - QR code images—including WebP and PNG versions—are **served dynamically** from `src/lib/img/qr` using `<picture>` elements.
 - This route does **not use fallback rendering**; only explicitly defined files are available and expected to resolve.
-- A dynamic `[key]/+server.js` handler under `src/routes/pgp/` serves the `.asc` files with appropriate `Content-Type` and download headers.
+- The `[key]/+server.js` handler under `src/routes/pgp/` reads the `.asc` files from `src/lib/pgp/` and serves them with `Content-Type: application/pgp-keys`, `Content-Disposition: attachment`, `Access-Control-Allow-Origin: *`, and `Cache-Control: public, max-age=0, must-revalidate`. It sets `prerender = false`, so the build never writes the keys out as static files.
 
 &nbsp;
 

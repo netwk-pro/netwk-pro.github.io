@@ -15,7 +15,7 @@ This file is part of Network Pro.
 
   import { CONSTANTS } from '#lib';
 
-  const { COMPANY_INFO, LINKS } = CONSTANTS;
+  const { COMPANY_INFO } = CONSTANTS;
 
   // Default fallbacks (for missing or undefined props)
   const defaultTitle = 'Security, Networking, Privacy';

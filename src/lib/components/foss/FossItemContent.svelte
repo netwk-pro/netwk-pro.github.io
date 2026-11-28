@@ -15,7 +15,6 @@ This file is part of Network Pro.
 
   import { onMount } from 'svelte';
   import { sanitizeHtml } from '#lib/utils/purify.js';
-  import { obtainiumPng, obtainiumWbp } from '#lib';
 
   import { CONSTANTS } from '#lib';
 
@@ -108,7 +107,7 @@ This file is part of Network Pro.
     {/if}
 
     <!-- Other links -->
-    {#each fossItem.links as { label, href, imgAlt, downloadText, downloadHref }, i}
+    {#each fossItem.links as { label, href }}
       <div class="linksheet-entry">
         {#if label && href}
           <strong>{label}:</strong>

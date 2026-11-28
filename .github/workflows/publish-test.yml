@@ -11,13 +11,13 @@ on:
 
 # Allow one concurrent deployment
 concurrency:
-  group: 'build-and-publish'
-  cancel-in-progress: true
+  group: 'publish-test'
+  cancel-in-progress: false
 
 permissions:
   actions: read
   contents: read
-  packages: write
+  packages: read
 
 jobs:
   check-codeql:
@@ -57,26 +57,19 @@ jobs:
       - name: Run JSDoc lint check
         id: jsdoc_lint
         continue-on-error: true
-        run: |
-          output=$(npm run lint:jsdoc || true)
-          echo "$output" | tee jsdoc-lint-output.txt
-
-          count=$(echo "$output" | grep -cve '^\s*$')
-          echo "jsdoc_count=$count" >> "$GITHUB_OUTPUT"
+        shell: bash
+        run: npm run lint:jsdoc 2>&1 | tee jsdoc-lint-output.txt
 
       - name: PASS
-        if: ${{ steps.jsdoc_lint.outputs.jsdoc_count == 0 }}
+        if: ${{ steps.jsdoc_lint.outcome == 'success' }}
         run: echo "✅ JSDoc lint passed successfully!"
 
       - name: JSDoc violations detected (non-blocking)
-        if: ${{ steps.jsdoc_lint.outputs.jsdoc_count != 0 }}
-        run: |
-          echo "⚠️ JSDoc lint check failed with ${{ steps.jsdoc_lint.outputs.jsdoc_count }} violations (non-blocking)"
-          echo "--- JSDoc Violations ---"
-          cat jsdoc-lint-output.txt
+        if: ${{ steps.jsdoc_lint.outcome == 'failure' }}
+        run: echo "⚠️ ESLint check failed (non-blocking)"
 
       - name: Upload JSDoc results
-        if: ${{ steps.jsdoc_lint.outputs.jsdoc_count != 0 }}
+        if: ${{ steps.jsdoc_lint.outcome == 'failure' }}
         uses: actions/upload-artifact@v7
         with:
           name: jsdoc-lint-results
@@ -127,8 +120,7 @@ jobs:
         with:
           node-version: 26
           registry-url: https://registry.npmjs.org/
-          cache: npm
-          cache-dependency-path: package-lock.json
+          package-manager-cache: false
 
       - name: Show Node.js and npm versions
         run: |
@@ -136,15 +128,7 @@ jobs:
           echo "npm version: $(npm -v)"
 
       - name: Upgrade npm
-        run: npm install -g npm@12.2.3
-
-      - name: Install Node.js dependencies
-        run: npm ci
-
-      - name: Set up Git user
-        run: |
-          git config --global user.email "github@sl.neteng.cc"
-          git config --global user.name "SunDevil311"
+        run: npm install -g npm@12.2.3 --ignore-scripts
 
       - name: Verify version not already published
         run: |
@@ -152,13 +136,13 @@ jobs:
           PACKAGE_VERSION=$(node -p "require('./package.json').version")
           echo "Checking if $PACKAGE_NAME@$PACKAGE_VERSION is already published..."
 
-          npm view $PACKAGE_NAME@$PACKAGE_VERSION > /dev/null && {
+          npm view "$PACKAGE_NAME@$PACKAGE_VERSION" > /dev/null && {
             echo "❌ Version $PACKAGE_VERSION already exists on npm. Exiting..."
             exit 1
-          } || echo "✅ Version is new. Proceeding with publish."
+          } || echo "✅ Version is new. Proceeding with publish simulation."
 
       - name: Simulate publish package to npmjs
-        run: npm publish --dry-run
+        run: npm publish --access public --dry-run --ignore-scripts --loglevel=verbose
 
   publish-gpr:
     needs: build
@@ -184,8 +168,7 @@ jobs:
         with:
           node-version: 26
           registry-url: https://npm.pkg.github.com/
-          cache: npm
-          cache-dependency-path: package-lock.json
+          package-manager-cache: false
 
       - name: Show Node.js and npm versions
         run: |
@@ -193,19 +176,10 @@ jobs:
           echo "npm version: $(npm -v)"
 
       - name: Upgrade npm
-        run: npm install -g npm@12.2.3
-
-      - name: Install Node.js dependencies
-        run: npm ci
-
-      - name: Set up Git user
-        run: |
-          git config --global user.email "github@sl.neteng.cc"
-          git config --global user.name "SunDevil311"
+        run: npm install -g npm@12.2.3 --ignore-scripts
 
       - name: Update package name for GPR
-        run: |
-          sed -i 's/"name": "[^"]*"/"name": "@netwk-pro\/web"/' package.json
+        run: npm pkg set name="@netwk-pro/web"
 
       - name: Verify version not already published
         run: |
@@ -213,12 +187,16 @@ jobs:
           PACKAGE_VERSION=$(node -p "require('./package.json').version")
           echo "Checking if $PACKAGE_NAME@$PACKAGE_VERSION is already published..."
 
-          npm view $PACKAGE_NAME@$PACKAGE_VERSION > /dev/null && {
+          npm view "$PACKAGE_NAME@$PACKAGE_VERSION" > /dev/null && {
             echo "❌ Version $PACKAGE_VERSION already exists on npm. Exiting..."
             exit 1
-          } || echo "✅ Version is new. Proceeding with publish."
-
-      - name: Simulate publish package to GPR
-        run: npm publish --dry-run
+          } || echo "✅ Version is new. Proceeding with publish simulation."
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Simulate publish package to GPR
+        run: npm publish --dry-run --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+# cspell:ignore loglevel

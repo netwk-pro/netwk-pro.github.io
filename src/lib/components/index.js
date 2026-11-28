@@ -28,5 +28,4 @@ export { default as Logo } from './Logo.svelte';
 export { default as MetaTags } from './MetaTags.svelte';
 export { default as PWAInstallButton } from './PWAInstallButton.svelte';
 export { default as RedirectPage } from './RedirectPage.svelte';
-export { default as ServiceSummaryTable } from './ServiceSummaryTable.svelte';
 export { default as SocialMedia } from './SocialMedia.svelte';

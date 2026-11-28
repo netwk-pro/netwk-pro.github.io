@@ -32,6 +32,12 @@ This file is part of Network Pro.
   import '#lib/styles/global.min.css';
   import '#lib/styles/fa-global.css';
 
+  // TODO: Connect the analytics re-consent reminder to the UI. showReminder
+  // (src/lib/stores/posthog.js) is true when the stored consent is older than
+  // 6 months or has no timestamp, but no component reads shouldShowReminder,
+  // so the reminder is never shown. Outstanding consent-management defect;
+  // see "Known Issues" in CHANGELOG.md.
+  // eslint-disable-next-line no-unused-vars -- kept until the reminder is wired up
   $: shouldShowReminder = $showReminder;
 
   beforeNavigate((navigation) => {

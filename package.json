@@ -1,7 +1,7 @@
 {
   "name": "@networkpro/web",
   "private": false,
-  "version": "1.32.1",
+  "version": "1.32.2",
   "description": "This package powers the official web presence of Network Pro Strategies — a research- and infrastructure-focused technology initiative working across cybersecurity, digital systems, and privacy.",
   "keywords": [
     "advocacy",
@@ -17,18 +17,23 @@
     "sveltekit"
   ],
   "homepage": "https://netwk.pro",
-  "bugs": {
-    "url": "https://github.com/netwk-pro/netwk-pro.github.io/issues/new/choose"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/netwk-pro/netwk-pro.github.io.git"
   },
   "license": "CC-BY-4.0 OR GPL-3.0-or-later",
   "author": {
-    "name": "Scott Lopez",
+    "name": "Network Pro Strategies",
     "email": "github@sl.neteng.cc",
-    "url": "https://bio.netwk.pro"
+    "url": "https://netwk.pro"
+  },
+  "bugs": {
+    "url": "https://github.com/netwk-pro/netwk-pro.github.io/issues/new/choose"
+  },
+  "support": {
+    "email": "support@netwk.pro",
+    "issues": "https://github.com/netwk-pro/netwk-pro.github.io/issues",
+    "source": "https://github.com/netwk-pro/netwk-pro.github.io"
   },
   "type": "module",
   "imports": {
@@ -112,11 +117,11 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/svelte": "^5.4.2",
     "@vitest/coverage-v8": "5.1.2",
-    "autoprefixer": "^10.7.0",
+    "autoprefixer": "^10.7.1",
     "browserslist": "^4.29.6",
-    "eslint": "10.15.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-jsdoc": "^65.5.5",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-jsdoc": "^65.6.0",
     "eslint-plugin-svelte": "^3.24.1",
     "globals": "^17.14.0",
     "globby": "^16.2.4",
@@ -125,7 +130,7 @@
     "markdownlint-cli2": "0.24.2",
     "npm-run-all": "^4.1.5",
     "playwright": "^1.65.1",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.34",
     "postcss-html": "^2.0.1",
     "prettier": "3.10.1",
     "prettier-plugin-svelte": "^4.2.0",
@@ -135,9 +140,9 @@
     "stylelint-config-recommended": "^19.1.0",
     "stylelint-order": "^9.0.0",
     "svelte-check": "^4.7.8",
-    "svelte-eslint-parser": "^1.12.0",
+    "svelte-eslint-parser": "^1.13.0",
     "typescript": "6.0.3",
-    "vite": "^8.3.8",
+    "vite": "^8.4.0",
     "vite-plugin-devtools-json": "^1.1.2",
     "vite-plugin-lightningcss": "^0.0.5",
     "vitest": "5.1.2"

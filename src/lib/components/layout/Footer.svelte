@@ -11,7 +11,7 @@ This file is part of Network Pro.
   import { bySvg, ccSvg } from '#lib';
   import { CONSTANTS } from '#lib';
 
-  const { COMPANY_INFO, CONTACT, PAGE, NAV } = CONSTANTS;
+  const { COMPANY_INFO, PAGE } = CONSTANTS;
 
   // Dynamic links for licensing and trademark
   const ccbyLink = resolve('/legal#cc-by');

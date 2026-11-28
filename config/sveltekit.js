@@ -27,7 +27,7 @@ import { createCsp } from './csp.js';
  *
  * Configures preprocessing, Vercel deployment, application paths, manual
  * service worker registration, environment-specific Content Security Policy,
- * prerender error handling, and supported Svelte file extensions.
+ * and supported Svelte file extensions.
  *
  * @param {BuildEnvironment} environment - The resolved deployment environment
  *   and associated flags.
@@ -65,38 +65,6 @@ export function createSvelteKitConfig(environment) {
     // version checks (e.g. on window focus) still run.
     version: {
       pollInterval: 0,
-    },
-
-    prerender: {
-      /**
-       * Handle HTTP errors encountered during prerendering.
-       *
-       * Logs warnings for explicitly permitted error paths and terminates
-       * the build when an unexpected HTTP error occurs.
-       *
-       * @param {object} details - Details of the prerender HTTP error.
-       * @param {string} details.path - The path that produced the HTTP error.
-       * @param {string} details.message - The associated HTTP error message.
-       * @returns {void}
-       * @throws {Error} If the path is not included in the warning list.
-       */
-      handleHttpError: ({ path, message }) => {
-        /**
-         * Paths for which prerender errors are logged without failing
-         * the build.
-         *
-         * @type {string[]}
-         */
-        const warnList = ['/...404'];
-
-        if (warnList.includes(path)) {
-          console.warn(`Prerender error at path: ${path}, message: ${message}`);
-          return;
-        }
-
-        // Otherwise, fail the build
-        throw new Error(message);
-      },
     },
 
     // File extensions for Svelte only

@@ -10,7 +10,7 @@ This file is part of Network Pro.
   import { resolve } from '$app/paths';
   import { CONSTANTS } from '#lib';
 
-  const { COMPANY_INFO, CONTACT, LINKS, PAGE, NAV } = CONSTANTS;
+  const { COMPANY_INFO, LINKS, PAGE } = CONSTANTS;
 
   /**
    * URL to the FOSS Spotlight page, using the base path

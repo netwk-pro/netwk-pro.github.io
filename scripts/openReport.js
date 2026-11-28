@@ -9,57 +9,82 @@ This file is part of Network Pro.
 /**
  * @file openReport.js
  * @description Opens the HTML code coverage report for a specified target (client or server).
- * Handles platform-specific commands to launch the report in the default browser.
+ * The target is validated against an allowlist, and the platform opener is
+ * spawned without a shell so CLI input is never interpreted as shell syntax.
  *
  * @module scripts/
  * @author Scott Lopez
- * @updated 2025-06-09
+ * @updated 2026-11-27
  */
 
-import { exec } from 'child_process';
-import { dirname, join } from 'path';
-import { fileURLToPath } from 'url';
+import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // ESM replacement for __dirname
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-// Read the CLI argument: "client" or "server"
+/** Report targets accepted on the CLI. Validated before any path is built. */
+const ALLOWED_TARGETS = new Set(['client', 'server']);
+
 const target = process.argv[2];
 
-if (!target) {
+if (!ALLOWED_TARGETS.has(target)) {
   console.error("❌ Please specify 'client' or 'server'");
   process.exit(1);
 }
 
-// Resolve the full path to the HTML report
-const filePath = join(__dirname, `../reports/${target}/coverage/index.html`);
+// Path is built only from the validated target and fixed segments
+const filePath = join(
+  __dirname,
+  '..',
+  'reports',
+  target,
+  'coverage',
+  'index.html',
+);
 
-/**
- * Platform-specific shell commands to open the report in the default browser.
- * - Windows: uses `start`
- * - macOS: uses `open`
- * - Linux: uses `xdg-open`
- */
-const open = {
-  win32: `start "" "${filePath}"`,
-  darwin: `open "${filePath}"`,
-  linux: `xdg-open "${filePath}"`,
-};
-
-const platform = process.platform;
-const command = open[platform];
-
-if (!command) {
-  console.error(`❌ Unsupported platform: ${platform}`);
+if (!existsSync(filePath)) {
+  console.error(`❌ No coverage report found at ${filePath}`);
+  console.error('   Run "npm run test:coverage" first.');
   process.exit(1);
 }
 
-// Execute the shell command to open the report
-exec(command, (err) => {
-  if (err) {
-    console.error(`❌ Failed to open coverage report: ${err.message}`);
-    process.exit(1);
-  } else {
-    console.log(`✅ Opened coverage report for "${target}"`);
-  }
+/**
+ * Platform-specific openers, invoked without a shell.
+ * - Windows: explorer.exe (`start` is a cmd.exe built-in and would require a shell)
+ * - macOS: open
+ * - Linux: xdg-open
+ */
+const openers = {
+  win32: 'explorer.exe',
+  darwin: 'open',
+  linux: 'xdg-open',
+};
+
+const command = openers[process.platform];
+
+if (!command) {
+  console.error(`❌ Unsupported platform: ${process.platform}`);
+  process.exit(1);
+}
+
+// Arguments are passed as an array; no shell interpretation occurs.
+// explorer.exe returns a non-zero exit code even on success, so only
+// spawn failures are treated as errors.
+const child = spawn(command, [filePath], {
+  shell: false,
+  stdio: 'ignore',
+  detached: true,
+});
+
+child.on('error', (err) => {
+  console.error(`❌ Failed to open coverage report: ${err.message}`);
+  process.exit(1);
+});
+
+child.on('spawn', () => {
+  console.log(`✅ Opened coverage report for "${target}"`);
+  child.unref();
 });
