@@ -23,6 +23,5 @@ export { default as LicenseContent } from './LicenseContent.svelte';
 export { default as PGPContent } from './PGPContent.svelte';
 export { default as PrivacyContent } from './PrivacyContent.svelte';
 export { default as PrivacyDashboard } from './PrivacyDashboard.svelte';
-export { default as ServicesContent } from './ServicesContent.svelte';
 export { default as TermsConditionsContent } from './TermsConditionsContent.svelte';
 export { default as TermsUseContent } from './TermsUseContent.svelte';

@@ -10,6 +10,11 @@ import { error } from '@sveltejs/kit';
 import fs from 'fs/promises';
 import path from 'path';
 
+// Always serve keys from this endpoint. The root layout's prerender = 'auto'
+// would otherwise let the build write linked keys out as static files, which
+// the CDN would serve with its default Content-Type instead of these headers.
+export const prerender = false;
+
 /**
  * @type {import('@sveltejs/kit').RequestHandler}
  */
@@ -20,13 +25,17 @@ export async function GET({ params, setHeaders }) {
     throw error(400, 'Invalid or missing file name');
   }
 
-  const filePath = path.resolve('static/pgp', key);
+  // Keys live outside static/ so no static file shadows this endpoint.
+  const filePath = path.resolve('src/lib/pgp', key);
 
   try {
     const file = await fs.readFile(filePath);
     setHeaders({
       'Content-Type': 'application/pgp-keys',
       'Content-Disposition': `attachment; filename="${key}"`,
+      // Match the headers the keys had as static files on Vercel.
+      'Access-Control-Allow-Origin': '*',
+      'Cache-Control': 'public, max-age=0, must-revalidate',
     });
     return new Response(new Uint8Array(file));
   } catch {

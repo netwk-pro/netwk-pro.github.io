@@ -312,7 +312,7 @@ The service worker is defined in `src/service-worker/index.js`. It is a separate
 
 **Special Routes**:
 
-- `/pgp/[key]/+server.js`: Dynamic PGP key serving with proper Content-Type headers
+- `/pgp/[key]/+server.js`: Dynamic PGP key serving with proper Content-Type headers. Reads keys from `src/lib/pgp/` and sets `prerender = false`
 - `/api/mock-csp/+server.js`: Mock CSP violation reporting endpoint for dev/test
 
 ### Component Organization
@@ -370,7 +370,7 @@ Analytics initialization happens in `src/lib/utils/initAnalytics.js`, called fro
 - **`vite.config.js`**: Vite config with SvelteKit, LightningCSS, devtools-json plugins; passes the SvelteKit options from `config/sveltekit.js` to `sveltekit()`
 - **`config/env.js`**: Build-time environment resolution and build diagnostics logging
 - **`config/csp.js`**: Environment-specific CSP directives (`createCsp()`)
-- **`config/sveltekit.js`**: SvelteKit plugin options (Vercel adapter, paths, manual service worker registration, CSP, `version.pollInterval: 0`, prerender error handling)
+- **`config/sveltekit.js`**: SvelteKit plugin options (Vercel adapter, paths, manual service worker registration, CSP, `version.pollInterval: 0`)
 - **`jsconfig.json`**: Extends `$app/tsconfig`; excludes the service worker project
 - **`src/service-worker/tsconfig.json`**: Separate service worker TypeScript project
 - **`vitest.config.client.js`**: Client-side unit test config (jsdom environment); uses the shared SvelteKit config with a fixed `test` environment
@@ -427,7 +427,7 @@ Analytics initialization happens in `src/lib/utils/initAnalytics.js`, called fro
 
 - **Never commit sensitive data**: Use `.env` for local secrets, never `.env.template`
 - **CSP compliance**: Prefer SvelteKit-managed hashes/nonces, avoid broad `unsafe-inline` for scripts, and document any temporary production relaxations or third-party inline-script hash allowances
-- **PGP keys**: `.asc` files in `static/pgp/` are served directly, not precached
+- **PGP keys**: `.asc` files live in `src/lib/pgp/` and are served by the `/pgp/[key]` endpoint as `application/pgp-keys`, not precached. Do not put them in `static/`: a static file at the same URL would be served instead of the endpoint, with the host's default `Content-Type`
 
 ### Code Quality Standards
 
@@ -456,7 +456,7 @@ Analytics initialization happens in `src/lib/utils/initAnalytics.js`, called fro
 3. **CSP Violations**: Check browser console in dev mode; violations are logged to `/api/mock-csp`
 4. **Analytics Initialization**: `initAnalytics()` initializes preference state; pageviews are recorded by `trackPageview()`, which `+layout.svelte` registers with `afterNavigate()` during component initialization. Do not register `afterNavigate()` from inside `onMount` in the legacy-mode layout; the callback never runs.
 5. **Static Asset Imports**: Use Vite's `import` syntax (e.g., `import logo from '#lib/img/logo.png'`)
-6. **Prerendering**: Some routes are prerendered at build time; check the `prerender` options in `config/sveltekit.js`
+6. **Prerendering**: Some routes are prerendered at build time; check the `export const prerender` options in the route files (`+layout.js`, `+page.server.js`)
 
 ## Debugging Tips
 

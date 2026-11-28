@@ -11,7 +11,6 @@ import eslintConfigPrettier from 'eslint-config-prettier'; // Prettier config to
 import jsdocPlugin from 'eslint-plugin-jsdoc'; // JSDoc plugin
 import sveltePlugin from 'eslint-plugin-svelte'; // Svelte plugin
 import globals from 'globals';
-import svelteParser from 'svelte-eslint-parser'; // Svelte parser
 
 const GLOBALS = {
   ...globals.browser,
@@ -50,6 +49,9 @@ export default [
     ],
   },
 
+  // ESLint core recommended configuration
+  js.configs.recommended,
+
   // General JavaScript/Node.js configuration
   {
     files: ['**/*.mjs', '**/*.cjs', '**/*.js'],
@@ -62,7 +64,6 @@ export default [
       jsdoc: jsdocPlugin, // Include JSDoc plugin
     },
     rules: {
-      ...js.configs.recommended.rules, // ESLint's core recommended rules (scoped)
       ...eslintConfigPrettier.rules, // Prettier config to disable conflicting ESLint rules (scoped)
       ...ESLINT_RULES, // Additional custom rules
 
@@ -106,20 +107,67 @@ export default [
   },
 
   // Svelte-specific configuration
+  ...sveltePlugin.configs.recommended,
+  ...sveltePlugin.configs.prettier,
   {
     files: ['**/*.svelte'],
-    plugins: { svelte: sveltePlugin }, // Use imported Svelte plugin
     languageOptions: {
-      parser: svelteParser, // Use imported Svelte parser
-      globals: GLOBALS, // Your global variables
-      ecmaVersion: 'latest', // Use "latest" for Svelte to leverage modern features
+      globals: GLOBALS,
+      ecmaVersion: 'latest',
       sourceType: 'module',
     },
     rules: {
-      ...sveltePlugin.configs.recommended.rules, // Svelte recommended rules
-      ...sveltePlugin.configs.prettier.rules, // Prettier compatibility for Svelte
       'svelte/no-at-html-tags': 'warn', // Warn on use of @html (security risk)
       'svelte/require-optimized-style-attribute': 'warn', // Recommend optimized style attributes
+    },
+  },
+
+  // TEMPORARY: existing svelte/no-navigation-without-resolve violations,
+  // surfaced when the eslint-plugin-svelte recommended config began applying.
+  // Scoped to the files that currently violate it; new files remain checked.
+  // Remove each entry as its file is remediated.
+  {
+    files: [
+      'src/lib/components/LegalNav.svelte',
+      'src/lib/components/RedirectPage.svelte',
+      'src/lib/components/foss/FossItemContent.svelte',
+      'src/lib/components/foss/ObtainiumBlock.svelte',
+      'src/lib/components/layout/HeaderDefault.svelte',
+      'src/lib/components/layout/HeaderHome.svelte',
+      'src/lib/pages/AboutContent.svelte',
+      'src/lib/pages/HomeContent.svelte',
+      'src/lib/pages/LicenseContent.svelte',
+      'src/lib/pages/PGPContent.svelte',
+      'src/lib/pages/TermsConditionsContent.svelte',
+      'src/lib/pages/TermsUseContent.svelte',
+    ],
+    rules: {
+      'svelte/no-navigation-without-resolve': 'off',
+    },
+  },
+
+  // TEMPORARY: existing svelte/require-each-key violations, surfaced when the
+  // eslint-plugin-svelte recommended config began applying. Scoped to the
+  // files that currently violate it; new files remain checked. Remove each
+  // entry as its file is remediated.
+  {
+    files: [
+      'src/lib/components/Badges.svelte',
+      'src/lib/components/LegalNav.svelte',
+      'src/lib/components/SocialMedia.svelte',
+      'src/lib/components/foss/FossFeatures.svelte',
+      'src/lib/components/foss/FossItemContent.svelte',
+      'src/lib/components/layout/Footer.svelte',
+      'src/lib/components/layout/HeaderDefault.svelte',
+      'src/lib/components/layout/HeaderHome.svelte',
+      'src/lib/pages/FossContent.svelte',
+      'src/lib/pages/LicenseContent.svelte',
+      'src/lib/pages/PGPContent.svelte',
+      'src/lib/pages/TermsConditionsContent.svelte',
+      'src/lib/pages/TermsUseContent.svelte',
+    ],
+    rules: {
+      'svelte/require-each-key': 'off',
     },
   },
 
