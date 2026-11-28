@@ -1,4 +1,4 @@
- <!-- =====================================================================
+<!-- =====================================================================
 CHANGELOG.md
 
 Copyright © 2025-2026 Network Pro Strategies (Network Pro™)
@@ -21,6 +21,122 @@ version increments reflecting both user-visible and operational impact.
 ---
 
 ## [Unreleased]
+
+---
+
+## [1.32.2] - 2026-11-28
+
+### Changed
+
+- `eslint.config.mjs` now applies ESLint's core `recommended` config to every
+  linted file, including `.svelte` files. It also applies `eslint-plugin-svelte`'s
+  `recommended` and `prettier` configs as complete flat configs instead of
+  copying only their rules, so the plugin's parser setup and recommended Svelte
+  and SvelteKit rules run. The direct `svelte-eslint-parser` import is no
+  longer needed.
+- Added temporary, file-specific overrides in `eslint.config.mjs` for the
+  existing `svelte/no-navigation-without-resolve` and `svelte/require-each-key`
+  violations that the plugin's recommended config surfaced. Only the listed
+  files are exempt, and every other file is still checked. Remove each entry as
+  its file is fixed.
+- Removed unused imports, variables, and destructured properties flagged by
+  `no-unused-vars` in `MetaTags.svelte`, `FossItemContent.svelte`,
+  `Footer.svelte`, `HomeContent.svelte`, and `PGPContent.svelte`. Rendered
+  output is unchanged. `shouldShowReminder` in `+layout.svelte` is kept with a
+  single-line suppression (see Known Issues).
+- The publish workflows (`build-and-publish.yml`, `publish-test.yml`, and the
+  `publish.template.yml` template, now `v1.1.2`) no longer cancel a run in
+  progress. A new run waits until the current one finishes, and
+  `publish-test.yml` uses its own `publish-test` concurrency group, so a test
+  run can no longer cancel a release.
+- The publish jobs no longer run `npm ci`, configure a Git identity, or use the
+  `setup-node` npm cache. The GPR jobs set the scoped package name with
+  `npm pkg set` instead of `sed`, and the version checks quote the package
+  specifier. The live workflow and the template validate the package contents
+  with `npm pack --dry-run --ignore-scripts` before publishing. The test
+  workflow's dry runs use the same flags as the live publish, and its npmjs dry
+  run logs verbosely. The GPR version check in the test workflow and the
+  template now authenticates with `GITHUB_TOKEN`.
+- `package.json` now names Network Pro Strategies as the author and adds a
+  `support` field with the support email, issues, and source URLs. The `bugs`
+  field moved after `author`, and its URL is unchanged.
+- Added `metacharacter`, `prerendering`, and `vercel` to the `cspell.json` word
+  list.
+- `CLAUDE.md` no longer lists prerender error handling among the
+  `config/sveltekit.js` options. Its prerendering note now points to the
+  `export const prerender` options in the route files.
+- Bumped project to v1.32.2.
+- Updated dependencies:
+  - `autoprefixer` `^10.7.0` → `^10.7.1`
+  - `eslint-config-prettier` `^10.1.8` → `^10.1.9`
+  - `postcss` `^8.5.33` → `^8.5.34`
+  - `eslint` `10.15.0` → `10.16.0`
+  - `eslint-plugin-jsdoc` `^65.5.5` → `^65.6.0`
+  - `svelte-eslint-parser` `^1.12.0` → `^1.13.0`
+  - `vite` `^8.3.8` → `^8.4.0`
+
+### Removed
+
+- Removed the `src/routes/...404` route. SvelteKit served it at the literal URL
+  `/...404` rather than as a catch-all. `+error.svelte` already renders every
+  404, and nonexistent URLs, including `/...404`, return HTTP 404 with that
+  page.
+- Removed the `prerender.handleHttpError` override from `config/sveltekit.js`.
+  It only allowed prerender errors for `/...404`. All prerender HTTP errors now
+  fail the build under SvelteKit's default handling, which the override already
+  did for every other path.
+- Removed the unused `ServicesContent` page component and its export from
+  `src/lib/pages/index.js`. No route rendered it.
+- Removed the `ServiceSummaryTable` component and its export from
+  `src/lib/components/index.js`. Its only consumer was `ServicesContent`.
+
+### Fixed
+
+- The JSDoc lint step in the publish workflows now reports the result of
+  `npm run lint:jsdoc` from the step outcome. Before, it counted every
+  non-empty line of output, including npm's script banner, so it always
+  reported violations, even on a clean run. The step stays non-blocking, and
+  its output is still uploaded when it fails.
+- Public PGP keys are now served as `application/pgp-keys`, the type RFC 3156
+  assigns to public keys. Before, the copies in `static/pgp/` were served at the
+  same URLs ahead of the `/pgp/[key]` endpoint, so the host sent its default
+  `application/pgp-signature`, and Safari saved the keys as `.sig`. The four
+  `.asc` files moved, unchanged, from `static/pgp/` to `src/lib/pgp/`.
+  - The endpoint now reads the keys from `src/lib/pgp/` and sets
+    `prerender = false`, so the build never writes them out as static files.
+  - Public URLs (`/pgp/<file name>`), links, file names, key contents, and
+    fingerprints are unchanged.
+  - The endpoint also sends `Access-Control-Allow-Origin: *` and
+    `Cache-Control: public, max-age=0, must-revalidate`, matching the previous
+    static responses. Responses now use `Content-Disposition: attachment` (was
+    `inline`) and the site's security headers. They no longer include `ETag`,
+    `Last-Modified`, or `Accept-Ranges`.
+
+### Security
+
+- `scripts/openReport.js` no longer passes CLI input to a shell. The target
+  argument must be `client` or `server` before any path is built, and the
+  platform opener (`explorer.exe`, `open`, or `xdg-open`) runs through
+  `spawn()` with an argument array instead of `exec()`. This removes the shell
+  metacharacter injection and path traversal flagged by Socket.dev. The script
+  also reports a clear error when the coverage report has not been generated.
+- The publish jobs no longer install project dependencies, and they run the
+  npm upgrade, `npm pack`, and `npm publish` with `--ignore-scripts`. No
+  dependency or project lifecycle script runs in a job that holds the npm OIDC
+  publish permission (`id-token: write`) or the GitHub Packages token.
+- `publish-test.yml` now requests `packages: read` instead of `packages: write`,
+  because it only performs dry runs.
+
+### Known Issues
+
+- Consent management: the analytics re-consent reminder is not connected to
+  the user interface. `showReminder` in `src/lib/stores/posthog.js` becomes
+  `true` when the stored consent is older than 6 months or has no timestamp,
+  but no component reads it. `src/routes/+layout.svelte` assigns it to
+  `shouldShowReminder` and never uses that value, so users are never prompted
+  to renew consent. This has been the case since the reactive stores were
+  introduced (bc69c60). The declaration is kept, with a TODO and a scoped
+  `no-unused-vars` suppression, until the reminder is implemented.
 
 ---
 
@@ -234,16 +350,16 @@ Test fixes:
   each set to the latest release in the patched line. `npm audit` now reports
   0 vulnerabilities (previously 9: 1 critical, 1 high, 3 moderate, 4 low):
   - `shell-quote` `1.9.0` → `^1.12.0` (via `npm-run-all`;
-    CVE-2026-102422, fixed in `1.11.0`)
+    [CVE-2026-102422](https://github.com/advisories/GHSA-pqg4-j6r4-53mv), fixed in `1.11.0`)
   - `brace-expansion@1` `1.1.18` → `^1.1.22` (via `minimatch@3`;
-    CVE-2026-102277, CVE-2026-102278, and CVE-2026-102276, fixed in `1.1.21`)
+    [CVE-2026-102277](https://github.com/advisories/GHSA-q2hr-2g5m-vwhr), [CVE-2026-102278](https://github.com/advisories/GHSA-qhr7-859c-m2p7), and [CVE-2026-102276](https://github.com/advisories/GHSA-6j4f-fj2g-mc7p), fixed in `1.1.21`)
   - `@vercel/nft` `1.10.2` → `^1.11.15` (via `@sveltejs/adapter-vercel`), which
     moves its `glob` from `13.0.6` to `14.0.6` and `minimatch` from `10.2.6` to
     `11.0.9`
-    (CVE-2026-118773, fixed after `glob` `14.0.1`;
-    CVE-2026-118764, fixed in `minimatch` `11.0.1`)
+    ([CVE-2026-118773](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4), fixed after `glob` `14.0.1`;
+    [CVE-2026-118764](https://github.com/advisories/GHSA-g3hv-75wg-m249), fixed in `minimatch` `11.0.1`)
   - `katex` `0.16.47` → `^0.18.11` (via `markdownlint`;
-    CVE-2026-103923, fixed in `0.18.2`). `markdownlint` uses only the math syntax extension and never calls KaTeX's renderer.
+    [CVE-2026-103923](https://github.com/advisories/GHSA-238p-pmpm-9mq7), fixed in `0.18.2`). `markdownlint` uses only the math syntax extension and never calls KaTeX's renderer.
 - Revoking analytics consent now also opts Matomo out (`optUserOut`), stopping
   its link tracking in the open page. Re-granting consent calls
   `forgetUserOptOut`. Nothing from the opted-out period is recorded or replayed.
@@ -3564,7 +3680,8 @@ This enables analytics filtering and CSP hardening for the audit environment.
 
 <!-- Link references -->
 
-[Unreleased]: https://github.com/netwk-pro/netwk-pro.github.io/compare/v1.32.1...HEAD
+[Unreleased]: https://github.com/netwk-pro/netwk-pro.github.io/compare/v1.32.2...HEAD
+[1.32.2]: https://github.com/netwk-pro/netwk-pro.github.io/releases/tag/v1.32.2
 [1.32.1]: https://github.com/netwk-pro/netwk-pro.github.io/releases/tag/v1.32.1
 [1.32.0]: https://github.com/netwk-pro/netwk-pro.github.io/releases/tag/v1.32.0
 [1.31.2]: https://github.com/netwk-pro/netwk-pro.github.io/releases/tag/v1.31.2
