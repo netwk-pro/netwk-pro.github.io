@@ -45,11 +45,32 @@ This file is part of Network Pro.
   /** @type {string} */
   let trackingStatus = $derived($trackingPreferences.status);
 
+  /** @type {boolean} Whether the current manual preference was just confirmed */
+  let confirmed = $state(false);
+
+  /**
+   * Reaffirm the current manual preference without changing it. Reuses the
+   * existing setters, which renew the preference cookie and its timestamp.
+   */
+  function confirmPreference() {
+    if (optedIn) {
+      console.log('[Tracking] User confirmed opt-in');
+      setOptIn();
+    } else if (optedOut) {
+      console.log('[Tracking] User confirmed opt-out');
+      setOptOut();
+    } else {
+      return;
+    }
+    confirmed = true;
+  }
+
   /**
    * Toggle tracking opt-out setting.
    * @param {boolean} value
    */
   function toggleTracking(value) {
+    confirmed = false;
     if (value) {
       console.log('[Tracking] User opted out');
       setOptOut();
@@ -64,6 +85,7 @@ This file is part of Network Pro.
    * @param {boolean} value
    */
   function toggleOptIn(value) {
+    confirmed = false;
     if (value) {
       console.log('[Tracking] User opted in');
       setOptIn();
@@ -180,6 +202,21 @@ This file is part of Network Pro.
       <strong>&nbsp;Enable analytics tracking (opt-in)</strong>
     </label>
   </fieldset>
+
+  {#if optedIn || optedOut}
+    <p>
+      <button
+        type="button"
+        aria-describedby="tracking-status"
+        onclick={confirmPreference}>
+        Confirm my current choice
+      </button>
+      Keeps your current choice and records that you reviewed it.
+    </p>
+    <p aria-live="polite">
+      {confirmed ? 'Your tracking preference has been confirmed.' : ''}
+    </p>
+  {/if}
 
   <div class="spacer"></div>
 

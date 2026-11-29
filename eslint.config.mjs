@@ -7,10 +7,16 @@ This file is part of Network Pro.
 ========================================================================= */
 
 import js from '@eslint/js'; // Provides ESLint core rules and recommended config
+import jsonPlugin from '@eslint/json'; // JSON plugin
 import eslintConfigPrettier from 'eslint-config-prettier'; // Prettier config to disable conflicting ESLint rules
 import jsdocPlugin from 'eslint-plugin-jsdoc'; // JSDoc plugin
 import sveltePlugin from 'eslint-plugin-svelte'; // Svelte plugin
+import { defineConfig, includeIgnoreFile } from 'eslint/config';
 import globals from 'globals';
+import { fileURLToPath } from 'node:url';
+
+// Absolute path to .gitignore, so ESLint skips everything Git ignores
+const GITIGNORE_PATH = fileURLToPath(new URL('.gitignore', import.meta.url));
 
 const GLOBALS = {
   ...globals.browser,
@@ -28,7 +34,10 @@ const ESLINT_RULES = {
   semi: 'off', // Turn off the 'semi' rule, managed by Prettier
 };
 
-export default [
+export default defineConfig([
+  // Files ignored by Git (generated reports, build output, local files)
+  includeIgnoreFile(GITIGNORE_PATH, 'Imported .gitignore patterns'),
+
   // Global ignores
   {
     ignores: [
@@ -38,7 +47,6 @@ export default [
       '**/.vscode/**', // VSCode-specific files
       '**/coverage/**', // Coverage reports
       '**/build/**', // Distribution files
-      'package.json', // NPM package manifest
       'package-lock.json', // NPM lockfile
       '**/playwright-report/**', // Playwright report files
       'node_modules/', // Node.js dependencies
@@ -50,7 +58,10 @@ export default [
   },
 
   // ESLint core recommended configuration
-  js.configs.recommended,
+  {
+    files: ['**/*.mjs', '**/*.cjs', '**/*.js', '**/*.svelte'],
+    extends: [js.configs.recommended],
+  },
 
   // General JavaScript/Node.js configuration
   {
@@ -106,9 +117,34 @@ export default [
     },
   },
 
+  // JSON-specific configuration
+  {
+    files: ['**/*.json'],
+    plugins: {
+      json: jsonPlugin,
+    },
+    language: 'json/json',
+    extends: ['json/recommended'],
+  },
+
+  // JSONC-specific configuration
+  {
+    files: ['**/*.jsonc'],
+    plugins: {
+      json: jsonPlugin,
+    },
+    language: 'json/jsonc',
+    languageOptions: {
+      allowTrailingCommas: true,
+    },
+    extends: ['json/recommended'],
+  },
+
   // Svelte-specific configuration
-  ...sveltePlugin.configs.recommended,
-  ...sveltePlugin.configs.prettier,
+  {
+    files: ['**/*.mjs', '**/*.cjs', '**/*.js', '**/*.svelte'],
+    extends: [sveltePlugin.configs.recommended, sveltePlugin.configs.prettier],
+  },
   {
     files: ['**/*.svelte'],
     languageOptions: {
@@ -184,4 +220,4 @@ export default [
       'no-undef': 'off', // Turn off no-undef for test globals
     },
   },
-];
+]);

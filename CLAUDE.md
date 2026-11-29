@@ -345,7 +345,7 @@ while the provider is consent-gated and environment-aware.
 
 - `initPostHog()`: Initializes local tracking preference state and loads Matomo when allowed
 - `capture(event)`: Sends pageviews and limited event captures to Matomo when allowed
-- `showReminder`: Svelte store for tracking consent banner state
+- `showReminder`: Svelte store that follows `remindUserToReconsent` (a manual tracking preference older than 180 days or without a timestamp) after `initPostHog()`. `+layout.svelte` renders `TrackingReminderBanner` while it is true; the Privacy Dashboard's confirm button renews the preference and clears it
 
 Analytics initialization happens in `src/lib/utils/initAnalytics.js`, called from `+layout.svelte`.
 

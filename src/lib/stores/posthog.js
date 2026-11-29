@@ -11,7 +11,7 @@ This file is part of Network Pro.
  * @description Privacy-aware analytics compatibility store backed by Matomo.
  * @author Scott Lopez
  * @module src/lib/stores
- * @updated 2026-05-06
+ * @updated 2026-11-28
  */
 
 import {
@@ -34,7 +34,11 @@ const MATOMO_DOMAINS = ['*.netwk.pro'];
 export const trackingEnabled = writable(false);
 
 /**
- * Determines if the user should be reminded to re-consent (after 6 months).
+ * Whether to remind the user to review their manual tracking preference.
+ *
+ * After `initPostHog()`, this follows `remindUserToReconsent` (a manual
+ * preference older than 180 days, or one without a timestamp), so it clears
+ * as soon as the preference is confirmed, changed, or cleared.
  * @type {import("svelte/store").Writable<boolean>}
  */
 export const showReminder = writable(false);
@@ -56,6 +60,9 @@ let mirroredConsent = null;
 
 /** @type {(() => void) | null} Unsubscribes the consent mirror */
 let unsubscribeConsent = null;
+
+/** @type {(() => void) | null} Unsubscribes the reminder mirror */
+let unsubscribeReminder = null;
 
 /**
  * @typedef {Window & { _paq?: unknown[] }} MatomoWindow
@@ -203,7 +210,12 @@ export async function initPostHog() {
 
   const { enabled } = get(trackingPreferences);
   trackingEnabled.set(enabled);
-  showReminder.set(get(remindUserToReconsent));
+
+  // Follow the reminder state instead of reading it once, so the reminder
+  // clears as soon as the preference is confirmed, changed, or cleared.
+  unsubscribeReminder = remindUserToReconsent.subscribe((remind) => {
+    showReminder.set(remind);
+  });
 
   await initMatomo();
 }
@@ -289,6 +301,8 @@ export function _resetPostHog() {
   matomoLoadPromise = null;
   unsubscribeConsent?.();
   unsubscribeConsent = null;
+  unsubscribeReminder?.();
+  unsubscribeReminder = null;
   mirroredConsent = null;
 
   // Reset stores for clean test isolation

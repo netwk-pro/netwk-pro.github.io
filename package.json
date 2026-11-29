@@ -1,7 +1,7 @@
 {
   "name": "@networkpro/web",
   "private": false,
-  "version": "1.32.2",
+  "version": "1.32.3",
   "description": "This package powers the official web presence of Network Pro Strategies — a research- and infrastructure-focused technology initiative working across cybersecurity, digital systems, and privacy.",
   "keywords": [
     "advocacy",
@@ -16,16 +16,15 @@
     "svelte",
     "sveltekit"
   ],
-  "homepage": "https://netwk.pro",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/netwk-pro/netwk-pro.github.io.git"
   },
+  "homepage": "https://netwk.pro",
   "license": "CC-BY-4.0 OR GPL-3.0-or-later",
   "author": {
     "name": "Network Pro Strategies",
-    "email": "github@sl.neteng.cc",
-    "url": "https://netwk.pro"
+    "email": "github@sl.neteng.cc"
   },
   "bugs": {
     "url": "https://github.com/netwk-pro/netwk-pro.github.io/issues/new/choose"
@@ -65,6 +64,7 @@
     "check:env": "node scripts/checkEnv.js",
     "check:node": "node scripts/checkNode.js",
     "checkout": "npm-run-all check:node check:lockfile test:all lint:all check",
+    "devices": "node scripts/listDevices.js",
     "verify": "npm run checkout",
     "delete": "rmdir /s /q .svelte-kit 2>nul & rmdir /s /q node_modules 2>nul",
     "clean": "npm run delete && npm cache clean --force && npm install",
@@ -81,11 +81,11 @@
     "coverage:client": "node scripts/openReport.js client",
     "coverage:server": "node scripts/openReport.js server",
     "coverage:open": "npm run coverage:client && npm run coverage:server",
-    "lint": "eslint . --ext .js,.cjs,.mjs,.svelte",
-    "lint:fix": "eslint . --ext .js,.cjs,.mjs,.svelte --fix",
+    "lint": "eslint . --ext .js,.cjs,.mjs,.json,.jsonc,.svelte",
+    "lint:fix": "eslint . --ext .js,.cjs,.mjs,.json,.jsonc,.svelte --fix",
     "lint:jsdoc": "eslint . --ext .js,.cjs,.mjs,.svelte --max-warnings=0",
     "lint:css": "stylelint \"**/*.{css,svelte}\" --ignore-path .stylelintignore",
-    "lint:md": "npx markdownlint-cli2",
+    "lint:md": "markdownlint-cli2",
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
     "lint:all": "npm-run-all --parallel --print-label lint lint:md lint:css --sequential format",
@@ -107,6 +107,7 @@
   "devDependencies": {
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "10.0.1",
+    "@eslint/json": "^2.1.1",
     "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.1",
     "@sveltejs/adapter-netlify": "^7.1.0",

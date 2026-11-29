@@ -10,17 +10,20 @@ This file is part of Network Pro.
  * @file posthog.test.js
  * @description Verifies Matomo pageview commands (including the SPA
  * referrer), environment gating, and mirroring of consent changes into
- * Matomo's opt-out API.
+ * Matomo's opt-out API, and showReminder following the reminder store.
  * @module tests/unit/client/lib/stores
  * @author Scott Lopez
- * @updated 2026-11-26
+ * @updated 2026-11-28
  */
 
-import { writable } from 'svelte/store';
+import { get, writable } from 'svelte/store';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /** Controllable stand-in for the site's tracking preference store. */
 const prefs = writable({ enabled: true });
+
+/** Controllable stand-in for the re-consent reminder store. */
+const reminder = writable(false);
 
 /** Controllable stand-in for detectEnvironment(). */
 const env = {
@@ -34,13 +37,13 @@ const env = {
 
 vi.mock('#lib/stores/trackingPreferences.js', () => ({
   trackingPreferences: prefs,
-  remindUserToReconsent: writable(false),
+  remindUserToReconsent: reminder,
 }));
 vi.mock('#lib/utils/env.js', () => ({
   detectEnvironment: () => env,
 }));
 
-const { capture, initPostHog, _resetPostHog } =
+const { capture, initPostHog, showReminder, _resetPostHog } =
   await import('#lib/stores/posthog.js');
 
 /**
@@ -65,6 +68,7 @@ describe('posthog (Matomo compatibility)', () => {
       isLocalhost: false,
     });
     prefs.set({ enabled: true });
+    reminder.set(false);
     _resetPostHog();
     document.head
       .querySelectorAll('script[src*="analytics.netwk.pro"]')
@@ -169,6 +173,58 @@ describe('posthog (Matomo compatibility)', () => {
     const optedIn = { isUserOptedOut: () => false, forgetUserOptOut: vi.fn() };
     reconcile[0].call(optedIn);
     expect(optedIn.forgetUserOptOut).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['enabled', true],
+    ['disabled', false],
+  ])(
+    'queues no Matomo commands when an %s preference is reaffirmed',
+    (_label, enabled) => {
+      prefs.set({ enabled });
+      capture('$pageview');
+      const before = window._paq.length;
+
+      // Confirming refreshes the preference store with an unchanged state.
+      prefs.set({ enabled });
+      prefs.set({ enabled });
+
+      expect(window._paq.length).toBe(before);
+    },
+  );
+
+  it('keeps showReminder in step with the reminder after initialization', () => {
+    reminder.set(true);
+    expect(get(showReminder)).toBe(false);
+
+    initPostHog();
+    expect(get(showReminder)).toBe(true);
+
+    reminder.set(false);
+    expect(get(showReminder)).toBe(false);
+
+    reminder.set(true);
+    expect(get(showReminder)).toBe(true);
+  });
+
+  it('follows the reminder even where analytics may not load', () => {
+    Object.assign(env, { isLocalhost: true });
+    prefs.set({ enabled: false });
+    reminder.set(true);
+
+    initPostHog();
+
+    expect(get(showReminder)).toBe(true);
+    expect(commands()).toEqual([]);
+  });
+
+  it('stops following the reminder after reset', () => {
+    initPostHog();
+    _resetPostHog();
+
+    reminder.set(true);
+
+    expect(get(showReminder)).toBe(false);
   });
 
   it('starts tracking when consent is granted after an initially disabled state', () => {
