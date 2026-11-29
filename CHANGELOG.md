@@ -228,7 +228,7 @@ version increments reflecting both user-visible and operational impact.
   to renew consent. This has been the case since the reactive stores were
   introduced (bc69c60). The declaration is kept, with a TODO and a scoped
   `no-unused-vars` suppression, until the reminder is implemented. Resolved in
-  [Unreleased]; see Fixed.
+  [1.32.3]; see Fixed.
 
 ---
 
