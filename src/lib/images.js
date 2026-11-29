@@ -13,7 +13,7 @@ This file is part of Network Pro.
  * @description Provides convenient access to images in the src/lib/img directory
  * @module src/lib
  * @author Scott Lopez
- * @updated 2025-10-20
+ * @updated 2026-11-28
  */
 
 // Import favicon images

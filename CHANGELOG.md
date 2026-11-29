@@ -24,6 +24,97 @@ version increments reflecting both user-visible and operational impact.
 
 ---
 
+## [1.32.3] - 2026-11-29
+
+### Added
+
+- Added a tracking-preference reminder banner (`TrackingReminderBanner.svelte`).
+  The root layout shows it at the top of every page while a manual tracking
+  preference is due for review: older than 180 days, or stored without a
+  timestamp. It links to `/privacy-dashboard#tracking` and changes nothing
+  itself. Ignoring it leaves tracking exactly as it was. Default settings and
+  DNT/GPC alone never trigger it.
+  - It is a labeled `<aside>` landmark with no buttons, no dialog, and no focus
+    changes. `+layout.svelte` renders it below the Keep Android Open banner
+    while `$showReminder` is true.
+  - It is exported from `src/lib/components/index.js`.
+  - Its styles (`.tracking-reminder`, `.tracking-reminder__link`) are in a
+    "From TrackingReminderBanner.svelte" block in
+    `src/lib/styles/css/default.css`, and the bundled
+    `src/lib/styles/global.min.css` was regenerated. The bundle changed only by
+    those two rules.
+- Added a "Confirm my current choice" button to the Privacy Dashboard, shown
+  when a manual opt-in or opt-out exists. It reaffirms the current choice with
+  the existing `setOptIn()` or `setOptOut()`, which renew the preference cookie
+  and `tracking_consent_timestamp`. The preference, tracking status, analytics
+  eligibility, and Matomo opt-out state are unchanged. A polite live region
+  announces "Your tracking preference has been confirmed." The message clears
+  when either tracking checkbox is changed.
+- Added unit tests:
+  - `tests/unit/client/lib/stores/trackingPreferences.test.js` covers the
+    reminder for manual opt-in and opt-out, the 180-day threshold (179 and 181
+    days), missing timestamps, default settings, and DNT/GPC. It also covers
+    confirming, changing, and clearing a preference.
+  - `tests/unit/client/lib/TrackingReminderBanner.test.js` covers the banner's
+    landmark, its link, and that it has no controls.
+  - `tests/unit/client/lib/PrivacyDashboard.test.js` covers the confirm button.
+  - The tests in `tests/unit/client/lib/stores/posthog.test.js` now also check
+    that `showReminder` follows the reminder, including where analytics do not
+    load, and stops following it after a reset. They also check that
+    reaffirming a preference queues no Matomo commands.
+- Added JSON linting with the `@eslint/json` plugin. `eslint.config.mjs` checks
+  `.json` files with `json/recommended`, and `.jsonc` files in JSONC mode with
+  trailing commas allowed. `package.json` is no longer in the global ignores.
+  The `lint` and `lint:fix` scripts add `.json` and `.jsonc` to `--ext`. All
+  JSON files currently pass.
+- Added `scripts/listDevices.js` and the `npm run devices` script. It prints
+  the names of Playwright's device profiles and writes them as JSON to
+  `devices-list.json` in the project root. The path is resolved from the
+  script's own location, so the file is written there whichever directory the
+  script is run from, and never outside the project.
+
+### Changed
+
+- `eslint.config.mjs` now exports through `defineConfig()` from
+  `eslint/config`. ESLint's core `recommended` config and
+  `eslint-plugin-svelte`'s `recommended` and `prettier` configs are now applied
+  with `extends` to `.js`, `.cjs`, `.mjs`, and `.svelte` files only, so
+  JavaScript rules do not run on JSON files. JavaScript and Svelte files get
+  the same rules, plugins, and parsers as before.
+- `eslint.config.mjs` now also ignores everything `.gitignore` lists, through
+  `includeIgnoreFile()` from `eslint/config`, so generated and local files such
+  as `reports/`, `devices-list.json`, and `scripts/multipleBundleCss.js` are no
+  longer linted. The existing global ignores are unchanged.
+- `package.json`: removed the `url` field from `author`, and moved `homepage`
+  after `repository`. The `lint:md` script now runs `markdownlint-cli2`
+  directly instead of through `npx`.
+- The Playwright `Mobile Chrome` project now uses the `Pixel 10` device
+  profile (was `Pixel 7`).
+- Removed `list-devices.js` from `.gitignore`. `devices-list.json` is still
+  ignored.
+- `CLAUDE.md` now describes `showReminder` as following
+  `remindUserToReconsent`, rendered by `TrackingReminderBanner` and cleared by
+  the Privacy Dashboard's confirm button.
+- Updated the `@updated` JSDoc date to 2026-11-28 in `src/lib/images.js` and
+  `src/lib/index.js`. No code changed in either file.
+- Bumped project to v1.32.3.
+- Updated dependencies:
+  - Added `@eslint/json` `^2.1.1` (dev)
+
+### Fixed
+
+- The analytics re-consent reminder is now shown (see Known Issues in
+  1.32.2). `showReminder` in `src/lib/stores/posthog.js` now follows
+  `remindUserToReconsent` after `initPostHog()` instead of reading it once, so
+  the reminder disappears as soon as a preference is confirmed, changed, or
+  cleared. The test-only `_resetPostHog()` also removes that subscription, and
+  the `showReminder` JSDoc now describes the 180-day, manual-preference
+  behavior. The TODO and the scoped `no-unused-vars` suppression were removed
+  from `src/routes/+layout.svelte`. The reminder threshold, cookie names and
+  lifetimes, DNT/GPC handling, and Matomo integration are unchanged.
+
+---
+
 ## [1.32.2] - 2026-11-28
 
 ### Changed
@@ -136,7 +227,8 @@ version increments reflecting both user-visible and operational impact.
   `shouldShowReminder` and never uses that value, so users are never prompted
   to renew consent. This has been the case since the reactive stores were
   introduced (bc69c60). The declaration is kept, with a TODO and a scoped
-  `no-unused-vars` suppression, until the reminder is implemented.
+  `no-unused-vars` suppression, until the reminder is implemented. Resolved in
+  [Unreleased]; see Fixed.
 
 ---
 
@@ -3680,7 +3772,8 @@ This enables analytics filtering and CSP hardening for the audit environment.
 
 <!-- Link references -->
 
-[Unreleased]: https://github.com/netwk-pro/netwk-pro.github.io/compare/v1.32.2...HEAD
+[Unreleased]: https://github.com/netwk-pro/netwk-pro.github.io/compare/v1.32.3...HEAD
+[1.32.3]: https://github.com/netwk-pro/netwk-pro.github.io/releases/tag/v1.32.3
 [1.32.2]: https://github.com/netwk-pro/netwk-pro.github.io/releases/tag/v1.32.2
 [1.32.1]: https://github.com/netwk-pro/netwk-pro.github.io/releases/tag/v1.32.1
 [1.32.0]: https://github.com/netwk-pro/netwk-pro.github.io/releases/tag/v1.32.0
