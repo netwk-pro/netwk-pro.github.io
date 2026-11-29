@@ -13,7 +13,7 @@ This file is part of Network Pro.
  * @description Export point for library components
  * @module src/lib/components
  * @author Scott Lopez
- * @updated 2025-10-05
+ * @updated 2026-11-28
  */
 
 export { default as Badges } from './Badges.svelte';
@@ -29,3 +29,4 @@ export { default as MetaTags } from './MetaTags.svelte';
 export { default as PWAInstallButton } from './PWAInstallButton.svelte';
 export { default as RedirectPage } from './RedirectPage.svelte';
 export { default as SocialMedia } from './SocialMedia.svelte';
+export { default as TrackingReminderBanner } from './TrackingReminderBanner.svelte';

@@ -889,3 +889,21 @@ footer .container {
     padding-right: 2.25rem;
   }
 }
+
+/* From TrackingReminderBanner.svelte */
+
+.tracking-reminder {
+  padding: 0.5rem 1rem;
+  margin: 0 -10px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #fafafa;
+  text-align: center;
+  background-color: #222;
+  border-bottom: 2px solid #ffc627;
+  box-sizing: border-box;
+}
+
+.tracking-reminder__link {
+  font-weight: bold;
+}
