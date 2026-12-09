@@ -16,7 +16,7 @@ on:
 jobs:
   check:
     name: Check CodeQL Status
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     env:
       ENV_MODE: ci
 

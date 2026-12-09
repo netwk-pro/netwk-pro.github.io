@@ -20,7 +20,7 @@ permissions:
 jobs:
   sync-backup:
     name: Sync backup/nightly-snapshot to master
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     env:
       ENV_MODE: ci
