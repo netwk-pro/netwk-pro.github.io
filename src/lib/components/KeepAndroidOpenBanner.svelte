@@ -9,7 +9,7 @@ This file is part of Network Pro.
 <script>
   import { onMount } from 'svelte';
 
-  const targetDate = new Date('2027-01-01T00:00:00');
+  const targetDate = new Date('2027-01-01T00:00:00Z'); // UTC
 
   let remaining = $state(getRemaining());
 
@@ -44,13 +44,16 @@ This file is part of Network Pro.
   }
 </script>
 
-<aside class="kao-banner" aria-label="Keep Android Open">
-  <a
-    class="kao-banner__link"
-    href="https://keepandroidopen.org/"
-    rel="noopener noreferrer"
-    target="_blank">
-    Android will become a locked-down platform in
-    <span class="kao-banner__countdown">{remaining}</span>
-  </a>
-</aside>
+<!-- Hidden once the countdown expires -->
+{#if remaining !== 'now'}
+  <aside class="kao-banner" aria-label="Keep Android Open">
+    <a
+      class="kao-banner__link"
+      href="https://keepandroidopen.org/"
+      rel="noopener noreferrer"
+      target="_blank">
+      Android will become a locked-down platform in
+      <span class="kao-banner__countdown">{remaining}</span>
+    </a>
+  </aside>
+{/if}
