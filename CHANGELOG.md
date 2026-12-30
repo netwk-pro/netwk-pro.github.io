@@ -22,6 +22,22 @@ version increments reflecting both user-visible and operational impact.
 
 ## [Unreleased]
 
+### Changed
+
+- Replaced the unmaintained `npm-run-all` (`^4.1.5`) dev dependency with its
+  maintained fork `npm-run-all2` pinned at `9.1.0`. It ships the same
+  `npm-run-all`, `run-s`, and `run-p` binaries and CLI flags, so the
+  `checkout` and `lint:all` scripts are unchanged. Its supported Node range
+  (`^22.22.2 || ^24.15.0 || >=26.0.0`) covers this project's `engines`.
+
+### Security
+
+- Removed the nested `cross-spawn` `6.0.6` that came in through `npm-run-all`
+  (critical `npm audit` finding).
+- Updated the shared `cross-spawn` in the lockfile from `7.0.6` to `7.1.2`
+  (within the existing `^7.0.6` ranges of `eslint` and `npm-run-all2`) to clear
+  GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, and GHSA-w3gc-668g-rf8f.
+
 ---
 
 ## [1.32.3] - 2026-11-29

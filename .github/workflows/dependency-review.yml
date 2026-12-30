@@ -12,13 +12,13 @@ permissions:
 
 jobs:
   dependency-review:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     env:
       ENV_MODE: ci
 
     steps:
       - name: 'Checkout Repository'
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: 'Dependency Review'
         uses: actions/dependency-review-action@v5

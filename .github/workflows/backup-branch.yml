@@ -20,14 +20,14 @@ permissions:
 jobs:
   sync-backup:
     name: Sync backup/nightly-snapshot to master
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     env:
       ENV_MODE: ci
 
     steps:
       - name: Checkout master branch
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: master
           fetch-depth: 0 # Required to push to another branch
