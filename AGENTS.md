@@ -30,17 +30,23 @@ these as **invariants** unless a human explicitly approves changes.
 
 - Prefer minimal diffs; avoid sweeping refactors unless requested.
 - Be explicit about tradeoffs and risks; don’t guess about CI/deploy behavior.
-- For version-sensitive third-party behavior, verify against current documentation
-  rather than relying solely on model memory.
-- Preserve behavior by default; if a change alters behavior, call it out explicitly.
-- Preserve invariants: env detection, CSP, audit-mode guarantees, analytics gating.
-- If unsure, ask a single targeted question or leave a TODO rather than inventing.
+- For version-sensitive third-party behavior, verify against current
+  documentation rather than relying solely on model memory.
+- Preserve behavior by default; if a change alters behavior, call it out
+  explicitly.
+- Preserve invariants: env detection, CSP, audit-mode guarantees, analytics
+  gating.
+- If unsure, ask a single targeted question or leave a TODO rather than
+  inventing.
 - Optimize for reproducibility: commands that work locally and in CI.
 
-## Svelte MCP Server
+## Svelte Plugin/MCP Server
 
-Agents may use the Svelte MCP server for current Svelte 5 and SvelteKit
-documentation, implementation guidance, and code validation.
+Agents may use the Svelte MCP server (via the Svelte plugin) for current Svelte
+5 and SvelteKit 3 documentation, implementation guidance, and code validation.
+
+Additionally, Skills are present in both `.agents/skills` and `.claude/skills`
+that provide instructions on using the Svelte MCP tools.
 
 ### Available Svelte MCP Tools
 
@@ -88,12 +94,14 @@ Do not generate a playground link when:
 
 If a playground would be useful, offer it after the implementation is complete.
 
-## Context7 Documentation Lookup
+## Documentation Lookup
 
-Agents may use Context7 to retrieve current, version-specific documentation for
+Agents may use Firecrawl to retrieve current, version-specific documentation for
 third-party libraries, frameworks, CLIs, build tools, and development platforms.
+Context7 may also be used in situations in which Firecrawl does not return
+acceptable results.
 
-Use Context7 when:
+Use Firecrawl and/or Context7 when:
 
 - Current or version-specific behavior may affect the implementation.
 - Working with recently changed APIs, configuration formats, or CLI options.
@@ -105,10 +113,10 @@ Use Context7 when:
 - A task depends on fast-moving tooling such as Vite, Vitest, ESLint, npm,
   GitHub Actions, Playwright, or similar ecosystems.
 
-Prefer authoritative upstream documentation retrieved through Context7 over
-remembered API behavior when the two may differ.
+Prefer authoritative upstream documentation retrieved through Firecrawl or
+Context7 over remembered API behavior when the two may differ.
 
-Do NOT use Context7 merely for:
+Do NOT use Firecrawl or Context7 merely for:
 
 - Generic programming concepts.
 - Stable language syntax or standard-library behavior.
@@ -119,12 +127,13 @@ Do NOT use Context7 merely for:
 
 When dependency behavior is version-sensitive, first inspect the repository's
 actual dependency/version constraints (for example `package.json`,
-`package-lock.json`, or tool configuration), then query Context7 for documentation
-relevant to that version.
+`package-lock.json`, or tool configuration), then query Firecrawl and/or
+Context7 for documentation relevant to that version.
 
-If Context7 documentation conflicts with the repository's current implementation,
-do not silently rewrite the implementation. Call out the discrepancy and preserve
-existing behavior unless the task explicitly requires a migration or correction.
+If Firecrawl and/or Context7 documentation conflicts with the repository's
+current implementation, do not silently rewrite the implementation. Call out the
+discrepancy and preserve existing behavior unless the task explicitly requires a
+migration or correction.
 
 ## Quick Commands
 
@@ -170,8 +179,8 @@ Agents MUST NOT change the following without explicit human approval:
 
 - **Environment detection logic** (notably `src/lib/utils/env.js`) or introduce
   new environment modes.
-- **Content Security Policy** generation/behavior (`config/csp.js`, selected
-  by `config/env.js` and passed to the `sveltekit()` plugin through
+- **Content Security Policy** generation/behavior (`config/csp.js`, selected by
+  `config/env.js` and passed to the `sveltekit()` plugin through
   `config/sveltekit.js`, plus related `src/hooks.server.js` reporting headers)
   in a way that weakens enforcement.
 - **Audit-mode guarantees**: audit must remain hardened (no analytics, no
@@ -195,7 +204,8 @@ Agents MUST NOT invent deployment behavior. The current model is:
 If a change would affect build/deploy behavior, document assumptions and ask for
 confirmation.
 
-If referencing a workflow/config, point to the exact file path and branch it lives on.
+If referencing a workflow/config, point to the exact file path and branch it
+lives on.
 
 ### Secrets and sensitive data
 
@@ -213,7 +223,8 @@ respected):
 - Explain code and architecture; summarize behavior and risks.
 - Implement **incremental** features or routes that follow existing patterns.
 - Fix bugs and reduce flakiness in tests using minimal, targeted changes.
-  - For SPA E2E tests, prefer URL polling + page-ready assertions over navigation lifecycle waits.
+  - For SPA E2E tests, prefer URL polling + page-ready assertions over
+    navigation lifecycle waits.
 - Add/extend unit tests or E2E tests consistent with current test architecture.
 - Refactor for clarity **without changing behavior** (especially in security/env
   paths).
@@ -231,8 +242,9 @@ guardrails above require extra care and may require a quick human check:
   handling, CSP, adapter, and SvelteKit options; SvelteKit 3 no longer reads
   `svelte.config.js`)
 - `src/hooks.server.js` (request-time security headers / diagnostics)
-- `src/service-worker/index.js` (with its own `src/service-worker/tsconfig.json`)
-  and SW registration logic in `src/lib/registerServiceWorker.js`
+- `src/service-worker/index.js` (with its own
+  `src/service-worker/tsconfig.json`) and SW registration logic in
+  `src/lib/registerServiceWorker.js`
 - `src/lib/stores/posthog.js` and analytics init/gating
 - Auth, redirects, proxy/relay routes under `src/routes/relay-*`
 - Build tooling (`vite.config.js`, CI workflows, deploy scripts)

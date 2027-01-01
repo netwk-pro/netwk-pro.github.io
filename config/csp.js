@@ -29,7 +29,7 @@ This file is part of Network Pro.
  *
  * @type {string}
  */
-const cspReportUri = 'https://csp.netwk.pro/.netlify/functions/csp-report';
+const cspReportUri = "https://csp.netwk.pro/.netlify/functions/csp-report";
 
 /**
  * Trusted origin for Matomo analytics resources and requests.
@@ -39,7 +39,7 @@ const cspReportUri = 'https://csp.netwk.pro/.netlify/functions/csp-report';
  *
  * @type {`https://${string}.${string}`}
  */
-const matomoOrigin = 'https://analytics.netwk.pro';
+const matomoOrigin = "https://analytics.netwk.pro";
 
 /**
  * Content Security Policy directives shared by every environment.
@@ -50,15 +50,15 @@ const matomoOrigin = 'https://analytics.netwk.pro';
  * @type {CspDirectives}
  */
 const sharedCspDirectives = {
-  'default-src': ['self'],
-  'style-src': ['self', 'unsafe-inline'],
-  'img-src': ['self', 'data:'],
-  'font-src': ['self', 'data:'],
-  'form-action': ['self'],
-  'base-uri': ['self'],
-  'object-src': ['none'],
-  'frame-ancestors': ['none'],
-  'upgrade-insecure-requests': true,
+  "default-src": ["self"],
+  "style-src": ["self", "unsafe-inline"],
+  "img-src": ["self", "data:"],
+  "font-src": ["self", "data:"],
+  "form-action": ["self"],
+  "base-uri": ["self"],
+  "object-src": ["none"],
+  "frame-ancestors": ["none"],
+  "upgrade-insecure-requests": true,
 };
 
 /**
@@ -71,10 +71,10 @@ const sharedCspDirectives = {
  */
 const productionCspDirectives = {
   ...sharedCspDirectives,
-  'script-src': ['self', matomoOrigin],
-  'connect-src': ['self', matomoOrigin],
-  'report-uri': [cspReportUri],
-  'report-to': ['csp-endpoint'],
+  "script-src": ["self", matomoOrigin],
+  "connect-src": ["self", matomoOrigin],
+  "report-uri": [cspReportUri],
+  "report-to": ["csp-endpoint"],
 };
 
 /**
@@ -87,8 +87,8 @@ const productionCspDirectives = {
  */
 const auditCspDirectives = {
   ...sharedCspDirectives,
-  'script-src': ['self'],
-  'connect-src': ['self'],
+  "script-src": ["self"],
+  "connect-src": ["self"],
 };
 
 /**
@@ -103,16 +103,16 @@ const auditCspDirectives = {
  */
 const debugCspDirectives = {
   ...sharedCspDirectives,
-  'script-src': [
-    'self',
-    'unsafe-eval',
-    'http://localhost:*',
-    'ws://localhost:*',
+  "script-src": [
+    "self",
+    "unsafe-eval",
+    "http://localhost:*",
+    "ws://localhost:*",
   ],
-  'style-src': ['self', 'unsafe-inline', 'http://localhost:*'],
-  'img-src': ['self', 'data:', 'http://localhost:*'],
-  'connect-src': ['self', 'http://localhost:*', 'ws://localhost:*'],
-  'report-uri': ['/api/mock-csp'],
+  "style-src": ["self", "unsafe-inline", "http://localhost:*"],
+  "img-src": ["self", "data:", "http://localhost:*"],
+  "connect-src": ["self", "http://localhost:*", "ws://localhost:*"],
+  "report-uri": ["/api/mock-csp"],
 };
 
 /**
@@ -136,7 +136,7 @@ export function createCsp(environment) {
   const { isAudit, isDebug } = environment;
 
   return {
-    mode: 'auto',
+    mode: "auto",
     ...(isDebug
       ? { reportOnly: debugCspDirectives }
       : { directives: isAudit ? auditCspDirectives : productionCspDirectives }),

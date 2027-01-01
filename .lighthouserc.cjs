@@ -9,29 +9,28 @@ This file is part of Network Pro.
 module.exports = {
   ci: {
     collect: {
-      url: ['https://netwk.pro'],
+      url: ["https://netwk.pro"],
       numberOfRuns: 1,
       settings: {
         onlyCategories: [
-          'performance',
-          'accessibility',
-          'best-practices',
-          'seo',
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo",
         ],
         disableFullPageScreenshot: true,
       },
     },
     assert: {
-      preset: 'none',
-      assertions: {
-        // Add budget checks by asserting that "resource-summary" does not exceed budget
-        'resource-summary': ['error', { budgetPath: 'budget.json' }],
-      },
+      // LHCI converts each budget.json entry into a resource-summary size or
+      // count assertion. budgetsFile cannot be combined with preset or
+      // assertions; LHCI rejects the config if either is also set.
+      budgetsFile: "budget.json",
     },
     upload: {
-      target: 'filesystem',
-      outputDir: './.lighthouseci',
-      reporter: ['html', 'json'],
+      target: "filesystem",
+      outputDir: "./.lighthouseci",
+      reporter: ["html", "json"],
     },
   },
 };

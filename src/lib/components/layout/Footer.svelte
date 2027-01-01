@@ -7,25 +7,25 @@ This file is part of Network Pro.
 ========================================================================== -->
 
 <script>
-  import { resolve } from '$app/paths';
-  import { bySvg, ccSvg } from '#lib';
-  import { CONSTANTS } from '#lib';
+  import { resolve } from "$app/paths";
+  import { bySvg, ccSvg } from "#lib";
+  import { CONSTANTS } from "#lib";
 
   const { COMPANY_INFO, PAGE } = CONSTANTS;
 
   // Dynamic links for licensing and trademark
-  const ccbyLink = resolve('/legal#cc-by');
-  const gnugplLink = resolve('/legal#gnu-gpl');
-  const trademarkLink = resolve('/legal#trademark');
+  const ccbyLink = resolve("/legal#cc-by");
+  const gnugplLink = resolve("/legal#gnu-gpl");
+  const trademarkLink = resolve("/legal#trademark");
 
   /** @type {string} */
-  const creatorUrl = 'https://netwk.pro';
+  const creatorUrl = "https://netwk.pro";
 
   /** @type {string} */
-  const businessName = 'Network Pro Strategies, LLC';
+  const businessName = "Network Pro Strategies, LLC";
 
   /** @type {string} */
-  const creatorSlogan = 'Locking Down Networks...';
+  const creatorSlogan = "Locking Down Networks...";
 
   /**
    * Icon used in a license object.
@@ -46,25 +46,25 @@ This file is part of Network Pro.
 
   const licenses = [
     {
-      type: 'CC BY 4.0',
+      type: "CC BY 4.0",
       url: ccbyLink,
-      externalUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      externalUrl: "https://creativecommons.org/licenses/by/4.0/",
       icons: [
         {
           src: ccSvg,
-          alt: 'Creative Commons BY',
+          alt: "Creative Commons BY",
         },
         {
           src: bySvg,
-          alt: 'Creative Commons BY',
+          alt: "Creative Commons BY",
         },
       ],
     },
     {
-      type: 'GNU GPL',
+      type: "GNU GPL",
       url: gnugplLink,
-      externalUrl: 'https://fsf.org',
-      description: 'Free Software Foundation',
+      externalUrl: "https://fsf.org",
+      description: "Free Software Foundation",
     },
   ];
 
@@ -73,15 +73,15 @@ This file is part of Network Pro.
    * @type {Object}
    */
   const namespaceAttributes = {
-    'xmlns:cc': 'http://creativecommons.org/ns#',
-    'xmlns:dct': 'http://purl.org/dc/terms/',
+    "xmlns:cc": "http://creativecommons.org/ns#",
+    "xmlns:dct": "http://purl.org/dc/terms/",
   };
 
   /**
    * Relation attributes for license links.
    * @type {string}
    */
-  const relLicense = 'license noopener noreferrer';
+  const relLicense = "license noopener noreferrer";
 </script>
 
 <!-- BEGIN FOOTER -->
@@ -111,7 +111,7 @@ This file is part of Network Pro.
   <p>
     Licensed under
     {#each licenses as license, index}
-      {#if license.type === 'CC BY 4.0'}
+      {#if license.type === "CC BY 4.0"}
         <a href={license.url} rel={relLicense}>
           <strong>{license.type}</strong>
         </a>
@@ -131,12 +131,12 @@ This file is part of Network Pro.
         <a href={license.url} rel={relLicense}>
           <strong>{license.type}</strong>
         </a>, as published by the
-        <a rel={PAGE.REL} href={license.externalUrl} target={PAGE.BLANK}
-          >{license.description}</a
-        >, either version 3 of the License or (at your option) any later
+        <a rel={PAGE.REL} href={license.externalUrl} target={PAGE.BLANK}>
+          {license.description}
+        </a>, either version 3 of the License or (at your option) any later
         version.
       {/if}
-      {index < licenses.length - 1 ? ' and the ' : ''}
+      {index < licenses.length - 1 ? " and the " : ""}
     {/each}
   </p>
 </div>

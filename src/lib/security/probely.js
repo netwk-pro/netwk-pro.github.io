@@ -24,27 +24,27 @@ This file is part of Network Pro.
  */
 export function isProbelyScanner({ ua, ip }) {
   const PROBELY_UA_FRAGMENTS = [
-    'probelyspdr/',
-    'probelyfp/',
-    'probelymrkt/',
-    'probelysc/',
-    'python-httpx/',
+    "probelyspdr/",
+    "probelyfp/",
+    "probelymrkt/",
+    "probelysc/",
+    "python-httpx/",
   ];
   const PROBELY_IPS = [
-    '18.235.241.170',
-    '52.65.214.19',
-    '13.237.213.25',
-    '52.19.40.38',
-    '44.205.45.120',
-    '3.104.172.219',
-    '13.211.189.220',
-    '52.16.191.244',
+    "18.235.241.170",
+    "52.65.214.19",
+    "13.237.213.25",
+    "52.19.40.38",
+    "44.205.45.120",
+    "3.104.172.219",
+    "13.211.189.220",
+    "52.16.191.244",
   ];
 
   if (!ua && !ip) return false;
 
-  const normalizedUA = ua?.toLowerCase() ?? '';
-  const normalizedIP = ip?.trim() ?? '';
+  const normalizedUA = ua?.toLowerCase() ?? "";
+  const normalizedIP = ip?.trim() ?? "";
 
   return (
     PROBELY_UA_FRAGMENTS.some((fragment) =>

@@ -7,9 +7,9 @@ This file is part of Network Pro.
 ========================================================================== -->
 
 <script>
-  import { CONSTANTS } from '#lib';
+  import { CONSTANTS } from "#lib";
   // Import logo images
-  import { logoPng, logoWbp } from '#lib';
+  import { logoPng, logoWbp } from "#lib";
 
   const { COMPANY_INFO } = CONSTANTS;
 
@@ -17,19 +17,19 @@ This file is part of Network Pro.
    * Decoding mode for the image.
    * @type {"sync" | "async" | "auto"}
    */
-  export let decoding = 'sync';
+  export let decoding = "sync";
 
   /**
    * Loading mode for the image.
    * @type {"eager" | "lazy"}
    */
-  export let loading = 'eager';
+  export let loading = "eager";
 
   /**
    * Optional extra CSS classes for the logo image.
    * @type {string}
    */
-  export let className = '';
+  export let className = "";
 
   /**
    * Alt text for the logo image.
@@ -41,13 +41,13 @@ This file is part of Network Pro.
    * First part of the company slogan.
    * @type {string}
    */
-  export let sloganA = 'Locking Down Networks';
+  export let sloganA = "Locking Down Networks";
 
   /**
    * Second part of the company slogan.
    * @type {string}
    */
-  export let sloganB = 'Unlocking Confidence™';
+  export let sloganB = "Unlocking Confidence™";
 
   /**
    * Enable/disable display of the slogan.
@@ -65,7 +65,7 @@ This file is part of Network Pro.
    * Fetch priority for the logo image.
    * @type {"high" | "low" | "auto"}
    */
-  export let fetchpriority = 'high';
+  export let fetchpriority = "high";
 </script>
 
 <!-- BEGIN LOGO AND SITE TITLE -->
@@ -74,7 +74,7 @@ This file is part of Network Pro.
   <img
     {decoding}
     {loading}
-    class={`logo${className ? ` ${className}` : ''}`}
+    class={`logo${className ? ` ${className}` : ""}`}
     src={logoPng}
     {alt}
     {fetchpriority} />
@@ -90,7 +90,8 @@ This file is part of Network Pro.
 <div class="spacer"></div>
 
 {#if showTagline}
-  <h2 class="index-title2"
-    >{['Security', 'Networking', 'Privacy'].join(' \u00A0 | \u00A0 ')}</h2>
+  <h2 class="index-title2">
+    {["Security", "Networking", "Privacy"].join(" \u00A0 | \u00A0 ")}
+  </h2>
 {/if}
 <!-- END LOGO AND SITE TITLE -->

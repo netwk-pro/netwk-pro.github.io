@@ -38,20 +38,25 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
+      - name: Set up Socket Firewall
+        uses: socketdev/action@v1
+        with:
+          mode: firewall-free
+
       - name: Upgrade npm
-        run: npm install -g npm@12.2.3
+        run: sfw npm install -g npm@12.2.3
 
       - name: Install Node.js dependencies
-        run: npm ci
+        run: sfw npm ci
 
       - name: Build site
-        run: npm run build
+        run: sfw npm run build
 
       - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
+        run: sfw npx playwright install --with-deps
 
       - name: Run Playwright tests
-        run: NODE_ENV=test npx playwright test
+        run: NODE_ENV=test sfw npx playwright test
 
       - name: Upload Playwright report
         if: always()

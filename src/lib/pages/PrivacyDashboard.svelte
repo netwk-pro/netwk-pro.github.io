@@ -7,34 +7,34 @@ This file is part of Network Pro.
 ========================================================================== -->
 
 <script>
-  import { resolve } from '$app/paths';
-  import { onMount } from 'svelte';
+  import { resolve } from "$app/paths";
+  import { onMount } from "svelte";
 
   import {
     trackingPreferences,
     setOptIn,
     setOptOut,
     clearPrefs,
-  } from '#lib/stores/trackingPreferences.js';
+  } from "#lib/stores/trackingPreferences.js";
 
-  import { CONSTANTS } from '#lib';
+  import { CONSTANTS } from "#lib";
 
   const { CONTACT, PAGE, NAV } = CONSTANTS;
 
   /** @type {string} */
-  const privacyPolicy = resolve('/privacy');
+  const privacyPolicy = resolve("/privacy");
 
   /** @type {string} */
-  const prightsLink = resolve('/privacy-rights');
+  const prightsLink = resolve("/privacy-rights");
 
   /** @type {string} */
-  const trackingLink = resolve('/privacy-dashboard#tracking');
+  const trackingLink = resolve("/privacy-dashboard#tracking");
 
   /** @type {string} */
-  const rightsLink = resolve('/privacy-dashboard#rights');
+  const rightsLink = resolve("/privacy-dashboard#rights");
 
   /** @type {string} */
-  const topLink = resolve('/privacy-dashboard#top');
+  const topLink = resolve("/privacy-dashboard#top");
 
   /** @type {boolean} */
   let optedOut = $derived($trackingPreferences.optedOut);
@@ -54,10 +54,10 @@ This file is part of Network Pro.
    */
   function confirmPreference() {
     if (optedIn) {
-      console.log('[Tracking] User confirmed opt-in');
+      console.log("[Tracking] User confirmed opt-in");
       setOptIn();
     } else if (optedOut) {
-      console.log('[Tracking] User confirmed opt-out');
+      console.log("[Tracking] User confirmed opt-out");
       setOptOut();
     } else {
       return;
@@ -72,10 +72,10 @@ This file is part of Network Pro.
   function toggleTracking(value) {
     confirmed = false;
     if (value) {
-      console.log('[Tracking] User opted out');
+      console.log("[Tracking] User opted out");
       setOptOut();
     } else {
-      console.log('[Tracking] User cleared opt-out');
+      console.log("[Tracking] User cleared opt-out");
       clearPrefs();
     }
   }
@@ -87,17 +87,17 @@ This file is part of Network Pro.
   function toggleOptIn(value) {
     confirmed = false;
     if (value) {
-      console.log('[Tracking] User opted in');
+      console.log("[Tracking] User opted in");
       setOptIn();
     } else {
-      console.log('[Tracking] User cleared opt-in');
+      console.log("[Tracking] User cleared opt-in");
       clearPrefs();
     }
   }
 
   onMount(() => {
     console.log(
-      '[PrivacyDashboard] Tracking status:',
+      "[PrivacyDashboard] Tracking status:",
       $trackingPreferences.status,
     );
   });
@@ -141,12 +141,15 @@ This file is part of Network Pro.
   <h3>Tracking Preferences</h3>
 
   <p>
-    <strong
-      >Analytics tracking is automatically disabled when a user's browser sends
-      a "Do Not Track" (DNT) or <a
+    <strong>
+      Analytics tracking is automatically disabled when a user's browser sends a
+      "Do Not Track" (DNT) or <a
         rel={PAGE.REL}
         href="https://globalprivacycontrol.org/"
-        target={PAGE.BLANK}>"Global Privacy Control" (GPC / Sec-GPC)</a> signal.</strong>
+        target={PAGE.BLANK}>
+        "Global Privacy Control" (GPC / Sec-GPC)
+      </a> signal.
+    </strong>
     Your browser settings are honored by default. If you make a manual tracking choice
     on this site, that choice is stored in a browser cookie and takes precedence over
     the browser signal.
@@ -154,15 +157,15 @@ This file is part of Network Pro.
 
   <p>
     You can view your current tracking status below, along with manual opt-out
-    and opt-in settings. <strong
-      >If you opt out, Matomo analytics tracking remains disabled; if you opt
-      in, analytics tracking is enabled.</strong> Your selection will persist until
-    manually updated.
+    and opt-in settings. <strong>
+      If you opt out, Matomo analytics tracking remains disabled; if you opt in,
+      analytics tracking is enabled.
+    </strong> Your selection will persist until manually updated.
   </p>
 
   &nbsp;
 
-  {#if trackingStatus && trackingStatus !== '⏳ Checking tracking preferences...'}
+  {#if trackingStatus && trackingStatus !== "⏳ Checking tracking preferences..."}
     <p id="tracking-status" aria-live="polite">
       <strong>Tracking Status:</strong>
       {trackingStatus}
@@ -214,7 +217,7 @@ This file is part of Network Pro.
       Keeps your current choice and records that you reviewed it.
     </p>
     <p aria-live="polite">
-      {confirmed ? 'Your tracking preference has been confirmed.' : ''}
+      {confirmed ? "Your tracking preference has been confirmed." : ""}
     </p>
   {/if}
 
@@ -241,9 +244,9 @@ This file is part of Network Pro.
 <section id="rights">
   <h3>Your Rights and Choices</h3>
 
-  <p
-    ><em>We do not sell your personal information under any circumstances.</em
-    ></p>
+  <p>
+    <em>We do not sell your personal information under any circumstances.</em>
+  </p>
   <p>
     However, under applicable state, federal, and international privacy laws,
     you may have the right to:
@@ -255,9 +258,9 @@ This file is part of Network Pro.
       to legal and contractual limitations;
     </li>
     <li>
-      <strong
-        >Restrict or object to the processing of your personal data</strong> in certain
-      circumstances, as permitted by law;
+      <strong>
+        Restrict or object to the processing of your personal data
+      </strong> in certain circumstances, as permitted by law;
     </li>
     <li><strong>Opt out</strong> of direct marketing communications.</li>
   </ul>
@@ -267,21 +270,25 @@ This file is part of Network Pro.
     and the European Union under laws such as the <a
       rel={PAGE.REL}
       href="https://oag.ca.gov/privacy/ccpa"
-      target={PAGE.BLANK}>California Consumer Privacy Act (CCPA)</a
-    >, the California Privacy Rights Act (CPRA), and the
-    <a rel={PAGE.REL} href="https://gdpr.eu/what-is-gdpr/" target={PAGE.BLANK}
-      >EU General Data Protection Regulation (GDPR)</a
-    >, we voluntarily extend these rights to all users, regardless of residency.
+      target={PAGE.BLANK}>
+      California Consumer Privacy Act (CCPA)
+    </a>, the California Privacy Rights Act (CPRA), and the
+    <a rel={PAGE.REL} href="https://gdpr.eu/what-is-gdpr/" target={PAGE.BLANK}>
+      EU General Data Protection Regulation (GDPR)
+    </a>, we voluntarily extend these rights to all users, regardless of
+    residency.
   </p>
   <p>
     To exercise any of these rights, you may submit a request through our <a
       href={prightsLink}
-      target={PAGE.BLANK}>Privacy Rights Request Form</a
-    >. Alternatively, you can email us at
-    <strong
-      ><a href={`mailto:${CONTACT.PRIVACY_LINK}`} target={PAGE.BLANK}
-        >{CONTACT.PRIVACY_LINK}</a
-      ></strong>
+      target={PAGE.BLANK}>
+      Privacy Rights Request Form
+    </a>. Alternatively, you can email us at
+    <strong>
+      <a href={`mailto:${CONTACT.PRIVACY_LINK}`} target={PAGE.BLANK}>
+        {CONTACT.PRIVACY_LINK}
+      </a>
+    </strong>
     with the subject line: "<strong>Privacy Rights Preferences</strong>".
   </p>
 </section>

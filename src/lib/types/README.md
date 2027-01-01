@@ -8,9 +8,9 @@ This file is part of Network Pro.
 
 # Typing Policy
 
-This directory contains JSDoc-based type definitions for reusable modules
-within the Network Pro codebase. The goal is to provide meaningful IntelliSense,
-editor documentation, and lightweight type safety without requiring TypeScript
+This directory contains JSDoc-based type definitions for reusable modules within
+the Network Pro codebase. The goal is to provide meaningful IntelliSense, editor
+documentation, and lightweight type safety without requiring TypeScript
 conversion.
 
 ## Scope and Philosophy
@@ -43,8 +43,13 @@ TypeScript build requirement.
 Copyright &copy; 2025, 2026  
 **[Network Pro Strategies](https://netwk.pro) (Network Pro&trade;)**
 
-Network Pro&trade;, the shield logo, and the "Locking Down Networks...&trade;" slogan are [trademarks](https://netwk.pro/legal#trademark) of Network Pro Strategies.
+Network Pro&trade;, the shield logo, and the "Locking Down Networks...&trade;"
+slogan are [trademarks](https://netwk.pro/legal#trademark) of Network Pro
+Strategies.
 
-Licensed under **[CC BY 4.0](https://netwk.pro/legal#cc-by)** and the **[GNU GPL](https://netwk.pro/legal#gnu-gpl)**, as published by the [Free Software Foundation](https://www.fsf.org), either version 3 of the License, or (at your option) any later version.
+Licensed under **[CC BY 4.0](https://netwk.pro/legal#cc-by)** and the
+**[GNU GPL](https://netwk.pro/legal#gnu-gpl)**, as published by the
+[Free Software Foundation](https://www.fsf.org), either version 3 of the
+License, or (at your option) any later version.
 
 </span>

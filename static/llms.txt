@@ -1,0 +1,33 @@
+# Network Pro™ — Security, Networking, Privacy
+
+## Complete site content
+
+- [Full site content](https://netwk.pro/llms-ctx.txt): Combined Markdown content from the site's pages.
+
+> Locking Down Networks, Unlocking Confidence™ | Network Pro Strategies
+
+Base URL: https://netwk.pro/index.md
+
+The following sections list pages on Network Pro™ grouped by topic.
+
+## Main
+- [About Us — Network Pro™](https://netwk.pro/about/index.md): About Us
+- [Public PGP Keys — Network Pro™](https://netwk.pro/pgp/index.md): Public encryption keys for secure communication
+- [FOSS Spotlight — Network Pro™](https://netwk.pro/foss/index.md): FOSS Spotlight
+
+## Legal
+- [Privacy Policy — Network Pro™](https://netwk.pro/privacy/index.md): Privacy Policy
+- [Privacy Dashboard — Network Pro™](https://netwk.pro/privacy-dashboard/index.md): Privacy Dashboard
+- [Website Terms of Use — Network Pro™](https://netwk.pro/terms-of-use/index.md): Website Terms of Use
+- [Legal, Copyright, and Licensing — Network Pro™](https://netwk.pro/legal/index.md): Legal, Copyright, and Licensing
+- [Consulting Terms and Conditions — Network Pro™](https://netwk.pro/terms-conditions/index.md): Consulting Terms and Conditions
+
+## License
+- [Creative Commons Attribution 4.0 International](https://netwk.pro/bin/license/CC-BY-4.0.md): CC-BY-4.0
+- [GNU General Public License v3.0](https://netwk.pro/bin/license/COPYING.md): GNU GPL v3.0
+
+## .well-known
+- [DNT Policy](https://netwk.pro/.well-known/dnt-policy.txt)
+- [GPC](https://netwk.pro/.well-known/gpc.json)
+- [humans.txt](https://netwk.pro/.well-known/humans.txt)
+- [security.txt](https://netwk.pro/.well-known/security.txt)

@@ -2,46 +2,55 @@
 #
 # Copyright © 2025-2026 Network Pro Strategies (Network Pro™)
 # SPDX-License-Identifier: CC-BY-4.0 OR GPL-3.0-or-later
-# This file is part of Network Pro
+# This file is part of Network Pro.
 #
 # www.robotstxt.org
+# Content Signals: https://contentsignals.org/  (IETF draft: draft-iab-aipref)
 
 User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 
 # --- Disallow dev and CI/CD artifacts
+Disallow: /tests$
+Disallow: /tests?
 Disallow: /tests/
+Disallow: /scripts$
+Disallow: /scripts?
 Disallow: /scripts/
-Disallow: /playwright-report/
+Disallow: /playwright-report
+Disallow: /reports$
+Disallow: /reports?
 Disallow: /reports/
+Disallow: /coverage$
+Disallow: /coverage?
 Disallow: /coverage/
+Disallow: /build$
+Disallow: /build?
 Disallow: /build/
-Disallow: /.lighthouseci/
+Disallow: /.lighthouseci
 
 # --- Dynamic / redirect handlers
 Disallow: /relay-
+Disallow: /api$
+Disallow: /api?
 Disallow: /api/
-Disallow: /api/mock-csp
-
-# --- Stub and form routes
-Disallow: /contact
-Disallow: /privacy-rights
-Disallow: /consultation
-Disallow: /links
-Disallow: /posts
 
 # --- Error / system routes
-Disallow: /..404
-Disallow: /status
+Disallow: /status$
+Disallow: /status?
+Disallow: /status/
 
 # --- Service utilities or PWA
 Disallow: /service-worker
-Disallow: /service-worker.js
 
 # --- Futureproof catch-alls
-Disallow: /admin
-Disallow: /preview
+Disallow: /admin$
+Disallow: /admin?
+Disallow: /admin/
+Disallow: /preview$
+Disallow: /preview?
+Disallow: /preview/
 Disallow: /redirect
-Disallow: /mock-csp
 Disallow: /csp
 
 # Allow everything else
@@ -49,3 +58,4 @@ Allow: /
 
 # Inform bots where to find the sitemap
 Sitemap: https://netwk.pro/sitemap.xml
+# llms.txt: https://netwk.pro/llms.txt

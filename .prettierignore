@@ -8,6 +8,7 @@
 static/.well-known/dnt-policy.txt
 .claude/settings.local.json
 .claude/skills
+.agents/skills
 
 # Licenses
 static/bin/license

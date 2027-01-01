@@ -15,23 +15,23 @@ This file is part of Network Pro.
  * @updated 2026-11-28
  */
 
-import { devices } from '@playwright/test';
-import fs from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { devices } from "@playwright/test";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 
 // Get the list of available devices
 const deviceList = Object.keys(devices);
 
 // Log the devices to the console
-console.log('Available Devices:');
+console.log("Available Devices:");
 console.log(deviceList);
 
 // Write the devices to a JSON file in the project root. The path is resolved
 // from this script's location, not the current directory, so the file always
 // lands in the project root (one level above scripts/), wherever it is run from.
 const outputFilePath = fileURLToPath(
-  new URL('../devices-list.json', import.meta.url),
+  new URL("../devices-list.json", import.meta.url),
 );
-fs.writeFileSync(outputFilePath, JSON.stringify(deviceList, null, 2), 'utf-8');
+fs.writeFileSync(outputFilePath, JSON.stringify(deviceList, null, 2), "utf-8");
 
 console.log(`Device list has been saved to ${outputFilePath}`);

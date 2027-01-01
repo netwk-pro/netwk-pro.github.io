@@ -16,22 +16,22 @@ This file is part of Network Pro.
  * @updated 2026-11-26
  */
 
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const capture = vi.fn();
 
-vi.mock('$app/env', () => ({ browser: true }));
-vi.mock('#lib/stores/posthog.js', () => ({
+vi.mock("$app/env", () => ({ browser: true }));
+vi.mock("#lib/stores/posthog.js", () => ({
   capture: (...args) => capture(...args),
   initPostHog: vi.fn(),
 }));
-vi.mock('#lib/registerServiceWorker.js', () => ({
+vi.mock("#lib/registerServiceWorker.js", () => ({
   registerServiceWorker: vi.fn(),
 }));
 
-const { trackPageview } = await import('#lib/utils/initAnalytics.js');
+const { trackPageview } = await import("#lib/utils/initAnalytics.js");
 
-const ORIGIN = 'https://netwk.pro';
+const ORIGIN = "https://netwk.pro";
 
 /**
  * Build a minimal AfterNavigate-shaped object.
@@ -56,64 +56,64 @@ function nav(type, fromPath, toPath) {
   };
 }
 
-describe('trackPageview', () => {
+describe("trackPageview", () => {
   beforeEach(() => {
     capture.mockClear();
   });
 
-  it('records one pageview for the initial page load without a referrer override', () => {
-    trackPageview(nav('enter', null, '/about'));
+  it("records one pageview for the initial page load without a referrer override", () => {
+    trackPageview(nav("enter", null, "/about"));
 
     expect(capture).toHaveBeenCalledTimes(1);
-    expect(capture).toHaveBeenCalledWith('$pageview');
+    expect(capture).toHaveBeenCalledWith("$pageview");
   });
 
-  it.each(['link', 'goto', 'popstate', 'form'])(
-    'records one pageview with the previous page as referrer for a %s transition',
+  it.each(["link", "goto", "popstate", "form"])(
+    "records one pageview with the previous page as referrer for a %s transition",
     (type) => {
-      trackPageview(nav(type, '/about', '/foss'));
+      trackPageview(nav(type, "/about", "/foss"));
 
       expect(capture).toHaveBeenCalledTimes(1);
-      expect(capture).toHaveBeenCalledWith('$pageview', {
+      expect(capture).toHaveBeenCalledWith("$pageview", {
         referrer: `${ORIGIN}/about`,
       });
     },
   );
 
-  it('keeps the full previous URL, including query and hash, as referrer', () => {
-    trackPageview(nav('link', '/privacy?x=1#top', '/legal#cc-by'));
+  it("keeps the full previous URL, including query and hash, as referrer", () => {
+    trackPageview(nav("link", "/privacy?x=1#top", "/legal#cc-by"));
 
-    expect(capture).toHaveBeenCalledWith('$pageview', {
+    expect(capture).toHaveBeenCalledWith("$pageview", {
       referrer: `${ORIGIN}/privacy?x=1#top`,
     });
   });
 
-  it('treats a query-string change on the same path as a page transition', () => {
-    trackPageview(nav('goto', '/posts', '/posts?page=2'));
+  it("treats a query-string change on the same path as a page transition", () => {
+    trackPageview(nav("goto", "/posts", "/posts?page=2"));
 
     expect(capture).toHaveBeenCalledTimes(1);
   });
 
-  it('ignores hash-only navigation on the same page', () => {
+  it("ignores hash-only navigation on the same page", () => {
     trackPageview(
-      nav('link', '/privacy-dashboard', '/privacy-dashboard#rights'),
+      nav("link", "/privacy-dashboard", "/privacy-dashboard#rights"),
     );
     trackPageview(
-      nav('popstate', '/privacy-dashboard#rights', '/privacy-dashboard'),
+      nav("popstate", "/privacy-dashboard#rights", "/privacy-dashboard"),
     );
 
     expect(capture).not.toHaveBeenCalled();
   });
 
-  it('ignores a same-page link (refresh of the current URL)', () => {
-    trackPageview(nav('link', '/about', '/about'));
+  it("ignores a same-page link (refresh of the current URL)", () => {
+    trackPageview(nav("link", "/about", "/about"));
 
     expect(capture).not.toHaveBeenCalled();
   });
 
-  it('records a pageview without referrer if a non-enter navigation lacks a source', () => {
-    trackPageview(nav('goto', null, '/about'));
+  it("records a pageview without referrer if a non-enter navigation lacks a source", () => {
+    trackPageview(nav("goto", null, "/about"));
 
-    expect(capture).toHaveBeenCalledWith('$pageview');
+    expect(capture).toHaveBeenCalledWith("$pageview");
   });
 });

@@ -7,19 +7,19 @@ This file is part of Network Pro.
 ========================================================================== -->
 
 <script>
-  import { resolve } from '$app/paths';
-  import { CONSTANTS, getQR, PGP_KEYS } from '#lib';
+  import { resolve } from "$app/paths";
+  import { CONSTANTS, getQR, PGP_KEYS } from "#lib";
 
   const { COMPANY_INFO, CONTACT, PAGE } = CONSTANTS;
   const pgpKeys = PGP_KEYS.filter(
-    (k) => k.id === 'pgp-support' || k.id === 'pgp-contact',
+    (k) => k.id === "pgp-support" || k.id === "pgp-contact",
   );
 
   /**
    * URL to the Contact Form route
    * @type {string}
    */
-  const contactLink = resolve('/contact');
+  const contactLink = resolve("/contact");
 
   /**
    * URL to the Consultation route
@@ -31,19 +31,19 @@ This file is part of Network Pro.
    * URL to the PGP route
    * @type {string}
    */
-  const pgpLink = resolve('/pgp');
+  const pgpLink = resolve("/pgp");
 
   /**
    * HTML attribute for async image decoding
    * @type {"async" | "sync" | "auto"}
    */
-  const decoding = 'async';
+  const decoding = "async";
 
   /**
    * HTML attribute for lazy loading images
    * @type {"lazy" | "eager"}
    */
-  const loading = 'lazy';
+  const loading = "lazy";
 
   /**
    * Navigation links for the page
@@ -56,14 +56,14 @@ This file is part of Network Pro.
    */
   const navLinks = [
     {
-      label: 'SPDX-License-Identifier',
-      href: 'https://spdx.dev/learn/handling-license-info',
+      label: "SPDX-License-Identifier",
+      href: "https://spdx.dev/learn/handling-license-info",
       target: PAGE.BLANK,
-      text: 'CC-BY-4.0 OR GPL-3.0-or-later',
+      text: "CC-BY-4.0 OR GPL-3.0-or-later",
     },
     {
-      label: 'Docs',
-      href: 'https://docs.netwk.pro',
+      label: "Docs",
+      href: "https://docs.netwk.pro",
       target: PAGE.SELF,
     },
   ];
@@ -79,22 +79,22 @@ This file is part of Network Pro.
 
   /** @type {ContactAssets} */
   const contactAssets = {
-    vcf: '/bin/contact.vcf',
-    ...getQR('vcard'),
-    supportAsc: '/pgp/support@netwk.pro.asc',
-    contactAsc: '/pgp/contact@s.neteng.pro.asc',
+    vcf: "/bin/contact.vcf",
+    ...getQR("vcard"),
+    supportAsc: "/pgp/support@netwk.pro.asc",
+    contactAsc: "/pgp/contact@s.neteng.pro.asc",
   };
 
-  const supportFp = pgpKeys[0]?.fingerprint?.split(' ') ?? [];
-  const contactFp = pgpKeys[1]?.fingerprint?.split(' ') ?? [];
+  const supportFp = pgpKeys[0]?.fingerprint?.split(" ") ?? [];
+  const contactFp = pgpKeys[1]?.fingerprint?.split(" ") ?? [];
 </script>
 
 <!-- BEGIN TITLE -->
 <section id="top">
   <span class="small-text">
     <a rel={PAGE.REL} href={navLinks[0].href} target={navLinks[0].target}>
-      {navLinks[0].label}</a
-    >: &nbsp;<code>{navLinks[0].text}</code>
+      {navLinks[0].label}
+    </a>: &nbsp;<code>{navLinks[0].text}</code>
   </span>
 </section>
 
@@ -162,9 +162,9 @@ This file is part of Network Pro.
 </p>
 
 <p>
-  We also offer <strong
-    >limited consulting on a selective, case-by-case basis</strong
-  >, typically aligned with our research focus areas, including:
+  We also offer <strong>
+    limited consulting on a selective, case-by-case basis
+  </strong>, typically aligned with our research focus areas, including:
 </p>
 
 <ul>
@@ -194,8 +194,9 @@ This file is part of Network Pro.
 <p>
   Interested in our work or exploring a potential collaboration? <a
     href={contactLink}
-    target={PAGE.BLANK}>Let's connect</a
-  >.
+    target={PAGE.BLANK}>
+    Let's connect
+  </a>.
 </p>
 
 <p>
@@ -219,9 +220,9 @@ This file is part of Network Pro.
 
 <p>
   You can find our PGP keys and a downloadable vCard with contact information
-  below. For a complete list of public keys, visit the <a href={pgpLink}
-    >dedicated PGP page</a
-  >.
+  below. For a complete list of public keys, visit the <a href={pgpLink}>
+    dedicated PGP page
+  </a>.
 </p>
 
 <!-- BEGIN PGP KEYS -->
@@ -243,10 +244,11 @@ This file is part of Network Pro.
         </td>
         <td class="pgp-col2">
           <p>
-            <strong
-              ><a rel={PAGE.REL} href={pgpKeys[0].opgp} target={PAGE.BLANK}>
+            <strong>
+              <a rel={PAGE.REL} href={pgpKeys[0].opgp} target={PAGE.BLANK}>
                 {pgpKeys[0].email}
-              </a></strong>
+              </a>
+            </strong>
           </p>
           <p>
             <a
@@ -261,8 +263,8 @@ This file is part of Network Pro.
             <strong>Fingerprint:</strong><br />
             {#if supportFp.length}
               <span class="fingerprint">
-                {supportFp.slice(0, supportFp.length / 2).join(' ')}<br />
-                {supportFp.slice(supportFp.length / 2).join(' ')}
+                {supportFp.slice(0, supportFp.length / 2).join(" ")}<br />
+                {supportFp.slice(supportFp.length / 2).join(" ")}
               </span>
             {/if}
           </p>
@@ -273,10 +275,11 @@ This file is part of Network Pro.
       <tr>
         <td class="pgp-col1">
           <p>
-            <strong
-              ><a rel={PAGE.REL} href={pgpKeys[1].opgp} target={PAGE.BLANK}>
+            <strong>
+              <a rel={PAGE.REL} href={pgpKeys[1].opgp} target={PAGE.BLANK}>
                 {pgpKeys[1].email}
-              </a></strong>
+              </a>
+            </strong>
           </p>
           <p>
             <a
@@ -291,8 +294,8 @@ This file is part of Network Pro.
             <strong>Fingerprint:</strong><br />
             {#if contactFp.length}
               <span class="fingerprint">
-                {contactFp.slice(0, contactFp.length / 2).join(' ')}<br />
-                {contactFp.slice(contactFp.length / 2).join(' ')}
+                {contactFp.slice(0, contactFp.length / 2).join(" ")}<br />
+                {contactFp.slice(contactFp.length / 2).join(" ")}
               </span>
             {/if}
           </p>
@@ -335,8 +338,9 @@ This file is part of Network Pro.
               type="text/vcard"
               download
               target={PAGE.BLANK}>
-              <strong
-                >vcf &nbsp;<span class="fas fa-file-arrow-down"></span></strong>
+              <strong>
+                vcf &nbsp;<span class="fas fa-file-arrow-down"></span>
+              </strong>
             </a>
           </p>
         </td>

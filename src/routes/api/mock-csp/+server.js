@@ -11,9 +11,9 @@ export async function OPTIONS() {
   return new Response(null, {
     status: 204,
     headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
     },
   });
 }
@@ -22,17 +22,17 @@ export async function OPTIONS() {
 export async function POST({ request }) {
   try {
     const data = await request.json();
-    console.log('🔶 [Mock CSP] Payload:', data);
+    console.log("🔶 [Mock CSP] Payload:", data);
   } catch {
-    console.warn('⚠️ [Mock CSP] No JSON body provided.');
+    console.warn("⚠️ [Mock CSP] No JSON body provided.");
   }
 
   return new Response(null, {
     status: 204,
     headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
     },
   });
 }

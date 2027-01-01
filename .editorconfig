@@ -25,29 +25,29 @@ trim_trailing_whitespace = true
 [*.{bat,cmd}]
 end_of_line = crlf
 
-; Cascading Stylesheets - maintain desired indent size
+; Cascading Stylesheets
 [*.css]
 indent_size = 2
 
-; HTML files - maintain desired indent size
+; HTML files
 [*.{html,htm}]
 indent_size = 2
 
-; JavaScript files -
+; JavaScript files
 [*.{mjs,cjs,js,ts}]
 curly_bracket_next_line = true
 quote_type = single
 
-; JSON files (normal and commented version) -
+; JSON files (normal and commented version)
 [*.{json,jsonc}]
 indent_size = 2
 quote_type = double
 
-; Make - match it own default syntax
+; Make
 [Makefile]
 indent_style = tab
 
-; Markdown files - preserve trail spaces that means break line
+; Markdown files - preserve line breaks
 [*.{md,markdown}]
 trim_trailing_whitespace = false
 
@@ -56,10 +56,10 @@ trim_trailing_whitespace = false
 charset = utf-8-bom
 end_of_line = crlf
 
-; Svelte files - maintain desired indent size
+; Svelte files
 [*.svelte]
 indent_size = 2
 
-; YML config files - match it own default syntax
+; YML config files
 [*.{yaml,yml}]
 indent_size = 2

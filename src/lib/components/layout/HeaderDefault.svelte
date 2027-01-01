@@ -7,17 +7,17 @@ This file is part of Network Pro.
 ========================================================================== -->
 
 <script>
-  import { resolve } from '$app/paths';
-  import { CONSTANTS } from '#lib';
+  import { resolve } from "$app/paths";
+  import { CONSTANTS } from "#lib";
 
   const { PAGE, LINKS } = CONSTANTS;
 
-  const homeLink = resolve('/');
-  const aboutLink = resolve('/about');
-  const lhubLink = resolve('/links');
-  const fossLink = resolve('/foss');
+  const homeLink = resolve("/");
+  const aboutLink = resolve("/about");
+  const lhubLink = resolve("/links");
+  const fossLink = resolve("/foss");
   const discussLink =
-    'https://github.com/netwk-pro/netwk-pro.github.io/discussions';
+    "https://github.com/netwk-pro/netwk-pro.github.io/discussions";
 
   /**
    * Navigation link object.
@@ -34,24 +34,24 @@ This file is part of Network Pro.
    * @type {NavItem[]}
    */
   const nav = [
-    { label: 'home', href: homeLink, external: false },
-    { label: 'about', href: aboutLink, external: false },
+    { label: "home", href: homeLink, external: false },
+    { label: "about", href: aboutLink, external: false },
     {
-      label: 'blog',
+      label: "blog",
       href: LINKS.BLOG,
       target: PAGE.SELF,
       external: false,
     },
-    { label: 'foss', href: fossLink, external: false },
+    { label: "foss", href: fossLink, external: false },
     {
-      label: 'discussions',
+      label: "discussions",
       href: discussLink,
       target: PAGE.BLANK,
       external: true,
       redirect: false,
     },
     {
-      label: 'link hub',
+      label: "link hub",
       href: lhubLink,
       target: PAGE.BLANK,
       external: true,
@@ -63,7 +63,7 @@ This file is part of Network Pro.
    * Relation attribute for external links.
    * @type {string}
    */
-  const rel = 'noopener noreferrer';
+  const rel = "noopener noreferrer";
 </script>
 
 <!-- BEGIN DEFAULT HEADER -->
@@ -74,9 +74,10 @@ This file is part of Network Pro.
           <i class="fas fa-arrow-up-right-from-square fa-2xs" aria-hidden="true"
           ></i>
         </span>{/if}
-    </a>{#if index < nav.length - 1}{#if label === 'foss'}<br />{:else}<span
-          class="gold-separator">|</span
-        >{/if}{/if}
+    </a>{#if index < nav.length - 1}{#if label === "foss"}<br />{:else}<span
+          class="gold-separator">
+          |
+        </span>{/if}{/if}
   {/each}
 </nav>
 <!-- END DEFAULT HEADER -->

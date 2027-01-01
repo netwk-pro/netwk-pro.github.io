@@ -243,7 +243,11 @@ export function cacheClientNavigation(navigation) {
  * updates activate when an eligible internal navigation requests activation.
  */
 export function registerServiceWorker() {
-  const disableSW = window.__DISABLE_SW__ || location.search.includes('nosw');
+  // Keep the URL check: disableSw.js is deferred, so it may not have set
+  // __DISABLE_SW__ yet when this runs.
+  const disableSW =
+    window.__DISABLE_SW__ ||
+    new URLSearchParams(location.search).has('nosw');
 
   if (disableSW) {
     console.warn('[SW-CLIENT] Registration disabled via diagnostic mode');

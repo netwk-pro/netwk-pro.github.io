@@ -17,16 +17,16 @@ This file is part of Network Pro.
  * @updated 2026-11-27
  */
 
-import { spawn } from 'node:child_process';
-import { existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 // ESM replacement for __dirname
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 /** Report targets accepted on the CLI. Validated before any path is built. */
-const ALLOWED_TARGETS = new Set(['client', 'server']);
+const ALLOWED_TARGETS = new Set(["client", "server"]);
 
 const target = process.argv[2];
 
@@ -38,11 +38,11 @@ if (!ALLOWED_TARGETS.has(target)) {
 // Path is built only from the validated target and fixed segments
 const filePath = join(
   __dirname,
-  '..',
-  'reports',
+  "..",
+  "reports",
   target,
-  'coverage',
-  'index.html',
+  "coverage",
+  "index.html",
 );
 
 if (!existsSync(filePath)) {
@@ -58,9 +58,9 @@ if (!existsSync(filePath)) {
  * - Linux: xdg-open
  */
 const openers = {
-  win32: 'explorer.exe',
-  darwin: 'open',
-  linux: 'xdg-open',
+  win32: "explorer.exe",
+  darwin: "open",
+  linux: "xdg-open",
 };
 
 const command = openers[process.platform];
@@ -75,16 +75,16 @@ if (!command) {
 // spawn failures are treated as errors.
 const child = spawn(command, [filePath], {
   shell: false,
-  stdio: 'ignore',
+  stdio: "ignore",
   detached: true,
 });
 
-child.on('error', (err) => {
+child.on("error", (err) => {
   console.error(`❌ Failed to open coverage report: ${err.message}`);
   process.exit(1);
 });
 
-child.on('spawn', () => {
+child.on("spawn", () => {
   console.log(`✅ Opened coverage report for "${target}"`);
   child.unref();
 });

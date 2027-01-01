@@ -8,7 +8,7 @@ name: Weekly DAST Scan (Probely)
 
 on:
   schedule:
-    - cron: '0 9 * * 2' # Every Tuesday, 9 AM UTC
+    - cron: "0 9 * * 2" # Every Tuesday, 9 AM UTC
   workflow_dispatch:
 
 jobs:

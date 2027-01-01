@@ -6,7 +6,7 @@ SPDX-License-Identifier: CC-BY-4.0 OR GPL-3.0-or-later
 This file is part of Network Pro.
 ========================================================================== */
 
-import type { HandleClientError } from '@sveltejs/kit/hooks';
+import type { HandleClientError } from "@sveltejs/kit/hooks";
 
 // Client-only lifecycle hooks
 
@@ -39,7 +39,7 @@ function isNetworkFailure(error: unknown): boolean {
  * @param input - The caught error, its kind, and the navigation event
  */
 export const handleError: HandleClientError = (input) => {
-  if (input.kind !== 'unknown') return;
+  if (input.kind !== "unknown") return;
 
   // Client-side navigation loads route data with fetch(). If the network is
   // unavailable, fall back to a full-page navigation so the service worker
@@ -55,7 +55,7 @@ export const handleError: HandleClientError = (input) => {
     return;
   }
 
-  console.error('[CLIENT] Unhandled error:', input.error);
+  console.error("[CLIENT] Unhandled error:", input.error);
 
   // Future: send to error reporting service
   // e.g., Sentry.captureException(input.error);

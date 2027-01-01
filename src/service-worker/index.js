@@ -10,40 +10,40 @@ This file is part of Network Pro.
 
 // Type checking for this file is governed by src/service-worker/tsconfig.json,
 // which extends $app/tsconfig/service-worker (WebWorker lib, no DOM).
-import { version } from '$app/env';
-import { immutable } from '$app/manifest';
-import { self as sw } from '$app/service-worker';
+import { version } from "$app/env";
+import { immutable } from "$app/manifest";
+import { self as sw } from "$app/service-worker";
 
 const isDev = import.meta.env.DEV;
-const CACHE_PREFIX = 'cache-networkpro-';
+const CACHE_PREFIX = "cache-networkpro-";
 const ASSET_CACHE = `${CACHE_PREFIX}assets-${version}`;
 const PAGE_CACHE = `${CACHE_PREFIX}pages-${version}`;
 
 /** @type {Set<string>} */
-const OFFLINE_NAVIGATION_PATHS = new Set(['/', '/about', '/pgp']);
+const OFFLINE_NAVIGATION_PATHS = new Set(["/", "/about", "/pgp"]);
 
 // Only static files with a specific offline or PWA purpose are precached. Build
 // assets remain safe to include as a group because SvelteKit generates and
 // versions that finite list for this deployment.
 /** @type {string[]} */
 const REQUIRED_STATIC_ASSETS = [
-  '/disableSw.js',
-  '/offline.html',
-  '/offline.min.css',
+  "/disableSw.js",
+  "/offline.html",
+  "/offline.min.css",
 ];
 
 /** @type {string[]} */
 const OPTIONAL_STATIC_ASSETS = [
-  '/favicon.ico',
-  '/icon-192x192.png',
-  '/icon-512x512-maskable.png',
-  '/icon-512x512.png',
-  '/icon-about.png',
-  '/icon-contact.png',
-  '/icon-splash.png',
-  '/manifest.json',
-  '/webfonts/fa-brands-400.woff2',
-  '/webfonts/fa-solid-900.woff2',
+  "/favicon.ico",
+  "/icon-192x192.png",
+  "/icon-512x512-maskable.png",
+  "/icon-512x512.png",
+  "/icon-about.png",
+  "/icon-contact.png",
+  "/icon-splash.png",
+  "/manifest.json",
+  "/webfonts/fa-brands-400.woff2",
+  "/webfonts/fa-solid-900.woff2",
 ];
 
 // $app/manifest lists Vite build files as `{ path }` objects relative to the
@@ -66,8 +66,8 @@ const OPTIONAL_ASSETS = [...new Set(OPTIONAL_STATIC_ASSETS)];
 const PRECACHED_PATHS = new Set([...REQUIRED_ASSETS, ...OPTIONAL_ASSETS]);
 
 if (isDev) {
-  console.log('[SW] Required precache assets:', REQUIRED_ASSETS);
-  console.log('[SW] Optional precache assets:', OPTIONAL_ASSETS);
+  console.log("[SW] Required precache assets:", REQUIRED_ASSETS);
+  console.log("[SW] Optional precache assets:", OPTIONAL_ASSETS);
 }
 
 /**
@@ -84,7 +84,7 @@ async function cacheOptionalAssets(cache, assets) {
   );
 
   results.forEach((result, index) => {
-    if (result.status === 'rejected') {
+    if (result.status === "rejected") {
       console.warn(
         `[SW] Optional asset was not precached: ${assets[index]}`,
         result.reason,
@@ -110,7 +110,7 @@ async function installWorker() {
     throw error;
   }
 
-  if (isDev) console.log('[SW] Precache completed');
+  if (isDev) console.log("[SW] Precache completed");
 }
 
 /**
@@ -129,7 +129,7 @@ async function deleteOldCaches() {
           cacheName.startsWith(CACHE_PREFIX) && !currentCaches.has(cacheName),
       )
       .map((cacheName) => {
-        if (isDev) console.log('[SW] Deleting old cache:', cacheName);
+        if (isDev) console.log("[SW] Deleting old cache:", cacheName);
         return caches.delete(cacheName);
       }),
   );
@@ -145,9 +145,9 @@ async function enableNavigationPreload() {
 
   try {
     await sw.registration.navigationPreload.enable();
-    if (isDev) console.log('[SW] Navigation preload enabled');
+    if (isDev) console.log("[SW] Navigation preload enabled");
   } catch (error) {
-    console.warn('[SW] Navigation preload could not be enabled:', error);
+    console.warn("[SW] Navigation preload could not be enabled:", error);
   }
 }
 
@@ -158,8 +158,8 @@ async function enableNavigationPreload() {
  * @returns {string}
  */
 function getNavigationPath(url) {
-  if (url.pathname === '/') return '/';
-  return url.pathname.replace(/\/$/, '');
+  if (url.pathname === "/") return "/";
+  return url.pathname.replace(/\/$/, "");
 }
 
 /**
@@ -193,17 +193,17 @@ function isCacheableNavigationResponse(requestUrl, response) {
   if (
     !shouldCacheNavigation(requestUrl) ||
     response.status !== 200 ||
-    response.type === 'opaque' ||
+    response.type === "opaque" ||
     response.redirected
   ) {
     return false;
   }
 
-  const contentType = response.headers.get('content-type')?.toLowerCase();
-  if (!contentType?.includes('text/html')) return false;
+  const contentType = response.headers.get("content-type")?.toLowerCase();
+  if (!contentType?.includes("text/html")) return false;
 
-  const cacheControl = response.headers.get('cache-control')?.toLowerCase();
-  if (cacheControl?.includes('no-store') || cacheControl?.includes('private')) {
+  const cacheControl = response.headers.get("cache-control")?.toLowerCase();
+  if (cacheControl?.includes("no-store") || cacheControl?.includes("private")) {
     return false;
   }
 
@@ -231,7 +231,7 @@ async function cacheNavigationResponse(url, response) {
   const cache = await caches.open(PAGE_CACHE);
   await cache.put(getNavigationCacheKey(url), response);
 
-  if (isDev) console.log('[SW] Cached navigation:', url.pathname);
+  if (isDev) console.log("[SW] Cached navigation:", url.pathname);
 }
 
 /**
@@ -245,7 +245,7 @@ async function cacheNavigationResponse(url, response) {
 function cacheNavigationInBackground(event, url, response) {
   event.waitUntil(
     cacheNavigationResponse(url, response.clone()).catch((error) => {
-      console.warn('[SW] Navigation response was not cached:', error);
+      console.warn("[SW] Navigation response was not cached:", error);
     }),
   );
 }
@@ -264,14 +264,14 @@ async function getOfflineNavigationResponse(url) {
   }
 
   const assetCache = await caches.open(ASSET_CACHE);
-  const offline = await assetCache.match('/offline.html');
+  const offline = await assetCache.match("/offline.html");
   if (offline) return offline;
 
-  return new Response('<h1>Offline</h1>', {
+  return new Response("<h1>Offline</h1>", {
     status: 503,
     headers: {
-      'Cache-Control': 'no-store',
-      'Content-Type': 'text/html; charset=utf-8',
+      "Cache-Control": "no-store",
+      "Content-Type": "text/html; charset=utf-8",
     },
   });
 }
@@ -297,7 +297,7 @@ async function handleNavigation(event, url) {
   } catch (error) {
     if (isDev) {
       console.warn(
-        '[SW] Navigation failed; using an offline response:',
+        "[SW] Navigation failed; using an offline response:",
         event.request.url,
         error,
       );
@@ -330,17 +330,17 @@ async function handlePrecachedAsset(request, url) {
  */
 function isNetworkOnlyPath(url) {
   return (
-    url.pathname === '/api' ||
-    url.pathname.startsWith('/api/') ||
-    url.pathname.startsWith('/relay-')
+    url.pathname === "/api" ||
+    url.pathname.startsWith("/api/") ||
+    url.pathname.startsWith("/relay-")
   );
 }
 
-sw.addEventListener('install', (event) => {
+sw.addEventListener("install", (event) => {
   event.waitUntil(installWorker());
 });
 
-sw.addEventListener('activate', (event) => {
+sw.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       await Promise.all([deleteOldCaches(), enableNavigationPreload()]);
@@ -361,7 +361,7 @@ sw.addEventListener('activate', (event) => {
  * @returns {Promise<void>}
  */
 async function cacheClientNavigation(href) {
-  if (typeof href !== 'string') return;
+  if (typeof href !== "string") return;
 
   /** @type {URL} */
   let url;
@@ -375,32 +375,32 @@ async function cacheClientNavigation(href) {
 
   try {
     const response = await fetch(getNavigationCacheKey(url).url, {
-      headers: { Accept: 'text/html' },
+      headers: { Accept: "text/html" },
     });
     await cacheNavigationResponse(url, response);
   } catch (error) {
-    console.warn('[SW] Client navigation was not cached:', error);
+    console.warn("[SW] Client navigation was not cached:", error);
   }
 }
 
 // Updated workers remain waiting until a controlled client begins an eligible
 // internal navigation. That navigation activates the update for every tab;
 // controllerchange then reloads each tab under the new worker.
-sw.addEventListener('message', (event) => {
+sw.addEventListener("message", (event) => {
   const type = event.data?.type;
 
-  if (type === 'ACTIVATE_WAITING_WORKER') {
+  if (type === "ACTIVATE_WAITING_WORKER") {
     event.waitUntil(sw.skipWaiting());
     return;
   }
 
-  if (type === 'CACHE_NAVIGATION') {
+  if (type === "CACHE_NAVIGATION") {
     event.waitUntil(cacheClientNavigation(event.data.url));
   }
 });
 
-sw.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+sw.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
 
   const requestUrl = new URL(event.request.url);
 
@@ -409,7 +409,7 @@ sw.addEventListener('fetch', (event) => {
   if (requestUrl.origin !== location.origin) return;
   if (isNetworkOnlyPath(requestUrl)) return;
 
-  if (event.request.mode === 'navigate') {
+  if (event.request.mode === "navigate") {
     event.respondWith(handleNavigation(event, requestUrl));
     return;
   }

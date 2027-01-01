@@ -17,15 +17,15 @@ This file is part of Network Pro.
 import {
   remindUserToReconsent,
   trackingPreferences,
-} from '#lib/stores/trackingPreferences.js';
-import { detectEnvironment } from '#lib/utils/env.js';
-import { get, writable } from 'svelte/store';
+} from "#lib/stores/trackingPreferences.js";
+import { detectEnvironment } from "#lib/utils/env.js";
+import { get, writable } from "svelte/store";
 
-const MATOMO_BASE_URL = 'https://analytics.netwk.pro/';
+const MATOMO_BASE_URL = "https://analytics.netwk.pro/";
 const MATOMO_SCRIPT_URL = `${MATOMO_BASE_URL}matomo.js`;
 const MATOMO_TRACKER_URL = `${MATOMO_BASE_URL}matomo.php`;
-const MATOMO_SITE_ID = '1';
-const MATOMO_DOMAINS = ['*.netwk.pro'];
+const MATOMO_SITE_ID = "1";
+const MATOMO_DOMAINS = ["*.netwk.pro"];
 
 /**
  * Tracks whether tracking would be allowed based on cookies, DNT/GPC, and user preference.
@@ -83,8 +83,8 @@ function getMatomoQueue() {
  * @returns {boolean}
  */
 function shouldLoadAnalytics() {
-  if (typeof window === 'undefined') return false;
-  if (import.meta.env.PUBLIC_CODEX === 'true') return false;
+  if (typeof window === "undefined") return false;
+  if (import.meta.env.PUBLIC_CODEX === "true") return false;
 
   const env = detectEnvironment();
   if (env.isAudit || env.isDebug || env.isCI || env.isTest) return false;
@@ -112,7 +112,7 @@ function loadMatomoScript() {
       return;
     }
 
-    const script = document.createElement('script');
+    const script = document.createElement("script");
     script.async = true;
     script.src = MATOMO_SCRIPT_URL;
     script.onload = () => {
@@ -121,7 +121,7 @@ function loadMatomoScript() {
     };
     script.onerror = () => {
       matomoLoadPromise = null;
-      reject(new Error('[Analytics] Failed to load Matomo script'));
+      reject(new Error("[Analytics] Failed to load Matomo script"));
     };
 
     document.head.append(script);
@@ -155,7 +155,7 @@ function mirrorConsentToMatomo({ enabled }) {
   const queue = getMatomoQueue();
 
   if (!enabled) {
-    queue.push(['optUserOut']);
+    queue.push(["optUserOut"]);
     return;
   }
 
@@ -169,7 +169,7 @@ function mirrorConsentToMatomo({ enabled }) {
     return;
   }
 
-  queue.push(['forgetUserOptOut']);
+  queue.push(["forgetUserOptOut"]);
 }
 
 /**
@@ -181,10 +181,10 @@ async function initMatomo() {
 
   const queue = getMatomoQueue();
   if (!matomoConfigured) {
-    queue.push(['setDomains', MATOMO_DOMAINS]);
-    queue.push(['enableLinkTracking']);
-    queue.push(['setTrackerUrl', MATOMO_TRACKER_URL]);
-    queue.push(['setSiteId', MATOMO_SITE_ID]);
+    queue.push(["setDomains", MATOMO_DOMAINS]);
+    queue.push(["enableLinkTracking"]);
+    queue.push(["setTrackerUrl", MATOMO_TRACKER_URL]);
+    queue.push(["setSiteId", MATOMO_SITE_ID]);
     matomoConfigured = true;
 
     // Keep Matomo's own opt-out state in step with later consent changes.
@@ -204,7 +204,7 @@ async function initMatomo() {
  * @returns {Promise<void>}
  */
 export async function initPostHog() {
-  if (initialized || typeof window === 'undefined') return;
+  if (initialized || typeof window === "undefined") return;
 
   initialized = true;
 
@@ -238,35 +238,35 @@ export function capture(event, properties = {}) {
 
   const queue = getMatomoQueue();
 
-  if (event === '$pageview') {
-    if (typeof properties.referrer === 'string') {
-      queue.push(['setReferrerUrl', properties.referrer]);
+  if (event === "$pageview") {
+    if (typeof properties.referrer === "string") {
+      queue.push(["setReferrerUrl", properties.referrer]);
     }
-    queue.push(['setCustomUrl', window.location.href]);
-    queue.push(['setDocumentTitle', document.title]);
-    queue.push(['trackPageView']);
+    queue.push(["setCustomUrl", window.location.href]);
+    queue.push(["setDocumentTitle", document.title]);
+    queue.push(["trackPageView"]);
     return;
   }
 
   const category =
-    typeof properties.category === 'string' ? properties.category : event;
+    typeof properties.category === "string" ? properties.category : event;
   const action =
-    typeof properties.action === 'string' ? properties.action : 'capture';
+    typeof properties.action === "string" ? properties.action : "capture";
   const name =
-    typeof properties.name === 'string'
+    typeof properties.name === "string"
       ? properties.name
-      : typeof properties.label === 'string'
+      : typeof properties.label === "string"
         ? properties.label
-        : typeof properties.target_url === 'string'
+        : typeof properties.target_url === "string"
           ? properties.target_url
           : undefined;
   const value =
-    typeof properties.value === 'number' && Number.isFinite(properties.value)
+    typeof properties.value === "number" && Number.isFinite(properties.value)
       ? properties.value
       : undefined;
 
   queue.push(
-    ['trackEvent', category, action, name, value].filter(
+    ["trackEvent", category, action, name, value].filter(
       (entry) => entry !== undefined,
     ),
   );
@@ -290,8 +290,8 @@ export function identify(id, properties = {}) {
  * @returns {void}
  */
 export function _resetPostHog() {
-  if (import.meta.env.MODE === 'production') {
-    console.warn('[Analytics] _resetPostHog() called in production - no-op');
+  if (import.meta.env.MODE === "production") {
+    console.warn("[Analytics] _resetPostHog() called in production - no-op");
     return;
   }
 
@@ -309,7 +309,7 @@ export function _resetPostHog() {
   trackingEnabled.set(false);
   showReminder.set(false);
 
-  if (typeof window !== 'undefined') {
+  if (typeof window !== "undefined") {
     const matomoWindow = /** @type {MatomoWindow} */ (window);
     matomoWindow._paq = [];
   }

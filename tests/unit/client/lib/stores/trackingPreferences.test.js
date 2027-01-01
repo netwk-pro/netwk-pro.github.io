@@ -17,8 +17,8 @@ This file is part of Network Pro.
  * @updated 2026-11-28
  */
 
-import { get } from 'svelte/store';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { get } from "svelte/store";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import {
   clearPrefs,
@@ -27,7 +27,7 @@ import {
   setOptIn,
   setOptOut,
   trackingPreferences,
-} from '#lib/stores/trackingPreferences.js';
+} from "#lib/stores/trackingPreferences.js";
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -36,8 +36,8 @@ const DAY = 24 * 60 * 60 * 1000;
  * @returns {void}
  */
 function clearAllCookies() {
-  for (const pair of document.cookie.split(';')) {
-    const name = pair.split('=')[0].trim();
+  for (const pair of document.cookie.split(";")) {
+    const name = pair.split("=")[0].trim();
     if (name) document.cookie = `${name}=; Max-Age=0; path=/`;
   }
 }
@@ -62,11 +62,11 @@ function storePreference(name, ageDays) {
  * @returns {void}
  */
 function setSignals({ dnt = false, gpc = false }) {
-  Object.defineProperty(navigator, 'doNotTrack', {
+  Object.defineProperty(navigator, "doNotTrack", {
     configurable: true,
-    get: () => (dnt ? '1' : null),
+    get: () => (dnt ? "1" : null),
   });
-  Object.defineProperty(navigator, 'globalPrivacyControl', {
+  Object.defineProperty(navigator, "globalPrivacyControl", {
     configurable: true,
     get: () => gpc,
   });
@@ -81,7 +81,7 @@ function timestamp() {
   return match ? Number(match[1]) : null;
 }
 
-describe('remindUserToReconsent', () => {
+describe("remindUserToReconsent", () => {
   beforeEach(() => {
     clearAllCookies();
     setSignals({});
@@ -93,15 +93,15 @@ describe('remindUserToReconsent', () => {
     setSignals({});
   });
 
-  it('does not remind with default settings', () => {
+  it("does not remind with default settings", () => {
     expect(get(trackingPreferences).enabled).toBe(true);
     expect(get(remindUserToReconsent)).toBe(false);
   });
 
   it.each([
-    ['DNT', { dnt: true }],
-    ['GPC', { gpc: true }],
-  ])('does not remind when only %s is set', (_label, signals) => {
+    ["DNT", { dnt: true }],
+    ["GPC", { gpc: true }],
+  ])("does not remind when only %s is set", (_label, signals) => {
     setSignals(signals);
     refreshTrackingPreferences();
 
@@ -110,41 +110,41 @@ describe('remindUserToReconsent', () => {
   });
 
   it.each([
-    ['opt-in', 'enable_tracking'],
-    ['opt-out', 'disable_tracking'],
-  ])('does not remind for a recent manual %s', (_label, name) => {
+    ["opt-in", "enable_tracking"],
+    ["opt-out", "disable_tracking"],
+  ])("does not remind for a recent manual %s", (_label, name) => {
     storePreference(/** @type {any} */ (name), 179);
 
     expect(get(remindUserToReconsent)).toBe(false);
   });
 
   it.each([
-    ['opt-in', 'enable_tracking'],
-    ['opt-out', 'disable_tracking'],
-  ])('reminds for a manual %s older than 180 days', (_label, name) => {
+    ["opt-in", "enable_tracking"],
+    ["opt-out", "disable_tracking"],
+  ])("reminds for a manual %s older than 180 days", (_label, name) => {
     storePreference(/** @type {any} */ (name), 181);
 
     expect(get(remindUserToReconsent)).toBe(true);
   });
 
   it.each([
-    ['opt-in', 'enable_tracking'],
-    ['opt-out', 'disable_tracking'],
-  ])('reminds for a manual %s without a timestamp', (_label, name) => {
+    ["opt-in", "enable_tracking"],
+    ["opt-out", "disable_tracking"],
+  ])("reminds for a manual %s without a timestamp", (_label, name) => {
     storePreference(/** @type {any} */ (name), null);
 
     expect(get(remindUserToReconsent)).toBe(true);
   });
 
-  it('reminds for an old manual preference even when DNT or GPC is set', () => {
+  it("reminds for an old manual preference even when DNT or GPC is set", () => {
     setSignals({ dnt: true, gpc: true });
-    storePreference('enable_tracking', 200);
+    storePreference("enable_tracking", 200);
 
     expect(get(remindUserToReconsent)).toBe(true);
   });
 });
 
-describe('confirming, changing, or clearing a preference', () => {
+describe("confirming, changing, or clearing a preference", () => {
   /** @type {boolean[]} */
   let reminders;
 
@@ -165,8 +165,8 @@ describe('confirming, changing, or clearing a preference', () => {
     setSignals({});
   });
 
-  it('confirming an old opt-in clears the reminder and keeps tracking enabled', () => {
-    storePreference('enable_tracking', 200);
+  it("confirming an old opt-in clears the reminder and keeps tracking enabled", () => {
+    storePreference("enable_tracking", 200);
     expect(reminders.at(-1)).toBe(true);
     const before = get(trackingPreferences);
 
@@ -178,8 +178,8 @@ describe('confirming, changing, or clearing a preference', () => {
     expect(timestamp()).toBeGreaterThan(Date.now() - 60_000);
   });
 
-  it('confirming an old opt-out clears the reminder and keeps tracking disabled', () => {
-    storePreference('disable_tracking', 200);
+  it("confirming an old opt-out clears the reminder and keeps tracking disabled", () => {
+    storePreference("disable_tracking", 200);
     expect(reminders.at(-1)).toBe(true);
     const before = get(trackingPreferences);
 
@@ -190,8 +190,8 @@ describe('confirming, changing, or clearing a preference', () => {
     expect(timestamp()).toBeGreaterThan(Date.now() - 60_000);
   });
 
-  it('confirming a preference without a timestamp records one', () => {
-    storePreference('enable_tracking', null);
+  it("confirming a preference without a timestamp records one", () => {
+    storePreference("enable_tracking", null);
     expect(reminders.at(-1)).toBe(true);
 
     setOptIn();
@@ -201,15 +201,15 @@ describe('confirming, changing, or clearing a preference', () => {
   });
 
   it.each([
-    ['DNT opt-in', { dnt: true }, 'enable_tracking', true],
-    ['GPC opt-out', { gpc: true }, 'disable_tracking', false],
+    ["DNT opt-in", { dnt: true }, "enable_tracking", true],
+    ["GPC opt-out", { gpc: true }, "disable_tracking", false],
   ])(
-    'confirming a %s keeps the existing precedence over browser signals',
+    "confirming a %s keeps the existing precedence over browser signals",
     (_label, signals, name, enabled) => {
       setSignals(signals);
       storePreference(/** @type {any} */ (name), 200);
 
-      if (name === 'enable_tracking') setOptIn();
+      if (name === "enable_tracking") setOptIn();
       else setOptOut();
 
       expect(get(trackingPreferences).enabled).toBe(enabled);
@@ -217,8 +217,8 @@ describe('confirming, changing, or clearing a preference', () => {
     },
   );
 
-  it('changing an old preference clears the reminder', () => {
-    storePreference('enable_tracking', 200);
+  it("changing an old preference clears the reminder", () => {
+    storePreference("enable_tracking", 200);
 
     setOptOut();
 
@@ -226,8 +226,8 @@ describe('confirming, changing, or clearing a preference', () => {
     expect(get(trackingPreferences).enabled).toBe(false);
   });
 
-  it('clearing an old preference clears the reminder', () => {
-    storePreference('disable_tracking', 200);
+  it("clearing an old preference clears the reminder", () => {
+    storePreference("disable_tracking", 200);
 
     clearPrefs();
 

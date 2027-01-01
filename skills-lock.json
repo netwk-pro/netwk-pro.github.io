@@ -1,0 +1,59 @@
+{
+  "version": 2,
+  "skills": {
+    "git-commit": {
+      "commit": "ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b",
+      "computedHash": "90716f49501831c6c0679509b295495021eae83923d6a39035ce7c2d9cd2e8f2",
+      "skillPath": "skills/git-commit/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "modern-web-guidance": {
+      "computedHash": "51693003594266718f329e2e456fc1f7a6a51bf7b366efe8a4f5708e568c984f",
+      "installMode": "copy",
+      "source": "skills.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://skills.sh/p/bgzdwBJMUyWd72Ad",
+      "wellKnownDigest": "sha256:c9f6e9d01e8b68686e930f69e4330275f9ff05596f8c22f9219e70d2572975ed"
+    },
+    "playwright-best-practices": {
+      "commit": "0b75b5835a87de1fdd202ba965f3bc5a27738fdf",
+      "computedHash": "111e9d3e9d63dea34814120fb6583c0b28ee45371662801d8e8d8bdf4b05dcb0",
+      "skillPath": "playwright-best-practices/SKILL.md",
+      "source": "currents-dev/playwright-best-practices-skill",
+      "sourceType": "github"
+    },
+    "playwright-cli": {
+      "computedHash": "54c3f1e47b2566ecc3a2c1515823f77f4609edfe8029351924311dafc0d2ba66",
+      "installMode": "copy",
+      "source": "skills.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://skills.sh/p/bgzdwBJMUyWd72Ad",
+      "wellKnownDigest": "sha256:c57c0994030f78ec26714ea4681c5930f7481bed8af47440d846b1f2aae3b801"
+    },
+    "seo-audit": {
+      "computedHash": "1fcd5ce59043593504eefc9c03033667891d663d8c7968fd5d7ced2d7f0d9e1b",
+      "installMode": "copy",
+      "source": "skills.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://skills.sh/p/bgzdwBJMUyWd72Ad",
+      "wellKnownDigest": "sha256:a816ff675c5841091b5e0197e66fd4a63c852d473a229bcff0d9b83a1d12451c"
+    },
+    "svelte-code-writer": {
+      "computedHash": "8eccb2e23091d482aeaca1c95db6c5aa34d055ac2d0c9797efbbecbe5a8e4fd0",
+      "installMode": "copy",
+      "source": "skills.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://skills.sh/p/2jwD2qeIZ9px9i2C",
+      "wellKnownDigest": "sha256:6fef7675a3f86fc6627f826d00b7926dfe13a0ea7b80d6f15448bbb6a1c383bc"
+    },
+    "svelte-core-bestpractices": {
+      "computedHash": "6a021c4e3b459c760c1237cef5e7f338ddb591abb7c6dc6d860ed20767add2de",
+      "installMode": "copy",
+      "source": "skills.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://skills.sh/p/2jwD2qeIZ9px9i2C",
+      "wellKnownDigest": "sha256:1fed41e73dd93ac4d0705cecf148d299470e92a375182996512c185fbc152c5c"
+    }
+  }
+}
