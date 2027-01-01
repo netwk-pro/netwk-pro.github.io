@@ -34,18 +34,18 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 26
           package-manager-cache: false
 
       - name: Set up Socket Firewall
-        uses: socketdev/action@v1
+        uses: socketdev/action@937f824ec476dfd164d4a4d9995751427b0be143 # v1
         with:
           mode: firewall-free
 

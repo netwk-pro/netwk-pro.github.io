@@ -51,7 +51,7 @@ jobs:
           cache-dependency-path: package-lock.json
 
       - name: Set up Socket Firewall
-        uses: socketdev/action@v1
+        uses: socketdev/action@937f824ec476dfd164d4a4d9995751427b0be143 # v1
         with:
           mode: firewall-free
 
@@ -133,7 +133,7 @@ jobs:
           package-manager-cache: false
 
       - name: Set up Socket Firewall
-        uses: socketdev/action@v1
+        uses: socketdev/action@937f824ec476dfd164d4a4d9995751427b0be143 # v1
         with:
           mode: firewall-free
 
@@ -185,7 +185,7 @@ jobs:
           package-manager-cache: false
 
       - name: Set up Socket Firewall
-        uses: socketdev/action@v1
+        uses: socketdev/action@937f824ec476dfd164d4a4d9995751427b0be143 # v1
         with:
           mode: firewall-free
 
