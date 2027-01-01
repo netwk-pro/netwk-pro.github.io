@@ -15,37 +15,37 @@ This file is part of Network Pro.
  * @updated 2026-11-28
  */
 
-import TrackingReminderBanner from '#lib/components/TrackingReminderBanner.svelte';
-import { render, screen } from '@testing-library/svelte';
-import { describe, expect, it } from 'vitest';
+import TrackingReminderBanner from "#lib/components/TrackingReminderBanner.svelte";
+import { render, screen } from "@testing-library/svelte";
+import { describe, expect, it } from "vitest";
 
-describe('TrackingReminderBanner', () => {
-  it('renders a labeled complementary landmark', () => {
+describe("TrackingReminderBanner", () => {
+  it("renders a labeled complementary landmark", () => {
     render(TrackingReminderBanner);
 
     expect(
-      screen.getByRole('complementary', {
-        name: 'Tracking preference reminder',
+      screen.getByRole("complementary", {
+        name: "Tracking preference reminder",
       }),
     ).toBeInTheDocument();
-    expect(screen.queryByRole('dialog')).toBeNull();
-    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 
-  it('links to the Privacy Dashboard tracking section', () => {
+  it("links to the Privacy Dashboard tracking section", () => {
     render(TrackingReminderBanner);
 
-    const link = screen.getByRole('link', {
-      name: 'Review or confirm it in the Privacy Dashboard',
+    const link = screen.getByRole("link", {
+      name: "Review or confirm it in the Privacy Dashboard",
     });
-    expect(link).toHaveAttribute('href', '/privacy-dashboard#tracking');
-    expect(link).not.toHaveAttribute('target');
+    expect(link).toHaveAttribute("href", "/privacy-dashboard#tracking");
+    expect(link).not.toHaveAttribute("target");
   });
 
-  it('contains no controls that change the preference', () => {
+  it("contains no controls that change the preference", () => {
     render(TrackingReminderBanner);
 
-    expect(screen.queryByRole('button')).toBeNull();
-    expect(screen.queryByRole('checkbox')).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.queryByRole("checkbox")).toBeNull();
   });
 });

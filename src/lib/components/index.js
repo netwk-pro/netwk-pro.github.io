@@ -16,17 +16,17 @@ This file is part of Network Pro.
  * @updated 2026-11-28
  */
 
-export { default as Badges } from './Badges.svelte';
-export { default as CodeBlock } from './CodeBlock.svelte';
-export { default as ContainerSection } from './ContainerSection.svelte';
-export * from './foss/index.js';
-export { default as FullWidthSection } from './FullWidthSection.svelte';
-export { default as KeepAndroidOpenBanner } from './KeepAndroidOpenBanner.svelte';
-export * from './layout/index.js';
-export { default as LegalNav } from './LegalNav.svelte';
-export { default as Logo } from './Logo.svelte';
-export { default as MetaTags } from './MetaTags.svelte';
-export { default as PWAInstallButton } from './PWAInstallButton.svelte';
-export { default as RedirectPage } from './RedirectPage.svelte';
-export { default as SocialMedia } from './SocialMedia.svelte';
-export { default as TrackingReminderBanner } from './TrackingReminderBanner.svelte';
+export { default as Badges } from "./Badges.svelte";
+export { default as CodeBlock } from "./CodeBlock.svelte";
+export { default as ContainerSection } from "./ContainerSection.svelte";
+export * from "./foss/index.js";
+export { default as FullWidthSection } from "./FullWidthSection.svelte";
+export { default as KeepAndroidOpenBanner } from "./KeepAndroidOpenBanner.svelte";
+export * from "./layout/index.js";
+export { default as LegalNav } from "./LegalNav.svelte";
+export { default as Logo } from "./Logo.svelte";
+export { default as MetaTags } from "./MetaTags.svelte";
+export { default as PWAInstallButton } from "./PWAInstallButton.svelte";
+export { default as RedirectPage } from "./RedirectPage.svelte";
+export { default as SocialMedia } from "./SocialMedia.svelte";
+export { default as TrackingReminderBanner } from "./TrackingReminderBanner.svelte";

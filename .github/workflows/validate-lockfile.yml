@@ -30,8 +30,13 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
+      - name: Set up Socket Firewall
+        uses: socketdev/action@v1
+        with:
+          mode: firewall-free
+
       - name: Upgrade npm
-        run: npm install -g npm@12.2.3
+        run: sfw npm install -g npm@12.2.3
 
       - name: Check lockfile
-        run: npm ci --ignore-scripts --dry-run
+        run: sfw npm ci --ignore-scripts --dry-run

@@ -31,13 +31,13 @@ export function getUTMParams(url) {
     const { searchParams } = new URL(url);
 
     return {
-      utm_source: searchParams.get('utm_source') || undefined,
-      utm_medium: searchParams.get('utm_medium') || undefined,
-      utm_campaign: searchParams.get('utm_campaign') || undefined,
+      utm_source: searchParams.get("utm_source") || undefined,
+      utm_medium: searchParams.get("utm_medium") || undefined,
+      utm_campaign: searchParams.get("utm_campaign") || undefined,
     };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    console.warn('[getUTMParams] Invalid URL:', url, '-', message);
+    console.warn("[getUTMParams] Invalid URL:", url, "-", message);
     return {};
   }
 }

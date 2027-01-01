@@ -14,13 +14,13 @@ This file is part of Network Pro.
  * @updated 2025-09-17
  */
 
-import { describe, expect, it } from 'vitest';
-import { load } from '../../../src/routes/+layout.js';
+import { describe, expect, it } from "vitest";
+import { load } from "../../../src/routes/+layout.js";
 
-describe('Meta info', () => {
-  it('should have correct title and description', () => {
+describe("Meta info", () => {
+  it("should have correct title and description", () => {
     // Mock a URL similar to what SvelteKit provides
-    const mockUrl = new URL('http://localhost/');
+    const mockUrl = new URL("http://localhost/");
 
     const { meta } = load({ url: mockUrl });
 

@@ -15,9 +15,9 @@ This file is part of Network Pro.
  * @updated 2026-08-09
  */
 
-import { browser } from '$app/env';
-import { registerServiceWorker } from '#lib/registerServiceWorker.js';
-import { capture, initPostHog } from '#lib/stores/posthog.js';
+import { browser } from "$app/env";
+import { registerServiceWorker } from "#lib/registerServiceWorker.js";
+import { capture, initPostHog } from "#lib/stores/posthog.js";
 
 /**
  * Records a pageview for a completed SvelteKit navigation.
@@ -49,8 +49,8 @@ export function trackPageview(navigation) {
   const { type, from, to } = navigation;
   if (!to) return;
 
-  if (type === 'enter' || !from) {
-    capture('$pageview');
+  if (type === "enter" || !from) {
+    capture("$pageview");
     return;
   }
 
@@ -58,7 +58,7 @@ export function trackPageview(navigation) {
     from.url.pathname === to.url.pathname && from.url.search === to.url.search;
   if (isSamePage) return;
 
-  capture('$pageview', { referrer: from.url.href });
+  capture("$pageview", { referrer: from.url.href });
 }
 
 /**
@@ -73,7 +73,7 @@ export function trackPageview(navigation) {
 export function initAnalytics() {
   if (!browser) return () => {};
 
-  console.log('[APP] initAnalytics() running');
+  console.log("[APP] initAnalytics() running");
 
   registerServiceWorker();
   initPostHog();
@@ -83,26 +83,26 @@ export function initAnalytics() {
   const sendPageLeave = () => {
     if (hasFiredLeave) return;
     hasFiredLeave = true;
-    capture('$pageleave');
+    capture("$pageleave");
   };
 
-  window.addEventListener('pagehide', sendPageLeave);
-  window.addEventListener('beforeunload', sendPageLeave);
+  window.addEventListener("pagehide", sendPageLeave);
+  window.addEventListener("beforeunload", sendPageLeave);
 
   // Debug toggle logic
-  const isDev = import.meta.env.MODE === 'development';
+  const isDev = import.meta.env.MODE === "development";
   const urlParams = new URLSearchParams(window.location.search);
-  const debug = urlParams.get('debug') === 'true';
+  const debug = urlParams.get("debug") === "true";
 
   if (isDev || debug) {
-    console.log('ENV MODE =', import.meta.env.MODE);
-    console.log('isDev =', isDev);
-    console.log('debug param =', debug);
+    console.log("ENV MODE =", import.meta.env.MODE);
+    console.log("isDev =", isDev);
+    console.log("debug param =", debug);
   }
 
   // Clean up listeners when component is destroyed
   return () => {
-    window.removeEventListener('pagehide', sendPageLeave);
-    window.removeEventListener('beforeunload', sendPageLeave);
+    window.removeEventListener("pagehide", sendPageLeave);
+    window.removeEventListener("beforeunload", sendPageLeave);
   };
 }

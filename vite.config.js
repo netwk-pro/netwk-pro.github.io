@@ -6,23 +6,23 @@ SPDX-License-Identifier: CC-BY-4.0 OR GPL-3.0-or-later
 This file is part of Network Pro.
 ========================================================================= */
 
-import { sveltekit } from '@sveltejs/kit/vite';
-import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { isMainThread } from 'node:worker_threads';
-import { defineConfig } from 'vite';
-import devtoolsJson from 'vite-plugin-devtools-json';
-import lightningcssPlugin from 'vite-plugin-lightningcss';
+import { sveltekit } from "@sveltejs/kit/vite";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { isMainThread } from "node:worker_threads";
+import { defineConfig } from "vite";
+import devtoolsJson from "vite-plugin-devtools-json";
+import lightningcssPlugin from "vite-plugin-lightningcss";
 
-import { logBuildEnvironment, resolveEnvironment } from './config/env.js';
-import { createSvelteKitConfig } from './config/sveltekit.js';
+import { logBuildEnvironment, resolveEnvironment } from "./config/env.js";
+import { createSvelteKitConfig } from "./config/sveltekit.js";
 
 /**
  * Absolute filesystem path to the project root directory.
  *
  * @type {string}
  */
-const projectRoot = fileURLToPath(new URL('.', import.meta.url));
+const projectRoot = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig(
   /**
@@ -58,7 +58,7 @@ export default defineConfig(
       // SvelteKit's env.publicPrefix controls $env/static/public and
       // $env/dynamic/public instead; this app currently uses Vite env access
       // in env/analytics code, so this is intentional.
-      envPrefix: ['PUBLIC_'],
+      envPrefix: ["PUBLIC_"],
 
       resolve: {
         tsconfigPaths: true,
@@ -68,13 +68,13 @@ export default defineConfig(
         devtoolsJson({
           projectRoot: resolve(projectRoot),
           normalizeForWindowsContainer: true,
-          uuid: 'ad0db4f4-6172-4c1e-ae17-26b1bee53764',
+          uuid: "ad0db4f4-6172-4c1e-ae17-26b1bee53764",
         }),
 
         sveltekit(createSvelteKitConfig(environment)),
 
         lightningcssPlugin({
-          minify: ['production', 'audit'].includes(mode),
+          minify: ["production", "audit"].includes(mode),
           pruneUnusedFontFaceRules: true,
           pruneUnusedKeyframes: true,
           removeUnusedFontFaces: true,

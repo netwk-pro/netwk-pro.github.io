@@ -7,9 +7,9 @@ This file is part of Network Pro.
 ========================================================================== -->
 
 <script>
-  import { onMount } from 'svelte';
+  import { onMount } from "svelte";
 
-  const targetDate = new Date('2027-01-01T00:00:00Z'); // UTC
+  const targetDate = new Date("2027-01-01T00:00:00Z"); // UTC
 
   let remaining = $state(getRemaining());
 
@@ -28,12 +28,12 @@ This file is part of Network Pro.
 
   function updateRemaining() {
     remaining = getRemaining();
-    if (remaining === 'now') window.clearInterval(intervalId);
+    if (remaining === "now") window.clearInterval(intervalId);
   }
 
   function getRemaining() {
     const distance = targetDate.getTime() - Date.now();
-    if (distance <= 0) return 'now';
+    if (distance <= 0) return "now";
 
     const days = Math.floor(distance / 86_400_000);
     const hours = Math.floor((distance % 86_400_000) / 3_600_000);
@@ -45,7 +45,7 @@ This file is part of Network Pro.
 </script>
 
 <!-- Hidden once the countdown expires -->
-{#if remaining !== 'now'}
+{#if remaining !== "now"}
   <aside class="kao-banner" aria-label="Keep Android Open">
     <a
       class="kao-banner__link"

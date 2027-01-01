@@ -31,13 +31,13 @@ This file is part of Network Pro.
 /** @type {import('npm-check-updates').RunOptions} */
 module.exports = {
   // Reject list
-  reject: ['typescript'],
+  reject: ["typescript"],
 
   // Always upgrade devDependencies as well
-  dep: 'prod,dev',
+  dep: "prod,dev",
 
   // Show a summary table
-  format: ['group', 'table'],
+  format: ["group"],
 
   // Don’t automatically install — just update package.json
   upgrade: true,

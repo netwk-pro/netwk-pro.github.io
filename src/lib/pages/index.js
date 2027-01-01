@@ -16,12 +16,12 @@ This file is part of Network Pro.
  * @updated 2025-10-05
  */
 
-export { default as AboutContent } from './AboutContent.svelte';
-export { default as FossContent } from './FossContent.svelte';
-export { default as HomeContent } from './HomeContent.svelte';
-export { default as LicenseContent } from './LicenseContent.svelte';
-export { default as PGPContent } from './PGPContent.svelte';
-export { default as PrivacyContent } from './PrivacyContent.svelte';
-export { default as PrivacyDashboard } from './PrivacyDashboard.svelte';
-export { default as TermsConditionsContent } from './TermsConditionsContent.svelte';
-export { default as TermsUseContent } from './TermsUseContent.svelte';
+export { default as AboutContent } from "./AboutContent.svelte";
+export { default as FossContent } from "./FossContent.svelte";
+export { default as HomeContent } from "./HomeContent.svelte";
+export { default as LicenseContent } from "./LicenseContent.svelte";
+export { default as PGPContent } from "./PGPContent.svelte";
+export { default as PrivacyContent } from "./PrivacyContent.svelte";
+export { default as PrivacyDashboard } from "./PrivacyDashboard.svelte";
+export { default as TermsConditionsContent } from "./TermsConditionsContent.svelte";
+export { default as TermsUseContent } from "./TermsUseContent.svelte";

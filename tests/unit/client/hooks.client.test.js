@@ -16,9 +16,9 @@ This file is part of Network Pro.
  * @updated 2026-11-26
  */
 
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { handleError } from '../../../src/hooks.client.ts';
+import { handleError } from "../../../src/hooks.client.ts";
 
 /**
  * Build a client handleError input.
@@ -28,7 +28,7 @@ import { handleError } from '../../../src/hooks.client.ts';
  * @param {string} [kind] - The error kind.
  * @returns {any} A handleError input stand-in.
  */
-function input(error, path, kind = 'unknown') {
+function input(error, path, kind = "unknown") {
   return {
     kind,
     error,
@@ -36,14 +36,14 @@ function input(error, path, kind = 'unknown') {
   };
 }
 
-describe('client handleError', () => {
+describe("client handleError", () => {
   /** @type {ReturnType<typeof vi.fn>} */
   let assign;
 
   beforeEach(() => {
     assign = vi.fn();
-    vi.spyOn(console, 'error').mockImplementation(() => {});
-    vi.stubGlobal('location', {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal("location", {
       ...window.location,
       href: `${window.location.origin}/about`,
       assign,
@@ -56,35 +56,35 @@ describe('client handleError', () => {
   });
 
   it.each([
-    'Failed to fetch',
-    'NetworkError when attempting to fetch resource.',
-    'Load failed',
+    "Failed to fetch",
+    "NetworkError when attempting to fetch resource.",
+    "Load failed",
   ])(
-    'falls back to a full navigation for a network failure (%s)',
+    "falls back to a full navigation for a network failure (%s)",
     (message) => {
-      handleError(input(new TypeError(message), '/foss'));
+      handleError(input(new TypeError(message), "/foss"));
 
       expect(assign).toHaveBeenCalledWith(`${window.location.origin}/foss`);
     },
   );
 
-  it('does not navigate when the failure is on the current page (no reload loop)', () => {
-    handleError(input(new TypeError('Failed to fetch'), '/about'));
+  it("does not navigate when the failure is on the current page (no reload loop)", () => {
+    handleError(input(new TypeError("Failed to fetch"), "/about"));
 
     expect(assign).not.toHaveBeenCalled();
   });
 
-  it('logs other unexpected errors without navigating', () => {
-    handleError(input(new TypeError('x is not a function'), '/foss'));
-    handleError(input(new Error('boom'), '/foss'));
+  it("logs other unexpected errors without navigating", () => {
+    handleError(input(new TypeError("x is not a function"), "/foss"));
+    handleError(input(new Error("boom"), "/foss"));
 
     expect(assign).not.toHaveBeenCalled();
     expect(console.error).toHaveBeenCalledTimes(2);
   });
 
-  it('ignores app and framework errors', () => {
-    handleError(input(new TypeError('Failed to fetch'), '/foss', 'framework'));
-    handleError(input({ status: 404, message: 'Not Found' }, '/foss', 'app'));
+  it("ignores app and framework errors", () => {
+    handleError(input(new TypeError("Failed to fetch"), "/foss", "framework"));
+    handleError(input({ status: 404, message: "Not Found" }, "/foss", "app"));
 
     expect(assign).not.toHaveBeenCalled();
     expect(console.error).not.toHaveBeenCalled();

@@ -7,15 +7,15 @@ This file is part of Network Pro.
 ========================================================================== -->
 
 <script>
-  import { RedirectPage } from '#lib/components/index.js';
-  import { appendUTM } from '#lib/utils/utm.js';
-  import { getUTMParams } from '#lib/utils/getUTMParams.js';
-  import { trackingEnabled } from '#lib/stores/trackingPreferences.js';
-  import { capture } from '#lib/stores/posthog.js';
-  import { get } from 'svelte/store';
-  import { onMount } from 'svelte';
-  import { browser } from '$app/env';
-  import { CONSTANTS } from '#lib';
+  import { RedirectPage } from "#lib/components/index.js";
+  import { appendUTM } from "#lib/utils/utm.js";
+  import { getUTMParams } from "#lib/utils/getUTMParams.js";
+  import { trackingEnabled } from "#lib/stores/trackingPreferences.js";
+  import { capture } from "#lib/stores/posthog.js";
+  import { get } from "svelte/store";
+  import { onMount } from "svelte";
+  import { browser } from "$app/env";
+  import { CONSTANTS } from "#lib";
 
   //console.log(CONSTANTS.COMPANY_INFO.APP_NAME);
 
@@ -30,11 +30,11 @@ This file is part of Network Pro.
   onMount(() => {
     if (!browser) return;
 
-    const url = appendUTM('https://pal.bio/netwk-pro');
+    const url = appendUTM("https://pal.bio/netwk-pro");
 
     if (get(trackingEnabled)) {
       const utm = getUTMParams(url);
-      capture('redirect_to_pallyy', {
+      capture("redirect_to_pallyy", {
         target_url: url,
         ...utm,
       });
@@ -44,6 +44,10 @@ This file is part of Network Pro.
     show = true; // Immediately show RedirectPage
   });
 </script>
+
+<svelte:head>
+  <meta name="robots" content="noindex, nofollow" />
+</svelte:head>
 
 {#if show && target}
   <RedirectPage to={target} rel={PAGE.REL} />

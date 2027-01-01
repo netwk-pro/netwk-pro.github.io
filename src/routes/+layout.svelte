@@ -7,31 +7,31 @@ This file is part of Network Pro.
 ========================================================================== -->
 <script>
   export let data;
-  import { afterNavigate, beforeNavigate } from '$app/navigation';
-  import { onMount } from 'svelte';
+  import { afterNavigate, beforeNavigate } from "$app/navigation";
+  import { onMount } from "svelte";
   import {
     activateWaitingServiceWorkerForNavigation,
     cacheClientNavigation,
     shouldInterceptServiceWorkerNavigation,
-  } from '#lib/registerServiceWorker.js';
-  import { initAnalytics, trackPageview } from '#lib/utils/initAnalytics.js';
-  import { showReminder } from '#lib/stores/posthog.js';
+  } from "#lib/registerServiceWorker.js";
+  import { initAnalytics, trackPageview } from "#lib/utils/initAnalytics.js";
+  import { showReminder } from "#lib/stores/posthog.js";
   import {
     ContainerSection,
     KeepAndroidOpenBanner,
     MetaTags,
     PWAInstallButton,
     TrackingReminderBanner,
-  } from '#lib/components/index.js';
+  } from "#lib/components/index.js";
   import {
     Footer,
     HeaderDefault,
     HeaderHome,
-  } from '#lib/components/layout/index.js';
-  import { appleTouchIcon, faviconSvg, logoPng, logoWbp } from '#lib';
+  } from "#lib/components/layout/index.js";
+  import { appleTouchIcon, faviconSvg, logoPng, logoWbp } from "#lib";
 
-  import '#lib/styles/global.min.css';
-  import '#lib/styles/fa-global.css';
+  import "#lib/styles/global.min.css";
+  import "#lib/styles/fa-global.css";
 
   beforeNavigate((navigation) => {
     if (!shouldInterceptServiceWorkerNavigation(navigation)) return;
@@ -58,16 +58,17 @@ This file is part of Network Pro.
 
   // fallback values if data.meta not set. Reactive so the title and
   // description follow client-side navigation (the layout stays mounted).
-  $: metaTitle = data?.meta?.title || 'Security, Networking, Privacy';
+  $: metaTitle = data?.meta?.title || "Security, Networking, Privacy";
   $: metaDescription =
-    data?.meta?.description || 'Locking Down Networks, Unlocking Confidence™';
+    data?.meta?.description || "Locking Down Networks, Unlocking Confidence™";
 </script>
 
 <!-- Injects proper <title> and <meta> tags -->
 <MetaTags
   title={metaTitle}
   description={metaDescription}
-  pathname={data.pathname} />
+  pathname={data.pathname}
+  markdown={data?.meta?.markdown === true} />
 
 <svelte:head>
   <!-- Dynamic preloads only, meta moved to #lib/components/MetaTags.svelte -->
@@ -96,7 +97,7 @@ This file is part of Network Pro.
 <!-- BEGIN HEADER -->
 <header id="header-nav">
   <ContainerSection>
-    {#if data.pathname === '/'}
+    {#if data.pathname === "/"}
       <!-- Render the Home Header for the root route -->
       <HeaderHome />
       <PWAInstallButton />

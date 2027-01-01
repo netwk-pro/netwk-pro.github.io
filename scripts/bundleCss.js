@@ -15,12 +15,12 @@ This file is part of Network Pro.
  * @updated 2026-01-10
  */
 
-import fs from 'fs';
-import { bundle } from 'lightningcss';
-import path from 'path';
+import fs from "fs";
+import { bundle } from "lightningcss";
+import path from "path";
 
-const inputFilePath = path.resolve('src/lib/styles/css/global.css');
-const outputFilePath = path.resolve('src/lib/styles/global.min.css');
+const inputFilePath = path.resolve("src/lib/styles/css/global.css");
+const outputFilePath = path.resolve("src/lib/styles/global.min.css");
 
 const { code, map } = bundle({
   filename: inputFilePath,
@@ -32,7 +32,7 @@ const { code, map } = bundle({
 fs.mkdirSync(path.dirname(outputFilePath), { recursive: true });
 
 // Convert CSS bytes -> string so we can append the sourceMappingURL comment
-let cssText = Buffer.from(code).toString('utf8');
+let cssText = Buffer.from(code).toString("utf8");
 
 if (map) {
   const mapPath = `${outputFilePath}.map`;
@@ -45,6 +45,6 @@ if (map) {
 }
 
 // Write final CSS as UTF-8 text
-fs.writeFileSync(outputFilePath, cssText, 'utf8');
+fs.writeFileSync(outputFilePath, cssText, "utf8");
 
-console.log('CSS bundled →', outputFilePath);
+console.log("CSS bundled →", outputFilePath);

@@ -14,16 +14,16 @@ This file is part of Network Pro.
  * @updated 2026-01-15
  */
 
-import { unregisterServiceWorker } from '#lib/unregisterServiceWorker.js';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { unregisterServiceWorker } from "#lib/unregisterServiceWorker.js";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
-describe('unregisterServiceWorker()', () => {
+describe("unregisterServiceWorker()", () => {
   beforeEach(() => {
     // Clean up any mocks from previous runs
     vi.restoreAllMocks();
   });
 
-  it('should call unregister on all registered service workers', async () => {
+  it("should call unregister on all registered service workers", async () => {
     const mockUnregister1 = vi.fn();
     const mockUnregister2 = vi.fn();
 
@@ -32,7 +32,7 @@ describe('unregisterServiceWorker()', () => {
     const mockRegistration2 = { unregister: mockUnregister2 };
 
     // Stub getRegistrations to return mock service workers
-    Object.defineProperty(navigator, 'serviceWorker', {
+    Object.defineProperty(navigator, "serviceWorker", {
       configurable: true,
       value: {
         getRegistrations: vi

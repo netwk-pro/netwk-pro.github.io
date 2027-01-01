@@ -46,8 +46,13 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
+      - name: Set up Socket Firewall
+        uses: socketdev/action@v1
+        with:
+          mode: firewall-free
+
       - name: Upgrade npm
-        run: npm install -g npm@12.2.3
+        run: sfw npm install -g npm@12.2.3
 
       - name: Clean previous Lighthouse reports
         run: |
@@ -60,10 +65,10 @@ jobs:
           fi
 
       - name: Install Dependencies
-        run: npm ci
+        run: sfw npm ci
 
       - name: Build Site
-        run: npm run build
+        run: sfw npm run build
 
       - name: Install Google Chrome
         run: |
@@ -78,6 +83,8 @@ jobs:
             echo "Audit Timestamp: $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
           } > .lighthouseci/chrome-version.txt
 
+      # Not run through sfw: its proxy would sit between Chrome and the live site
+      # and could skew the measurements. npm ci already installed @lhci/cli.
       - name: Collect Lighthouse results
         run: |
           npx @lhci/cli collect \
@@ -97,7 +104,7 @@ jobs:
           fi
 
       - name: Assert Lighthouse results (non-blocking)
-        run: npx @lhci/cli assert --config=.lighthouserc.cjs
+        run: sfw npx @lhci/cli assert --config=.lighthouserc.cjs
         continue-on-error: true
 
       - name: Annotate and Comment on Lighthouse Budget Failures
@@ -144,7 +151,7 @@ jobs:
           fi
 
       - name: Upload Lighthouse results
-        run: npx @lhci/cli upload --config=.lighthouserc.cjs
+        run: sfw npx @lhci/cli upload --config=.lighthouserc.cjs
 
       - name: List contents of .lighthouseci
         run: ls -al .lighthouseci

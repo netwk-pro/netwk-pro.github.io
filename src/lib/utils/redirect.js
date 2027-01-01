@@ -22,8 +22,8 @@ This file is part of Network Pro.
  */
 function isFirefox() {
   return (
-    typeof navigator !== 'undefined' &&
-    navigator.userAgent.toLowerCase().includes('firefox')
+    typeof navigator !== "undefined" &&
+    navigator.userAgent.toLowerCase().includes("firefox")
   );
 }
 
@@ -36,12 +36,12 @@ function isFirefox() {
  */
 export function redirectWithBrowserAwareness(to, delay = 2) {
   if (!to) {
-    console.warn('⛔ No redirect target provided');
+    console.warn("⛔ No redirect target provided");
     return;
   }
 
   if (isFirefox()) {
-    console.log('🦊 Firefox detected — redirecting immediately');
+    console.log("🦊 Firefox detected — redirecting immediately");
     window.location.replace(to);
   } else {
     console.log(`✅ Delayed redirect to: ${to} after ${delay}s`);

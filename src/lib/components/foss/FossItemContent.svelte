@@ -10,21 +10,21 @@ This file is part of Network Pro.
   /* at-html is sanitized by DOMPurify */
   /* eslint-disable svelte/no-at-html-tags */
 
-  import ObtainiumBlock from '#lib/components/foss/ObtainiumBlock.svelte';
-  import FossFeatures from '#lib/components/foss/FossFeatures.svelte';
+  import ObtainiumBlock from "#lib/components/foss/ObtainiumBlock.svelte";
+  import FossFeatures from "#lib/components/foss/FossFeatures.svelte";
 
-  import { onMount } from 'svelte';
-  import { sanitizeHtml } from '#lib/utils/purify.js';
+  import { onMount } from "svelte";
+  import { sanitizeHtml } from "#lib/utils/purify.js";
 
-  import { CONSTANTS } from '#lib';
+  import { CONSTANTS } from "#lib";
 
   const { PAGE, NAV } = CONSTANTS;
 
   /** @type {"async"} */
-  const decoding = 'async';
+  const decoding = "async";
 
   /** @type {"lazy"} */
-  const loading = 'lazy';
+  const loading = "lazy";
 
   // $app/tsconfig sets moduleDetection: "force", so typedefs in
   // fossTypes.js are no longer global and must be imported explicitly.
@@ -38,8 +38,8 @@ This file is part of Network Pro.
    */
   export let isFirst = false;
 
-  let safeHeadlineDescription = '';
-  let safeDetailsDescription = '';
+  let safeHeadlineDescription = "";
+  let safeDetailsDescription = "";
   /** @type {string[]} */
   let safeNotes = [];
 
@@ -61,9 +61,9 @@ This file is part of Network Pro.
             <picture>
               <source srcset={fossItem.images.webp} type="image/webp" />
               <img
-                decoding={isFirst ? 'sync' : decoding}
-                loading={isFirst ? 'eager' : loading}
-                fetchpriority={isFirst ? 'high' : 'auto'}
+                decoding={isFirst ? "sync" : decoding}
+                loading={isFirst ? "eager" : loading}
+                fetchpriority={isFirst ? "high" : "auto"}
                 src={fossItem.images.png}
                 alt={fossItem.imgAlt}
                 class="obtainium-icon" />

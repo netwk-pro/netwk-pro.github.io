@@ -7,12 +7,12 @@ This file is part of Network Pro.
 ========================================================================== -->
 
 <script>
-  import { resolve } from '$app/paths';
+  import { resolve } from "$app/paths";
 
-  const termsLink = resolve('/terms-of-use');
-  const privacyLink = resolve('/privacy');
-  const licenseLink = resolve('/legal');
-  const pdashLink = resolve('/privacy-dashboard');
+  const termsLink = resolve("/terms-of-use");
+  const privacyLink = resolve("/privacy");
+  const licenseLink = resolve("/legal");
+  const pdashLink = resolve("/privacy-dashboard");
 
   /**
    * Navigation link object.
@@ -30,21 +30,21 @@ This file is part of Network Pro.
     [
       {
         href: privacyLink,
-        text: 'Privacy Policy',
+        text: "Privacy Policy",
       },
       {
         href: pdashLink,
-        text: 'Privacy Dashboard',
+        text: "Privacy Dashboard",
       },
     ],
     [
       {
         href: termsLink,
-        text: 'Terms of Use',
+        text: "Terms of Use",
       },
       {
         href: licenseLink,
-        text: 'Legal',
+        text: "Legal",
       },
     ],
   ];

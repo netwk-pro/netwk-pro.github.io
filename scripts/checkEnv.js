@@ -15,14 +15,14 @@ This file is part of Network Pro.
  * @updated 2026-04-19
  */
 
-import { fileURLToPath } from 'url';
+import { fileURLToPath } from "url";
 
 const envAliases = new Map([
-  ['development', 'dev'],
-  ['production', 'prod'],
+  ["development", "dev"],
+  ["production", "prod"],
 ]);
 
-const validEnvs = new Set(['dev', 'test', 'ci', 'prod', 'preview']);
+const validEnvs = new Set(["dev", "test", "ci", "prod", "preview"]);
 
 /**
  * Normalizes supported environment aliases to their canonical script names.
@@ -49,7 +49,7 @@ export function checkEnv() {
   let wasDefaulted = false;
 
   if (!mode) {
-    mode = 'dev';
+    mode = "dev";
     process.env.ENV_MODE = mode;
     wasDefaulted = true;
     console.warn("⚠️ ENV_MODE not set. Defaulting to 'dev'.");
@@ -63,11 +63,11 @@ export function checkEnv() {
 
   if (valid) {
     console.log(
-      `${wasDefaulted ? '[info]' : '[ok]'} ENV_MODE is set to: "${mode}"`,
+      `${wasDefaulted ? "[info]" : "[ok]"} ENV_MODE is set to: "${mode}"`,
     );
   } else {
     console.error(
-      `❌ Invalid ENV_MODE "${mode}". Must be one of: ${allowed.join(', ')}`,
+      `❌ Invalid ENV_MODE "${mode}". Must be one of: ${allowed.join(", ")}`,
     );
   }
 

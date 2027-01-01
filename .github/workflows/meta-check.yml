@@ -30,11 +30,16 @@ jobs:
         with:
           node-version: 26
 
+      - name: Set up Socket Firewall
+        uses: socketdev/action@v1
+        with:
+          mode: firewall-free
+
       - name: Upgrade npm
-        run: npm install -g npm@12.2.3
+        run: sfw npm install -g npm@12.2.3
 
       - name: Install dependencies
-        run: npm ci
+        run: sfw npm ci
 
       - name: Run meta tests
-        run: npx vitest run tests/meta/meta.test.js --reporter=verbose
+        run: sfw npx vitest run tests/meta/meta.test.js --reporter=verbose

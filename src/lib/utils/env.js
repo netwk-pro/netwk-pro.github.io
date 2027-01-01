@@ -43,7 +43,7 @@ This file is part of Network Pro.
  * Falls back to 'production' if nothing else is defined.
  */
 export const BUILD_ENV_MODE =
-  import.meta.env.PUBLIC_ENV_MODE || import.meta.env.MODE || 'production';
+  import.meta.env.PUBLIC_ENV_MODE || import.meta.env.MODE || "production";
 
 /**
  * Detects the current environment, combining build-time and host-based checks.
@@ -53,32 +53,32 @@ export const BUILD_ENV_MODE =
  * @returns {EnvironmentInfo}
  */
 export function detectEnvironment(hostOverride) {
-  const mode = (BUILD_ENV_MODE || '').toLowerCase();
+  const mode = (BUILD_ENV_MODE || "").toLowerCase();
 
   // Determine host based on execution context
   const host =
     hostOverride ||
-    (typeof window !== 'undefined' ? window.location.hostname : '');
+    (typeof window !== "undefined" ? window.location.hostname : "");
 
   const hostIsAudit = /(^|\.)audit\.netwk\.pro$/i.test(host);
   const isLocalhost = /^localhost$|^127\.0\.0\.1$/.test(host);
 
-  const isDev = ['development', 'dev'].includes(mode);
-  const isProd = ['production', 'prod'].includes(mode);
-  const isAudit = mode === 'audit' || hostIsAudit;
-  const isCI = mode === 'ci';
-  const isTest = mode === 'test';
+  const isDev = ["development", "dev"].includes(mode);
+  const isProd = ["production", "prod"].includes(mode);
+  const isAudit = mode === "audit" || hostIsAudit;
+  const isCI = mode === "ci";
+  const isTest = mode === "test";
   const isDebug = isDev || isTest;
 
-  const effective = hostIsAudit && !isAudit ? 'audit(host)' : mode;
+  const effective = hostIsAudit && !isAudit ? "audit(host)" : mode;
 
-  if (typeof window === 'undefined' && isDebug) {
-    console.log('🧭 [env] Server-side build mode:', mode);
-    console.log('🧭 [env] Hostname:', host || '(none)');
-    console.log('🧭 [env] Raw env:', import.meta.env);
-    if (hostIsAudit && mode !== 'audit') {
+  if (typeof window === "undefined" && isDebug) {
+    console.log("🧭 [env] Server-side build mode:", mode);
+    console.log("🧭 [env] Hostname:", host || "(none)");
+    console.log("🧭 [env] Raw env:", import.meta.env);
+    if (hostIsAudit && mode !== "audit") {
       console.log(
-        '[env] Audit hostname detected; PUBLIC_ENV_MODE is still the build-time source of truth.',
+        "[env] Audit hostname detected; PUBLIC_ENV_MODE is still the build-time source of truth.",
       );
     }
   }

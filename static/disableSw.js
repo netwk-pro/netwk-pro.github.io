@@ -14,11 +14,11 @@ This file is part of Network Pro.
  * @updated 2026-05-06
  */
 
-if (location.search.includes('nosw')) {
+if (new URLSearchParams(location.search).has("nosw")) {
   window.__DISABLE_SW__ = true;
-  console.warn('[SW] Service worker disabled via ?nosw flag in URL.');
+  console.warn("[SW] Service worker disabled via ?nosw flag in URL.");
 
-  if ('serviceWorker' in navigator) {
+  if ("serviceWorker" in navigator) {
     navigator.serviceWorker
       .getRegistrations()
       .then((registrations) =>
@@ -27,22 +27,22 @@ if (location.search.includes('nosw')) {
         ),
       )
       .then((results) => {
-        console.warn('[SW] Service workers unregistered via ?nosw:', results);
+        console.warn("[SW] Service workers unregistered via ?nosw:", results);
       })
       .catch((err) => {
-        console.warn('[SW] Service worker unregister failed via ?nosw:', err);
+        console.warn("[SW] Service worker unregister failed via ?nosw:", err);
       });
   }
 
-  if ('caches' in window) {
+  if ("caches" in window) {
     caches
       .keys()
       .then((keys) => Promise.all(keys.map((key) => caches.delete(key))))
       .then((results) => {
-        console.warn('[SW] Caches cleared via ?nosw:', results);
+        console.warn("[SW] Caches cleared via ?nosw:", results);
       })
       .catch((err) => {
-        console.warn('[SW] Cache cleanup failed via ?nosw:', err);
+        console.warn("[SW] Cache cleanup failed via ?nosw:", err);
       });
   }
 }

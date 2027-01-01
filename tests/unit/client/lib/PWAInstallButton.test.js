@@ -14,9 +14,9 @@ This file is part of Network Pro.
  * @updated 2025-10-05
  */
 
-import PWAInstallButton from '#lib/components/PWAInstallButton.svelte';
-import { fireEvent, render, waitFor } from '@testing-library/svelte';
-import { describe, expect, it, vi } from 'vitest';
+import PWAInstallButton from "#lib/components/PWAInstallButton.svelte";
+import { fireEvent, render, waitFor } from "@testing-library/svelte";
+import { describe, expect, it, vi } from "vitest";
 
 /* --------------------------------------------------------------------------
    Fake BeforeInstallPromptEvent Mock
@@ -26,8 +26,8 @@ class FakeBeforeInstallPromptEvent {
   constructor() {
     this.prompt = vi.fn();
     this.userChoice = Promise.resolve({
-      outcome: 'accepted',
-      platform: 'test',
+      outcome: "accepted",
+      platform: "test",
     });
   }
 }
@@ -35,38 +35,38 @@ class FakeBeforeInstallPromptEvent {
 /* --------------------------------------------------------------------------
    Tests
    -------------------------------------------------------------------------- */
-describe('PWAInstallButton', () => {
-  it('shows button when pwa-install-available event is fired', async () => {
+describe("PWAInstallButton", () => {
+  it("shows button when pwa-install-available event is fired", async () => {
     const { getByRole, queryByRole } = render(PWAInstallButton);
 
     // Initially, the install button should not be in the DOM
-    expect(queryByRole('button')).toBeNull();
+    expect(queryByRole("button")).toBeNull();
 
     // Dispatch the custom event that makes the button appear
     const fakeEvent = new FakeBeforeInstallPromptEvent();
     window.dispatchEvent(
-      new CustomEvent('pwa-install-available', { detail: fakeEvent }),
+      new CustomEvent("pwa-install-available", { detail: fakeEvent }),
     );
 
     // Verify that the button now appears
     const button = await waitFor(() =>
-      getByRole('button', { name: /install app/i }),
+      getByRole("button", { name: /install app/i }),
     );
     expect(button).toBeInTheDocument();
   });
 
-  it('calls prompt() when install button is clicked', async () => {
+  it("calls prompt() when install button is clicked", async () => {
     const { getByRole } = render(PWAInstallButton);
 
     // Fire the event that makes the button visible
     const fakeEvent = new FakeBeforeInstallPromptEvent();
     window.dispatchEvent(
-      new CustomEvent('pwa-install-available', { detail: fakeEvent }),
+      new CustomEvent("pwa-install-available", { detail: fakeEvent }),
     );
 
     // Wait until the button appears
     const button = await waitFor(() =>
-      getByRole('button', { name: /install app/i }),
+      getByRole("button", { name: /install app/i }),
     );
 
     // Simulate a user clicking the install button

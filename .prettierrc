@@ -3,7 +3,7 @@
   "tabWidth": 2,
   "useTabs": false,
   "semi": true,
-  "singleQuote": true,
+  "singleQuote": false,
   "quoteProps": "as-needed",
   "jsxSingleQuote": true,
   "trailingComma": "all",
@@ -13,8 +13,8 @@
   "arrowParens": "always",
   "requirePragma": false,
   "insertPragma": false,
-  "proseWrap": "preserve",
-  "htmlWhitespaceSensitivity": "strict",
+  "proseWrap": "always",
+  "htmlWhitespaceSensitivity": "css",
   "endOfLine": "lf",
   "singleAttributePerLine": false,
   "plugins": ["prettier-plugin-svelte"],
@@ -23,6 +23,12 @@
       "files": "*.svelte",
       "options": {
         "parser": "svelte"
+      }
+    },
+    {
+      "files": [".github/**/*.{md,markdown}"],
+      "options": {
+        "proseWrap": "preserve"
       }
     },
     {
