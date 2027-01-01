@@ -31,6 +31,16 @@
       "source": "/foss-spotlight/:path*",
       "destination": "/foss/:path*",
       "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms-of-use",
+      "permanent": false
+    },
+    {
+      "source": "/terms/:path*",
+      "destination": "/terms-of-use/:path*",
+      "permanent": false
     }
   ]
 }

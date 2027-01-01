@@ -6,9 +6,9 @@ SPDX-License-Identifier: CC-BY-4.0 OR GPL-3.0-or-later
 This file is part of Network Pro.
 ========================================================================= */
 
-import adapter from '@sveltejs/adapter-netlify'; // Netlify adapter for audit deployment
-import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import { createCsp } from './csp.js';
+import adapter from "@sveltejs/adapter-netlify"; // Netlify adapter for audit deployment
+import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
+import { createCsp } from "./csp.js";
 
 /**
  * SvelteKit Vite plugin configuration.
@@ -44,7 +44,7 @@ export function createSvelteKitConfig(environment) {
 
     // Paths configuration for deployment
     paths: {
-      base: '', // Always deploy to the root of the domain
+      base: "", // Always deploy to the root of the domain
     },
 
     // Disable automatic registration of service worker
@@ -66,7 +66,7 @@ export function createSvelteKitConfig(environment) {
     },
 
     // File extensions for Svelte only
-    extensions: ['.svelte'],
+    extensions: [".svelte"],
   };
 }
 

@@ -14,30 +14,30 @@ This file is part of Network Pro.
  * @updated 2025-11-12
  */
 
-import { expect, test } from '@playwright/test';
+import { expect, test } from "@playwright/test";
 import {
   clickAndWaitForNavigation,
   getFooter,
   getVisibleNav,
   gotoMobile,
-} from './shared/helpers.js';
+} from "./shared/helpers.js";
 
 // ---------------------------------------------------------------------------
 // 📱 Mobile viewport smoke tests
 // ---------------------------------------------------------------------------
 
-test.describe('Mobile Tests', () => {
+test.describe("Mobile Tests", () => {
   test.setTimeout(90_000);
 
   test.beforeEach(({ browserName }) => {
-    if (browserName === 'webkit')
-      test.skip('Skipping WebKit: manual validation only');
+    if (browserName === "webkit")
+      test.skip("Skipping WebKit: manual validation only");
   });
 
   // -------------------------------------------------------------------------
   // 🧱 Test 1: Main description text
   // -------------------------------------------------------------------------
-  test('should display the main description text on mobile', async ({
+  test("should display the main description text on mobile", async ({
     page,
   }) => {
     await gotoMobile(page);
@@ -51,10 +51,10 @@ test.describe('Mobile Tests', () => {
   // -------------------------------------------------------------------------
   // 🧱 Test 2: Main content
   // -------------------------------------------------------------------------
-  test('should display main content correctly on mobile', async ({ page }) => {
+  test("should display main content correctly on mobile", async ({ page }) => {
     await gotoMobile(page);
 
-    const mainHeading = page.locator('h2.index-title2');
+    const mainHeading = page.locator("h2.index-title2");
     await expect(mainHeading).toContainText(/security/i);
   });
 
@@ -67,7 +67,7 @@ test.describe('Mobile Tests', () => {
     await gotoMobile(page);
 
     const nav = await getVisibleNav(page);
-    const aboutLink = nav.getByRole('link', { name: 'about' });
+    const aboutLink = nav.getByRole("link", { name: "about" });
 
     await clickAndWaitForNavigation(page, aboutLink, {
       urlPattern: /\/about/,
@@ -80,8 +80,8 @@ test.describe('Mobile Tests', () => {
   // -------------------------------------------------------------------------
   // 🧱 Test 4: Footer presence on /about
   // -------------------------------------------------------------------------
-  test('should display the footer on /about (mobile)', async ({ page }) => {
-    await gotoMobile(page, '/about');
+  test("should display the footer on /about (mobile)", async ({ page }) => {
+    await gotoMobile(page, "/about");
 
     const footer = getFooter(page);
     await expect(footer).toBeVisible();

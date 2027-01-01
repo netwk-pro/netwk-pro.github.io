@@ -14,15 +14,15 @@ This file is part of Network Pro.
  * @updated 2025-07-01
  */
 
-import { redirectWithBrowserAwareness } from '#lib/utils/redirect.js';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { redirectWithBrowserAwareness } from "#lib/utils/redirect.js";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-describe('redirectWithBrowserAwareness', () => {
+describe("redirectWithBrowserAwareness", () => {
   let originalLocation;
 
   /** @type {{ url: string; delay: number }} */
   const commonMocks = {
-    url: 'https://example.com',
+    url: "https://example.com",
     delay: 1,
   };
 
@@ -46,9 +46,9 @@ describe('redirectWithBrowserAwareness', () => {
     vi.restoreAllMocks();
   });
 
-  it('should redirect immediately in Firefox', () => {
-    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
-      'Mozilla/5.0 (Windows NT 10.0; rv:99.0) Gecko/20100101 Firefox/99.0',
+  it("should redirect immediately in Firefox", () => {
+    vi.spyOn(navigator, "userAgent", "get").mockReturnValue(
+      "Mozilla/5.0 (Windows NT 10.0; rv:99.0) Gecko/20100101 Firefox/99.0",
     );
 
     redirectWithBrowserAwareness(commonMocks.url, commonMocks.delay);
@@ -56,11 +56,11 @@ describe('redirectWithBrowserAwareness', () => {
     expect(window.location.replace).toHaveBeenCalledWith(commonMocks.url);
   });
 
-  it('should redirect after delay in non-Firefox', () => {
+  it("should redirect after delay in non-Firefox", () => {
     vi.useFakeTimers();
 
-    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
-      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0 Safari/537.36',
+    vi.spyOn(navigator, "userAgent", "get").mockReturnValue(
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0 Safari/537.36",
     );
 
     redirectWithBrowserAwareness(commonMocks.url, commonMocks.delay);

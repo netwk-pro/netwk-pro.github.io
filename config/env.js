@@ -42,15 +42,15 @@ export function resolveEnvironment(mode) {
     process.env.PUBLIC_ENV_MODE ||
     process.env.MODE ||
     mode ||
-    'production'
+    "production"
   ).toLowerCase();
 
   return {
     mode,
     envMode,
-    isAudit: envMode === 'audit',
-    isDebug: ['development', 'dev', 'test'].includes(envMode),
-    isProduction: envMode === 'production',
+    isAudit: envMode === "audit",
+    isDebug: ["development", "dev", "test"].includes(envMode),
+    isProduction: envMode === "production",
   };
 }
 
@@ -71,33 +71,33 @@ export function logBuildEnvironment(environment) {
    */
   const separator = () =>
     console.log(
-      '\x1b[36m%s\x1b[0m',
-      '──────────────────────────────────────────────',
+      "\x1b[36m%s\x1b[0m",
+      "──────────────────────────────────────────────",
     );
 
   separator();
 
-  console.log('\x1b[33m%s\x1b[0m', `📦 Building Network Pro — mode: ${mode}`);
+  console.log("\x1b[33m%s\x1b[0m", `📦 Building Network Pro — mode: ${mode}`);
 
   separator();
 
-  console.log('ENV_MODE:', process.env.ENV_MODE);
-  console.log('PUBLIC_ENV_MODE:', process.env.PUBLIC_ENV_MODE);
-  console.log('MODE:', process.env.MODE);
-  console.log('NODE_ENV:', process.env.NODE_ENV);
-  console.log('Resolved environment:', envMode);
+  console.log("ENV_MODE:", process.env.ENV_MODE);
+  console.log("PUBLIC_ENV_MODE:", process.env.PUBLIC_ENV_MODE);
+  console.log("MODE:", process.env.MODE);
+  console.log("NODE_ENV:", process.env.NODE_ENV);
+  console.log("Resolved environment:", envMode);
 
   if (isAudit) {
     process.stderr.write(
-      '🔒 Audit Mode Detected — hardened CSP and no analytics will be applied.\n',
+      "🔒 Audit Mode Detected — hardened CSP and no analytics will be applied.\n",
     );
   }
 
   console.info(
     `[CSP] SvelteKit configured ${
       isDebug
-        ? 'Content-Security-Policy-Report-Only'
-        : 'Content-Security-Policy'
+        ? "Content-Security-Policy-Report-Only"
+        : "Content-Security-Policy"
     } for ${envMode} mode.`,
   );
 

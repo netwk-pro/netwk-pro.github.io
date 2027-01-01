@@ -7,14 +7,15 @@ This file is part of Network Pro.
 ========================================================================== */
 
 export default {
-  globs: ['**/*.{md,markdown}'],
+  globs: ["**/*.{md,markdown}"],
 
   ignores: [
-    'build/**',
-    '.netlify/**',
-    'node_modules/**',
-    'playwright-report/**',
-    'test-results/**',
-    '.claude/skills/**',
+    "build/**",
+    ".netlify/**",
+    "node_modules/**",
+    "playwright-report/**",
+    "test-results/**",
+    ".claude/skills/**",
+    ".agents/skills/**",
   ],
 };

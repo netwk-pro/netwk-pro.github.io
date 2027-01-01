@@ -16,8 +16,8 @@ This file is part of Network Pro.
  * @updated 2026-11-28
  */
 
-import { get, writable } from 'svelte/store';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { get, writable } from "svelte/store";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /** Controllable stand-in for the site's tracking preference store. */
 const prefs = writable({ enabled: true });
@@ -35,16 +35,16 @@ const env = {
   isLocalhost: false,
 };
 
-vi.mock('#lib/stores/trackingPreferences.js', () => ({
+vi.mock("#lib/stores/trackingPreferences.js", () => ({
   trackingPreferences: prefs,
   remindUserToReconsent: reminder,
 }));
-vi.mock('#lib/utils/env.js', () => ({
+vi.mock("#lib/utils/env.js", () => ({
   detectEnvironment: () => env,
 }));
 
 const { capture, initPostHog, showReminder, _resetPostHog } =
-  await import('#lib/stores/posthog.js');
+  await import("#lib/stores/posthog.js");
 
 /**
  * Return the queued Matomo command names (functions shown as 'fn').
@@ -53,11 +53,11 @@ const { capture, initPostHog, showReminder, _resetPostHog } =
  */
 function commands() {
   return (window._paq || []).map((c) =>
-    typeof c[0] === 'function' ? 'fn' : c[0],
+    typeof c[0] === "function" ? "fn" : c[0],
   );
 }
 
-describe('posthog (Matomo compatibility)', () => {
+describe("posthog (Matomo compatibility)", () => {
   beforeEach(() => {
     Object.assign(env, {
       isProd: true,
@@ -79,88 +79,88 @@ describe('posthog (Matomo compatibility)', () => {
     _resetPostHog();
   });
 
-  it('configures Matomo before queuing the first pageview', () => {
-    capture('$pageview');
+  it("configures Matomo before queuing the first pageview", () => {
+    capture("$pageview");
 
     const queued = commands();
-    expect(queued.indexOf('setSiteId')).toBeGreaterThanOrEqual(0);
-    expect(queued.indexOf('setSiteId')).toBeLessThan(
-      queued.indexOf('trackPageView'),
+    expect(queued.indexOf("setSiteId")).toBeGreaterThanOrEqual(0);
+    expect(queued.indexOf("setSiteId")).toBeLessThan(
+      queued.indexOf("trackPageView"),
     );
-    expect(queued.filter((c) => c === 'trackPageView')).toHaveLength(1);
+    expect(queued.filter((c) => c === "trackPageView")).toHaveLength(1);
   });
 
-  it('queues referrer, URL, title, then trackPageView for client navigations', () => {
+  it("queues referrer, URL, title, then trackPageView for client navigations", () => {
     initPostHog();
     window._paq.length = 0;
-    document.title = 'FOSS Spotlight — Network Pro™';
+    document.title = "FOSS Spotlight — Network Pro™";
 
-    capture('$pageview', { referrer: 'https://netwk.pro/about' });
+    capture("$pageview", { referrer: "https://netwk.pro/about" });
 
     expect(window._paq).toEqual([
-      ['setReferrerUrl', 'https://netwk.pro/about'],
-      ['setCustomUrl', window.location.href],
-      ['setDocumentTitle', 'FOSS Spotlight — Network Pro™'],
-      ['trackPageView'],
+      ["setReferrerUrl", "https://netwk.pro/about"],
+      ["setCustomUrl", window.location.href],
+      ["setDocumentTitle", "FOSS Spotlight — Network Pro™"],
+      ["trackPageView"],
     ]);
   });
 
-  it('does not override the referrer on the initial page load', () => {
-    capture('$pageview');
+  it("does not override the referrer on the initial page load", () => {
+    capture("$pageview");
 
-    expect(commands()).not.toContain('setReferrerUrl');
+    expect(commands()).not.toContain("setReferrerUrl");
   });
 
   it.each([
-    ['audit', { isAudit: true, isProd: false }],
-    ['debug', { isDebug: true, isProd: false }],
-    ['localhost', { isLocalhost: true }],
-  ])('queues nothing in %s environments', (_label, overrides) => {
+    ["audit", { isAudit: true, isProd: false }],
+    ["debug", { isDebug: true, isProd: false }],
+    ["localhost", { isLocalhost: true }],
+  ])("queues nothing in %s environments", (_label, overrides) => {
     Object.assign(env, overrides);
 
-    capture('$pageview');
+    capture("$pageview");
     initPostHog();
 
     expect(commands()).toEqual([]);
   });
 
-  it('queues nothing without consent', () => {
+  it("queues nothing without consent", () => {
     prefs.set({ enabled: false });
 
-    capture('$pageview');
+    capture("$pageview");
 
     expect(commands()).toEqual([]);
   });
 
-  it('opts Matomo out once when consent is revoked after initialization', () => {
-    capture('$pageview');
+  it("opts Matomo out once when consent is revoked after initialization", () => {
+    capture("$pageview");
     const before = window._paq.length;
 
     prefs.set({ enabled: false });
     prefs.set({ enabled: false });
-    capture('$pageview');
+    capture("$pageview");
 
     const after = window._paq.slice(before).map((c) => c[0]);
-    expect(after).toEqual(['optUserOut']);
+    expect(after).toEqual(["optUserOut"]);
   });
 
-  it('opts Matomo back in when consent is granted again', () => {
-    capture('$pageview');
+  it("opts Matomo back in when consent is granted again", () => {
+    capture("$pageview");
     prefs.set({ enabled: false });
     const before = window._paq.length;
 
     prefs.set({ enabled: true });
-    capture('$pageview', { referrer: 'https://netwk.pro/about' });
+    capture("$pageview", { referrer: "https://netwk.pro/about" });
 
     const after = window._paq.slice(before).map((c) => c[0]);
-    expect(after[0]).toBe('forgetUserOptOut');
-    expect(after.filter((c) => c === 'trackPageView')).toHaveLength(1);
+    expect(after[0]).toBe("forgetUserOptOut");
+    expect(after.filter((c) => c === "trackPageView")).toHaveLength(1);
   });
 
-  it('only clears a stale Matomo opt-out on initialization (not unconditionally)', () => {
-    capture('$pageview');
+  it("only clears a stale Matomo opt-out on initialization (not unconditionally)", () => {
+    capture("$pageview");
 
-    const reconcile = window._paq.find((c) => typeof c[0] === 'function');
+    const reconcile = window._paq.find((c) => typeof c[0] === "function");
     expect(reconcile).toBeDefined();
 
     const optedOut = {
@@ -176,13 +176,13 @@ describe('posthog (Matomo compatibility)', () => {
   });
 
   it.each([
-    ['enabled', true],
-    ['disabled', false],
+    ["enabled", true],
+    ["disabled", false],
   ])(
-    'queues no Matomo commands when an %s preference is reaffirmed',
+    "queues no Matomo commands when an %s preference is reaffirmed",
     (_label, enabled) => {
       prefs.set({ enabled });
-      capture('$pageview');
+      capture("$pageview");
       const before = window._paq.length;
 
       // Confirming refreshes the preference store with an unchanged state.
@@ -193,7 +193,7 @@ describe('posthog (Matomo compatibility)', () => {
     },
   );
 
-  it('keeps showReminder in step with the reminder after initialization', () => {
+  it("keeps showReminder in step with the reminder after initialization", () => {
     reminder.set(true);
     expect(get(showReminder)).toBe(false);
 
@@ -207,7 +207,7 @@ describe('posthog (Matomo compatibility)', () => {
     expect(get(showReminder)).toBe(true);
   });
 
-  it('follows the reminder even where analytics may not load', () => {
+  it("follows the reminder even where analytics may not load", () => {
     Object.assign(env, { isLocalhost: true });
     prefs.set({ enabled: false });
     reminder.set(true);
@@ -218,7 +218,7 @@ describe('posthog (Matomo compatibility)', () => {
     expect(commands()).toEqual([]);
   });
 
-  it('stops following the reminder after reset', () => {
+  it("stops following the reminder after reset", () => {
     initPostHog();
     _resetPostHog();
 
@@ -227,17 +227,17 @@ describe('posthog (Matomo compatibility)', () => {
     expect(get(showReminder)).toBe(false);
   });
 
-  it('starts tracking when consent is granted after an initially disabled state', () => {
+  it("starts tracking when consent is granted after an initially disabled state", () => {
     prefs.set({ enabled: false });
-    capture('$pageview');
+    capture("$pageview");
     expect(commands()).toEqual([]);
 
     prefs.set({ enabled: true });
-    capture('$pageview', { referrer: 'https://netwk.pro/privacy-dashboard' });
+    capture("$pageview", { referrer: "https://netwk.pro/privacy-dashboard" });
 
     const queued = commands();
-    expect(queued).toContain('setSiteId');
-    expect(queued).not.toContain('optUserOut');
-    expect(queued.filter((c) => c === 'trackPageView')).toHaveLength(1);
+    expect(queued).toContain("setSiteId");
+    expect(queued).not.toContain("optUserOut");
+    expect(queued.filter((c) => c === "trackPageView")).toHaveLength(1);
   });
 });

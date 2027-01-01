@@ -14,16 +14,16 @@ This file is part of Network Pro.
   export let obtainium;
   export let isFirst = false;
 
-  import { obtainiumPng, obtainiumWbp } from '#lib';
-  import { CONSTANTS } from '#lib';
+  import { obtainiumPng, obtainiumWbp } from "#lib";
+  import { CONSTANTS } from "#lib";
 
   const { PAGE } = CONSTANTS;
 
   /** @type {"async"} */
-  const decoding = 'async';
+  const decoding = "async";
 
   /** @type {"lazy"} */
-  const loading = 'lazy';
+  const loading = "lazy";
 </script>
 
 <div class="linksheet-entry">
@@ -37,9 +37,9 @@ This file is part of Network Pro.
     <picture>
       <source srcset={obtainiumWbp} type="image/webp" />
       <img
-        decoding={isFirst ? 'sync' : decoding}
-        loading={isFirst ? 'eager' : loading}
-        fetchpriority={isFirst ? 'high' : 'auto'}
+        decoding={isFirst ? "sync" : decoding}
+        loading={isFirst ? "eager" : loading}
+        fetchpriority={isFirst ? "high" : "auto"}
         src={obtainiumPng}
         alt="Obtainium"
         class="obtainium-img" />

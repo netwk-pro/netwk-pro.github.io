@@ -16,6 +16,6 @@ This file is part of Network Pro.
  * @updated 2025-10-05
  */
 
-export { default as FossFeatures } from './FossFeatures.svelte';
-export { default as FossItemContent } from './FossItemContent.svelte';
-export { default as ObtainiumBlock } from './ObtainiumBlock.svelte';
+export { default as FossFeatures } from "./FossFeatures.svelte";
+export { default as FossItemContent } from "./FossItemContent.svelte";
+export { default as ObtainiumBlock } from "./ObtainiumBlock.svelte";

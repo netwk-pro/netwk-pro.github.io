@@ -19,30 +19,30 @@ This file is part of Network Pro.
  * @type {import('./$types').RequestHandler}
  */
 export function GET({ cookies, request }) {
-  const dnt = request.headers.get('DNT');
+  const dnt = request.headers.get("DNT");
   const hasPrivacySignal =
-    dnt?.startsWith('1') === true || request.headers.get('Sec-GPC') === '1';
-  const optedIn = cookies.get('enable_tracking') === 'true';
-  const optedOut = cookies.get('disable_tracking') === 'true';
-  let tracking = 'T';
+    dnt?.startsWith("1") === true || request.headers.get("Sec-GPC") === "1";
+  const optedIn = cookies.get("enable_tracking") === "true";
+  const optedOut = cookies.get("disable_tracking") === "true";
+  let tracking = "T";
 
-  if (optedOut) tracking = 'N';
-  else if (optedIn) tracking = 'C';
-  else if (hasPrivacySignal) tracking = 'N';
+  if (optedOut) tracking = "N";
+  else if (optedIn) tracking = "C";
+  else if (hasPrivacySignal) tracking = "N";
 
   return new Response(
     JSON.stringify({
       tracking,
-      controller: ['/'],
-      policy: '/.well-known/dnt-policy.txt',
-      config: 'https://netwk.pro/privacy#tracking',
+      controller: ["/"],
+      policy: "/.well-known/dnt-policy.txt",
+      config: "https://netwk.pro/privacy#tracking",
     }),
     {
       headers: {
-        'Content-Type': 'application/tracking-status+json',
+        "Content-Type": "application/tracking-status+json",
         // The status varies by user-specific signals and preference cookies.
-        'Cache-Control': 'private, no-store',
-        Vary: 'Cookie, DNT, Sec-GPC',
+        "Cache-Control": "private, no-store",
+        Vary: "Cookie, DNT, Sec-GPC",
       },
     },
   );

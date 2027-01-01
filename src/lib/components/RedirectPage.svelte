@@ -7,12 +7,12 @@ This file is part of Network Pro.
 ========================================================================== -->
 
 <script>
-  import { onMount } from 'svelte';
-  import { redirectWithBrowserAwareness } from '#lib/utils/redirect.js';
-  import { FullWidthSection } from '#lib/components/index.js';
+  import { onMount } from "svelte";
+  import { redirectWithBrowserAwareness } from "#lib/utils/redirect.js";
+  import { FullWidthSection } from "#lib/components/index.js";
 
   export let to;
-  export let rel = ''; // Accepts optional rel value
+  export let rel = ""; // Accepts optional rel value
   export let delay = 3;
 
   onMount(() => {
@@ -32,9 +32,9 @@ This file is part of Network Pro.
     <h1>Redirecting…</h1>
     <p>You'll be taken to the destination in just a moment.</p>
     <div class="loading-spinner" aria-hidden="true"></div>
-    <p
-      >If nothing happens, <a href={to} rel={rel || undefined}>click here</a
-      >.</p>
+    <p>
+      If nothing happens, <a href={to} rel={rel || undefined}>click here</a>.
+    </p>
   </div>
 </FullWidthSection>
 

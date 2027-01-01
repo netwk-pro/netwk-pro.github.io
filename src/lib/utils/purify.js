@@ -15,10 +15,10 @@ This file is part of Network Pro.
  * @updated 2025-12-11
  */
 
-import createDOMPurify from 'dompurify';
+import createDOMPurify from "dompurify";
 
 /**
- * @typedef {ReturnType<import('dompurify').default>} DOMPurifyInstance
+ * @typedef {import('dompurify').DOMPurify} DOMPurifyInstance
  */
 
 /** @type {import('dompurify').DOMPurify | null} */
@@ -42,8 +42,8 @@ export async function getDOMPurify() {
     DOMPurifyInstance = createDOMPurify(window);
   } else {
     // ✅ SSR: dynamically import jsdom — gated so Vite will tree-shake it from the client bundle
-    const { JSDOM } = await import('jsdom');
-    jsdomWindow = jsdomWindow || new JSDOM('').window;
+    const { JSDOM } = await import("jsdom");
+    jsdomWindow = jsdomWindow || new JSDOM("").window;
     DOMPurifyInstance = createDOMPurify(jsdomWindow);
   }
 

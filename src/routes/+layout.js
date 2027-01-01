@@ -10,28 +10,29 @@ This file is part of Network Pro.
  * @typedef {object} MetaData
  * @property {string} title - The title of the page
  * @property {string} description - The description of the page
+ * @property {boolean} [markdown] - Whether static/<route>/index.md exists
  */
 
-import { meta as routeMeta } from '#lib/meta.js'; // Import meta from #lib/meta.js and alias it
+import { meta as routeMeta } from "#lib/meta.js"; // Import meta from #lib/meta.js and alias it
 
 /**
  * Fallback metadata to satisfy typing in +layout.svelte and +page.svelte.
  * Actual meta content is provided per-route via +page.server.js.
  */
 const fallbackMeta = {
-  title: 'Security, Networking, Privacy',
-  description: 'Locking Down Networks, Unlocking Confidence™',
+  title: "Security, Networking, Privacy",
+  description: "Locking Down Networks, Unlocking Confidence™",
 };
 
-export const prerender = 'auto';
-export const trailingSlash = 'never';
+export const prerender = "auto";
+export const trailingSlash = "never";
 
 /**
  * @param {{ url: URL }} param0
  * @returns {{ pathname: string, meta: MetaData }}
  */
 export function load({ url }) {
-  const normalizedPathname = url.pathname.replace(/\/+$/, '') || '/';
+  const normalizedPathname = url.pathname.replace(/\/+$/, "") || "/";
 
   // Check if meta data for the route exists in `meta.js`, otherwise use the fallback
   const currentMeta = routeMeta[normalizedPathname] || fallbackMeta;

@@ -8,6 +8,7 @@
     }
   },
   "enabledPlugins": {
-    "svelte@svelte": true
+    "svelte@svelte": true,
+    "frontend-design@claude-plugins-official": true
   }
 }

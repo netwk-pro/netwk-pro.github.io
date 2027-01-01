@@ -6,10 +6,10 @@ SPDX-License-Identifier: CC-BY-4.0 OR GPL-3.0-or-later
 This file is part of Network Pro.
 ========================================================================== */
 
-import { isProbelyScanner } from '#lib/security/probely.js';
-import { detectEnvironment } from '#lib/utils/env.js';
+import { isProbelyScanner } from "#lib/security/probely.js";
+import { detectEnvironment } from "#lib/utils/env.js";
 
-const cspReportUri = 'https://csp.netwk.pro/.netlify/functions/csp-report';
+const cspReportUri = "https://csp.netwk.pro/.netlify/functions/csp-report";
 
 /**
  * SvelteKit server hook to set request-time security headers.
@@ -21,11 +21,11 @@ export async function handle({ event, resolve }) {
   // Probely scanner detection is diagnostic only. Audit mode may use this log
   // to confirm scanner traffic without changing the request handling path.
   /** @type {string} */
-  const userAgent = event.request.headers.get('user-agent') || '';
+  const userAgent = event.request.headers.get("user-agent") || "";
 
   /** @type {string} */
   const remoteIp =
-    event.request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || '';
+    event.request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "";
 
   const isProbely = isProbelyScanner({ ua: userAgent, ip: remoteIp });
 
@@ -34,24 +34,24 @@ export async function handle({ event, resolve }) {
   const { isAudit, isProd, isTest, mode } = env;
 
   if (isAudit && isProbely) {
-    console.info('[Audit Mode] Probely scanner detected:', {
+    console.info("[Audit Mode] Probely scanner detected:", {
       ip: remoteIp,
       ua: userAgent,
     });
   }
 
-  if (event.url.hostname.endsWith('audit.netwk.pro') && mode !== 'audit') {
+  if (event.url.hostname.endsWith("audit.netwk.pro") && mode !== "audit") {
     console.warn(
       `[CSP] Audit hostname requested with PUBLIC_ENV_MODE=${mode}; ` +
-        'SvelteKit CSP is selected at build time from PUBLIC_ENV_MODE.',
+        "SvelteKit CSP is selected at build time from PUBLIC_ENV_MODE.",
     );
   }
 
   if (isProd && !isTest && !isAudit) {
     response.headers.set(
-      'Report-To',
+      "Report-To",
       JSON.stringify({
-        group: 'csp-endpoint',
+        group: "csp-endpoint",
         max_age: 10886400, // 18 weeks
         endpoints: [{ url: cspReportUri }],
         include_subdomains: true,
@@ -61,32 +61,32 @@ export async function handle({ event, resolve }) {
 
   // Standard security headers
   response.headers.set(
-    'Permissions-Policy',
+    "Permissions-Policy",
     [
-      'fullscreen=(self)',
-      'sync-xhr=()',
-      'camera=()',
-      'microphone=()',
-      'geolocation=()',
-      'clipboard-read=()',
-      'clipboard-write=(self)',
-      'payment=()',
-      'usb=()',
-      'hid=()',
-      'gamepad=()',
-      'serial=()',
-      'publickey-credentials-get=()',
-    ].join(', '),
+      "fullscreen=(self)",
+      "sync-xhr=()",
+      "camera=()",
+      "microphone=()",
+      "geolocation=()",
+      "clipboard-read=()",
+      "clipboard-write=(self)",
+      "payment=()",
+      "usb=()",
+      "hid=()",
+      "gamepad=()",
+      "serial=()",
+      "publickey-credentials-get=()",
+    ].join(", "),
   );
 
-  response.headers.set('X-Content-Type-Options', 'nosniff');
-  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-  response.headers.set('X-Frame-Options', 'DENY');
+  response.headers.set("X-Content-Type-Options", "nosniff");
+  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  response.headers.set("X-Frame-Options", "DENY");
 
   if (!isTest) {
     response.headers.set(
-      'Strict-Transport-Security',
-      'max-age=31536000; includeSubDomains',
+      "Strict-Transport-Security",
+      "max-age=31536000; includeSubDomains",
     );
   }
 
@@ -117,12 +117,12 @@ export function handleError(input) {
   const { event } = input;
 
   switch (input.kind) {
-    case 'unknown':
-      console.error('🔴 SSR Error in route:', event.url.pathname);
+    case "unknown":
+      console.error("🔴 SSR Error in route:", event.url.pathname);
       console.error(input.error);
-      return { message: 'A server-side error occurred' };
+      return { message: "A server-side error occurred" };
 
-    case 'framework':
+    case "framework":
       if (input.error.status >= 500) {
         console.error(
           `🔴 Framework error ${input.error.status} in route:`,
@@ -132,15 +132,15 @@ export function handleError(input) {
       }
       return;
 
-    case 'validation':
-      console.warn('[Validation] Remote function argument validation failed:', {
+    case "validation":
+      console.warn("[Validation] Remote function argument validation failed:", {
         route: event.url.pathname,
         remote: input.remote?.name,
         issueCount: input.issues.length,
       });
       return;
 
-    case 'app':
+    case "app":
     default:
       return;
   }

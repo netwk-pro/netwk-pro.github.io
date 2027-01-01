@@ -16,35 +16,35 @@ This file is part of Network Pro.
  * @updated 2025-11-11
  */
 
-import { isProbelyScanner } from '#lib/security/probely.js';
+import { isProbelyScanner } from "#lib/security/probely.js";
 
-describe('isProbelyScanner', () => {
-  it('detects known user-agent', () => {
+describe("isProbelyScanner", () => {
+  it("detects known user-agent", () => {
     const ua =
-      'Mozilla/5.0 (compatible; +https://probely.com/sos) AppleWebKit/537.36 Chrome/104.0.0.0 Safari/537.36 ProbelySPDR/0.2.0';
-    expect(isProbelyScanner({ ua, ip: '' })).toBe(true);
+      "Mozilla/5.0 (compatible; +https://probely.com/sos) AppleWebKit/537.36 Chrome/104.0.0.0 Safari/537.36 ProbelySPDR/0.2.0";
+    expect(isProbelyScanner({ ua, ip: "" })).toBe(true);
   });
 
-  it('detects known IP', () => {
-    expect(isProbelyScanner({ ua: '', ip: '18.235.241.170' })).toBe(true);
+  it("detects known IP", () => {
+    expect(isProbelyScanner({ ua: "", ip: "18.235.241.170" })).toBe(true);
   });
 
-  it('handles lowercase and spacing in IP', () => {
+  it("handles lowercase and spacing in IP", () => {
     expect(
-      isProbelyScanner({ ua: 'probelyspdr/1.0', ip: ' 18.235.241.170 ' }),
+      isProbelyScanner({ ua: "probelyspdr/1.0", ip: " 18.235.241.170 " }),
     ).toBe(true);
   });
 
-  it('returns false for unrelated UA and IP', () => {
+  it("returns false for unrelated UA and IP", () => {
     expect(
       isProbelyScanner({
-        ua: 'Mozilla/5.0 (Linux x86_64)',
-        ip: '8.8.8.8',
+        ua: "Mozilla/5.0 (Linux x86_64)",
+        ip: "8.8.8.8",
       }),
     ).toBe(false);
   });
 
-  it('handles missing headers safely', () => {
-    expect(isProbelyScanner({ ua: '', ip: '' })).toBe(false);
+  it("handles missing headers safely", () => {
+    expect(isProbelyScanner({ ua: "", ip: "" })).toBe(false);
   });
 });

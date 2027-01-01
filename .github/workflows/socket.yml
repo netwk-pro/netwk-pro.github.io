@@ -1,0 +1,67 @@
+# .github/workflows/socket.yml
+#
+# Copyright © 2025-2026 Network Pro Strategies (Network Pro™)
+# SPDX-License-Identifier: CC-BY-4.0 OR GPL-3.0-or-later
+# This file is part of Network Pro
+
+name: Socket Security Scan
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Cancel superseded scans for the same branch or pull request
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  socket-scan:
+    # Repository secrets are unavailable to fork pull requests
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository
+
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    env:
+      ENV_MODE: ci
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - name: Set up Socket Firewall
+        uses: socketdev/action@937f824ec476dfd164d4a4d9995751427b0be143 # v1
+        with:
+          mode: firewall-free
+
+      - name: Install Socket CLI
+        run: |
+          sfw npm install -g socket
+          socket --version
+
+      - name: Socket Security Scan
+        env:
+          SOCKET_CLI_API_TOKEN: ${{ secrets.SOCKET_API_TOKEN }}
+          SOCKET_CLI_ORG_SLUG: ${{ vars.SOCKET_ORG_SLUG }}
+        run: |
+          if [[ -z "$SOCKET_CLI_API_TOKEN" ]]; then
+            echo "::error::Socket API token is not configured."
+            exit 1
+          fi
+
+          socket ci

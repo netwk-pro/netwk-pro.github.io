@@ -7,8 +7,8 @@ This file is part of Network Pro.
 ========================================================================== -->
 
 <script>
-  import { resolve } from '$app/paths';
-  import { CONSTANTS } from '#lib';
+  import { resolve } from "$app/paths";
+  import { CONSTANTS } from "#lib";
 
   const { COMPANY_INFO, LINKS, PAGE } = CONSTANTS;
 
@@ -16,25 +16,25 @@ This file is part of Network Pro.
    * URL to the FOSS Spotlight page, using the base path
    * @type {string}
    */
-  const spotlightLink = resolve('/foss');
+  const spotlightLink = resolve("/foss");
 
   /**
    * CSS class for the index headings.
    * @type {string}
    */
-  const classIndex = 'index3';
+  const classIndex = "index3";
 
   /**
    * CSS class for centered text.
    * @type {string}
    */
-  const classCenter = 'center-text';
+  const classCenter = "center-text";
 
   /**
    * CSS class for large centered text.
    * @type {string}
    */
-  const classLarge = 'large-text-center';
+  const classLarge = "large-text-center";
 </script>
 
 <!-- BEGIN HOME CONTENT -->
@@ -61,10 +61,10 @@ This file is part of Network Pro.
 </p>
 
 <p class={classCenter}>
-  Where there is strong alignment, we also apply this work through <strong
-    >limited, selective consulting engagements</strong
-  >, offering focused expertise in network security, infrastructure design, and
-  privacy engineering.
+  Where there is strong alignment, we also apply this work through <strong>
+    limited, selective consulting engagements
+  </strong>, offering focused expertise in network security, infrastructure
+  design, and privacy engineering.
 </p>
 
 <div class="spacer"></div>
@@ -100,14 +100,16 @@ This file is part of Network Pro.
 <p class={classCenter}>
   <em>
     Join us on
-    <a rel={PAGE.REL} href="https://discord.neteng.pro" target={PAGE.BLANK}
-      >Discord</a>
+    <a rel={PAGE.REL} href="https://discord.neteng.pro" target={PAGE.BLANK}>
+      Discord
+    </a>
     or in
     <a
       rel={PAGE.REL}
       href="https://github.com/netwk-pro/netwk-pro.github.io/discussions"
-      target={PAGE.BLANK}>GitHub Discussions</a
-    >!
+      target={PAGE.BLANK}>
+      GitHub Discussions
+    </a>!
   </em>
 </p>
 <!-- END HOME CONTENT -->

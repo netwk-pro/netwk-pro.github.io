@@ -7,8 +7,8 @@ This file is part of Network Pro.
 ========================================================================== -->
 
 <script>
-  import { CONSTANTS, protonPower, PGP_KEYS as keys } from '#lib';
-  import { CodeBlock } from '#lib/components/index.js';
+  import { CONSTANTS, protonPower, PGP_KEYS as keys } from "#lib";
+  import { CodeBlock } from "#lib/components/index.js";
 
   const { PAGE } = CONSTANTS;
 
@@ -36,7 +36,7 @@ This file is part of Network Pro.
    */
   function copy(text) {
     navigator.clipboard.writeText(text).catch((err) => {
-      console.error('Clipboard copy failed:', err);
+      console.error("Clipboard copy failed:", err);
     });
   }
 </script>
@@ -81,7 +81,7 @@ This file is part of Network Pro.
           on:click={() => handleCopy(key)}
           aria-label={`Copy PGP fingerprint for ${key.name}`}
           title="Copy fingerprint to clipboard">
-          {copiedKey === key.email ? 'Copied!' : 'Copy fingerprint'}
+          {copiedKey === key.email ? "Copied!" : "Copy fingerprint"}
         </button>
       </p>
       <p>
@@ -104,8 +104,8 @@ This file is part of Network Pro.
             src={key.png}
             alt={`QR code for ${key.email}`}
             class="pgp-image"
-            loading={i === 0 ? 'eager' : 'lazy'}
-            decoding={i === 0 ? 'sync' : 'async'} />
+            loading={i === 0 ? "eager" : "lazy"}
+            decoding={i === 0 ? "sync" : "async"} />
         {:else}
           <p>QR image missing for {key.id}</p>
         {/if}

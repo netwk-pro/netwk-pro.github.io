@@ -3,7 +3,6 @@
   "editor.defaultFoldingRangeProvider": "esbenp.prettier-vscode",
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "[markdown]": {
-    "editor.defaultFoldingRangeProvider": "esbenp.prettier-vscode",
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[svelte]": {
@@ -17,10 +16,10 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   // ESLint configuration
-  "eslint.workingDirectories": ["D:\\Netwk-Pro\\git\\netwk-pro.github.io"],
+  "eslint.workingDirectories": ["D:/Netwk-Pro/git/netwk-pro.github.io"],
   "eslint.validate": ["svelte", "javascript", "javascriptreact"],
   "eslint.lintTask.enable": true,
-  "eslint.lintTask.options": ". --ext .mjs,.js,.cjs,.svelte --config eslint.config.mjs",
+  "eslint.lintTask.options": ". --ext .mjs,.js,.cjs,.json,.jsonc,.svelte",
   "eslint.useESLintClass": true,
   "eslint.useFlatConfig": true,
   "eslint.codeActionsOnSave.mode": "problems",
@@ -34,7 +33,7 @@
     "svelte"
   ],
   // Stylelint configuration
-  "stylelint.configBasedir": "D:\\Netwk-Pro\\git\\netwk-pro.github.io",
+  "stylelint.configBasedir": "D:/Netwk-Pro/git/netwk-pro.github.io",
   "stylelint.configFile": "stylelint.config.js",
   "stylelint.validate": ["css", "postcss", "svelte"],
   // Custom CSS data for FontAwesome classes

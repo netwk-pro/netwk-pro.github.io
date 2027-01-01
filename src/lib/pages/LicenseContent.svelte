@@ -7,9 +7,9 @@ This file is part of Network Pro.
 ========================================================================== -->
 
 <script>
-  import { resolve } from '$app/paths';
-  import { ccSvg, bySvg } from '#lib';
-  import { CONSTANTS } from '#lib';
+  import { resolve } from "$app/paths";
+  import { ccSvg, bySvg } from "#lib";
+  import { CONSTANTS } from "#lib";
 
   const { COMPANY_INFO, CONTACT, PAGE, LINKS, NAV } = CONSTANTS;
 
@@ -17,8 +17,8 @@ This file is part of Network Pro.
    * URLs using the base path
    * @type {string}
    */
-  const homeLink = resolve('/');
-  const contactLink = resolve('/contact');
+  const homeLink = resolve("/");
+  const contactLink = resolve("/contact");
 
   /**
    * Icons for Creative Commons
@@ -31,28 +31,28 @@ This file is part of Network Pro.
    * URL to the internal MkDocs documentation
    * @type {string}
    */
-  const legalLink = 'https://docs.netwk.pro/legal';
+  const legalLink = "https://docs.netwk.pro/legal";
 
   /**
    * Table of Contents Links
    * @type {{ id: string, text: string }[]}
    */
   const tocLinks = [
-    { id: 'copyright', text: 'Copyright' },
-    { id: 'trademark', text: 'Trademark Ownership' },
-    { id: 'branding', text: 'Restrictions on Branding and Graphics' },
-    { id: 'lmaterial', text: 'Licensed Material Definition' },
-    { id: 'lterms', text: 'License Terms' },
-    { id: 'dlnotes', text: 'Dual Licensing Notes' },
-    { id: 'cc-by', text: 'Creative Commons License (CC BY 4.0)' },
-    { id: 'gnu-gpl', text: 'GNU General Public License (GPL)' },
-    { id: 'third-party', text: 'Third-Party Code and Licenses' },
-    { id: 'prohibited-uses', text: 'Prohibited Uses' },
-    { id: 'disclaimer', text: 'Modifications and Liability Disclaimer' },
-    { id: 'support', text: 'Support Disclaimer' },
-    { id: 'authoritative', text: 'Authoritative Version Clause' },
-    { id: 'revisions', text: 'Revisions' },
-    { id: 'contact', text: 'Contact' },
+    { id: "copyright", text: "Copyright" },
+    { id: "trademark", text: "Trademark Ownership" },
+    { id: "branding", text: "Restrictions on Branding and Graphics" },
+    { id: "lmaterial", text: "Licensed Material Definition" },
+    { id: "lterms", text: "License Terms" },
+    { id: "dlnotes", text: "Dual Licensing Notes" },
+    { id: "cc-by", text: "Creative Commons License (CC BY 4.0)" },
+    { id: "gnu-gpl", text: "GNU General Public License (GPL)" },
+    { id: "third-party", text: "Third-Party Code and Licenses" },
+    { id: "prohibited-uses", text: "Prohibited Uses" },
+    { id: "disclaimer", text: "Modifications and Liability Disclaimer" },
+    { id: "support", text: "Support Disclaimer" },
+    { id: "authoritative", text: "Authoritative Version Clause" },
+    { id: "revisions", text: "Revisions" },
+    { id: "contact", text: "Contact" },
   ];
 
   /**
@@ -60,8 +60,8 @@ This file is part of Network Pro.
    * @type {{ effectiveDate: string, classSmall: string }}
    */
   const constants = {
-    effectiveDate: 'February 1, 2026',
-    classSmall: 'small-text',
+    effectiveDate: "February 1, 2026",
+    classSmall: "small-text",
   };
 </script>
 
@@ -94,7 +94,7 @@ This file is part of Network Pro.
   <h3>Table of Contents</h3>
   <ol>
     {#each tocLinks as link}
-      <li><a href={'#' + link.id}>{link.text}</a></li>
+      <li><a href={"#" + link.id}>{link.text}</a></li>
     {/each}
   </ol>
 </nav>
@@ -104,8 +104,9 @@ This file is part of Network Pro.
 <section id="formats">
   <p>
     <sup>
-      <strong>Formats Available:</strong> &nbsp;<span class="visited"
-        >HTML</span>
+      <strong>Formats Available:</strong> &nbsp;<span class="visited">
+        HTML
+      </span>
       |
       <a href={legalLink} target={PAGE.SELF}>Docs</a>
     </sup>
@@ -117,7 +118,7 @@ This file is part of Network Pro.
   <section id={link.id}>
     <h2>{i + 1}. {link.text}</h2>
 
-    {#if link.id === 'copyright'}
+    {#if link.id === "copyright"}
       <p>
         All content—including text, software, logos, graphics, documentation,
         and other materials—provided by
@@ -134,35 +135,40 @@ This file is part of Network Pro.
         </strong>
         ({COMPANY_INFO.APP_NAME})
       </p>
-    {:else if link.id === 'trademark'}
+    {:else if link.id === "trademark"}
       <p>The following trademarks are the exclusive property of the Company:</p>
       <ul>
         <li><strong>Trade Name:</strong> {COMPANY_INFO.NAME}&trade;</li>
         <li><strong>Brand Name:</strong> {COMPANY_INFO.APP_NAME}</li>
         <li><strong>Domain Names:</strong> netwk.pro, neteng.pro, neteng.cc</li>
-        <li
-          ><strong>Logo:</strong> The shield logo displayed on our homepage</li>
-        <li
-          ><strong>Slogan:</strong> "Locking Down Networks, Unlocking Confidence&trade;"</li>
+        <li>
+          <strong>Logo:</strong> The shield logo displayed on our homepage
+        </li>
+        <li>
+          <strong>Slogan:</strong> "Locking Down Networks, Unlocking Confidence&trade;"
+        </li>
       </ul>
-      <p
-        >Unauthorized use—including use likely to cause confusion,
-        misrepresentation, or disparagement—is strictly prohibited.</p>
-    {:else if link.id === 'branding'}
       <p>
-        Licensing under CC BY 4.0 or the GNU GPL <strong
-          >expressly excludes</strong> any rights to use the Company's trademarks,
-        trade dress, logos, visual branding, or other proprietary identifiers.
+        Unauthorized use—including use likely to cause confusion,
+        misrepresentation, or disparagement—is strictly prohibited.
+      </p>
+    {:else if link.id === "branding"}
+      <p>
+        Licensing under CC BY 4.0 or the GNU GPL <strong>
+          expressly excludes
+        </strong> any rights to use the Company's trademarks, trade dress, logos,
+        visual branding, or other proprietary identifiers.
       </p>
       <p>
-        <strong
-          >Such elements are not part of the Licensed Material and remain the
-          exclusive property of the Company.</strong>
+        <strong>
+          Such elements are not part of the Licensed Material and remain the
+          exclusive property of the Company.
+        </strong>
         Any use of these elements—including within derivative works or promotional
         content—requires the Company's
         <strong>prior written consent</strong>.
       </p>
-    {:else if link.id === 'lmaterial'}
+    {:else if link.id === "lmaterial"}
       <p>
         "Licensed Material" refers solely to the publicly available code and
         documentation distributed through the Company's open repositories and
@@ -175,19 +181,21 @@ This file is part of Network Pro.
         the terms of the open-source or content licenses described in this
         document.
       </p>
-    {:else if link.id === 'lterms'}
+    {:else if link.id === "lterms"}
       <p>This work is dual-licensed under:</p>
       <ul>
         <li>
-          <a href="#cc-by"
-            >Creative Commons Attribution 4.0 International (CC BY 4.0)</a>
+          <a href="#cc-by">
+            Creative Commons Attribution 4.0 International (CC BY 4.0)
+          </a>
         </li>
         <li>
-          <a href="#gnu-gpl"
-            >GNU General Public License v3.0 or later (GNU GPL)</a>
+          <a href="#gnu-gpl">
+            GNU General Public License v3.0 or later (GNU GPL)
+          </a>
         </li>
       </ul>
-    {:else if link.id === 'dlnotes'}
+    {:else if link.id === "dlnotes"}
       <ul>
         <li>
           You may choose to use the work under either license, or both where
@@ -212,22 +220,26 @@ This file is part of Network Pro.
           </a>
         </li>
       </ul>
-    {:else if link.id === 'cc-by'}
+    {:else if link.id === "cc-by"}
       <p class={constants.classSmall}>
         View / Download:
         <a href="/bin/license/CC-BY-4.0.html" target={PAGE.BLANK}>HTML</a>
         |
-        <a href="/bin/license/CC-BY-4.0.md" download target={PAGE.BLANK}
-          >Markdown</a>
+        <a href="/bin/license/CC-BY-4.0.md" download target={PAGE.BLANK}>
+          Markdown
+        </a>
         |
-        <a href="/bin/license/CC-BY-4.0.txt" download target={PAGE.BLANK}
-          >Text</a>
+        <a href="/bin/license/CC-BY-4.0.txt" download target={PAGE.BLANK}>
+          Text
+        </a>
         |
-        <a href="/bin/license/CC-BY-4.0-rdfa.xml" download target={PAGE.BLANK}
-          >RDFa</a>
+        <a href="/bin/license/CC-BY-4.0-rdfa.xml" download target={PAGE.BLANK}>
+          RDFa
+        </a>
         |
-        <a href="/bin/license/CC-BY-4.0.xml" download target={PAGE.BLANK}
-          >XMP</a>
+        <a href="/bin/license/CC-BY-4.0.xml" download target={PAGE.BLANK}>
+          XMP
+        </a>
       </p>
 
       <p>
@@ -294,18 +306,20 @@ This file is part of Network Pro.
           </a>
         </p>
       </code>
-    {:else if link.id === 'gnu-gpl'}
+    {:else if link.id === "gnu-gpl"}
       <p class={constants.classSmall}>
         View / Download:
         <a href="/bin/license/COPYING.html" target={PAGE.BLANK}>HTML</a>
         |
-        <a href="/bin/license/COPYING.md" download target={PAGE.BLANK}
-          >Markdown</a>
+        <a href="/bin/license/COPYING.md" download target={PAGE.BLANK}>
+          Markdown
+        </a>
         |
         <a href="/bin/license/COPYING.txt" download target={PAGE.BLANK}>Text</a>
         |
-        <a href="/bin/license/COPYING-rdfa.xml" download target={PAGE.BLANK}
-          >RDFa</a>
+        <a href="/bin/license/COPYING-rdfa.xml" download target={PAGE.BLANK}>
+          RDFa
+        </a>
         |
         <a href="/bin/license/COPYING.odt" download target={PAGE.BLANK}>ODT</a>
       </p>
@@ -315,9 +329,9 @@ This file is part of Network Pro.
         it under the terms of the
         <strong>GNU General Public License</strong> (GNU GPL) as published by
         the
-        <a rel={PAGE.REL} href="https://fsf.org" target={PAGE.BLANK}
-          >Free Software Foundation</a
-        >, either version 3 of the License, or (at your option) any later
+        <a rel={PAGE.REL} href="https://fsf.org" target={PAGE.BLANK}>
+          Free Software Foundation
+        </a>, either version 3 of the License, or (at your option) any later
         version.
       </p>
 
@@ -326,8 +340,9 @@ This file is part of Network Pro.
         with this material. If not, see &lt;<a
           rel={PAGE.REL}
           href="https://www.gnu.org/licenses"
-          target={PAGE.BLANK}>https://www.gnu.org/licenses/</a
-        >&gt;.
+          target={PAGE.BLANK}>
+          https://www.gnu.org/licenses/
+        </a>&gt;.
       </p>
 
       <code class="block">
@@ -351,7 +366,7 @@ This file is part of Network Pro.
           </a>
         </p>
       </code>
-    {:else if link.id === 'third-party'}
+    {:else if link.id === "third-party"}
       <p>
         Some components of the Licensed Material may include or interface with
         third-party libraries, frameworks, or assets.
@@ -374,7 +389,7 @@ This file is part of Network Pro.
         comply with all applicable third-party licenses before use, modification,
         or distribution.
       </p>
-    {:else if link.id === 'prohibited-uses'}
+    {:else if link.id === "prohibited-uses"}
       <p>
         <strong>
           The following activities are strictly prohibited and may constitute
@@ -401,7 +416,7 @@ This file is part of Network Pro.
           derivative works or redistributed content
         </li>
       </ul>
-    {:else if link.id === 'disclaimer'}
+    {:else if link.id === "disclaimer"}
       <p>
         Modifications, redistribution, or any use of the Licensed Material are
         performed entirely at your own risk.
@@ -427,14 +442,14 @@ This file is part of Network Pro.
         —including, without limitation, any claims or disputes brought by third parties,
         whether in contract, tort, or otherwise.
       </p>
-    {:else if link.id === 'support'}
+    {:else if link.id === "support"}
       <p>
         All support provided—whether through email, GitHub, community forums, or
-        other channels—is offered “as-is” and <strong
-          >does not constitute any warranty, express or implied</strong
-        >. The Company, its affiliates, owners, operators, and contributors make
-        no guarantees regarding response time, resolution, availability, or
-        fitness for any particular purpose.
+        other channels—is offered “as-is” and <strong>
+          does not constitute any warranty, express or implied
+        </strong>. The Company, its affiliates, owners, operators, and
+        contributors make no guarantees regarding response time, resolution,
+        availability, or fitness for any particular purpose.
       </p>
 
       <p>
@@ -445,14 +460,16 @@ This file is part of Network Pro.
         Company and may be modified, reduced, or discontinued at any time
         without notice.
       </p>
-    {:else if link.id === 'authoritative'}
+    {:else if link.id === "authoritative"}
       <p>
         In the event of any discrepancy between different versions, formats, or
         distributions of any legal document issued by the Company—including but
         not limited to license terms, policies, notices, or agreements—the
         version published on the Company's primary website at <a
           rel={PAGE.REL}
-          href={homeLink}>{LINKS.HOME}</a>
+          href={homeLink}>
+          {LINKS.HOME}
+        </a>
         shall be deemed the official and controlling version.
       </p>
 
@@ -462,13 +479,13 @@ This file is part of Network Pro.
         of the Company's materials, services, or Licensed Material constitutes
         acceptance of the most current version then in effect.
       </p>
-    {:else if link.id === 'revisions'}
+    {:else if link.id === "revisions"}
       <p>
         This legal page may be updated to comply with legal or operational
         changes. The current effective date is listed at the top of this
         document.
       </p>
-    {:else if link.id === 'contact'}
+    {:else if link.id === "contact"}
       <p>
         The Company can be contacted via our
         <a href={contactLink} target={PAGE.BLANK}>Contact Form</a>

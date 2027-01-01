@@ -24,10 +24,10 @@ export function GET(_event) {
   return new Response(null, {
     status: 204,
     headers: {
-      'X-Env': process.env.NODE_ENV ?? 'undefined',
-      'X-Mode': process.env.ENV_MODE ?? 'unset',
-      'X-Public-Mode': process.env.PUBLIC_ENV_MODE ?? 'unset',
-      'X-Check': 'audit-path-active',
+      "X-Env": process.env.NODE_ENV ?? "undefined",
+      "X-Mode": process.env.ENV_MODE ?? "unset",
+      "X-Public-Mode": process.env.PUBLIC_ENV_MODE ?? "unset",
+      "X-Check": "audit-path-active",
     },
   });
 }

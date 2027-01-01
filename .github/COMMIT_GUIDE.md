@@ -8,7 +8,9 @@ This file is part of Network Pro.
 
 # Commit Message Guide
 
-To maintain clarity and consistency, use one of the following commit types when writing messages. Keep them short and focused — the `CHANGELOG.md` remains the source of truth for full details.
+To maintain clarity and consistency, use one of the following commit types when
+writing messages. Keep them short and focused — the `CHANGELOG.md` remains the
+source of truth for full details.
 
 ## Commit Types
 

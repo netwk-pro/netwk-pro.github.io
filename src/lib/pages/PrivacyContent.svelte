@@ -7,64 +7,64 @@ This file is part of Network Pro.
 ========================================================================== -->
 
 <script>
-  import { resolve } from '$app/paths';
-  import { onMount } from 'svelte';
+  import { resolve } from "$app/paths";
+  import { onMount } from "svelte";
   import {
     trackingPreferences,
     setOptIn,
     setOptOut,
     clearPrefs,
-  } from '#lib/stores/trackingPreferences.js';
-  import { CONSTANTS } from '#lib';
+  } from "#lib/stores/trackingPreferences.js";
+  import { CONSTANTS } from "#lib";
 
   const { COMPANY_INFO, CONTACT, PAGE, NAV } = CONSTANTS;
 
   /** @type {string} */
-  const prightsLink = resolve('/privacy-rights');
+  const prightsLink = resolve("/privacy-rights");
 
   /** @type {string} */
-  const contactLink = resolve('/contact');
+  const contactLink = resolve("/contact");
 
   /** @type {string} */
-  const pdashLink = resolve('/privacy-dashboard');
+  const pdashLink = resolve("/privacy-dashboard");
 
   /** @type {string} */
-  const topLink = resolve('/privacy#top');
+  const topLink = resolve("/privacy#top");
 
   /** @type {string} */
-  const privacyLink = 'https://docs.netwk.pro/privacy';
+  const privacyLink = "https://docs.netwk.pro/privacy";
 
   /** @type {string} */
-  const gpcLink = 'https://globalprivacycontrol.org/';
+  const gpcLink = "https://globalprivacycontrol.org/";
 
   /** @type {string} */
-  const matomoLink = 'https://matomo.org/';
+  const matomoLink = "https://matomo.org/";
 
   /**
    * Table of Contents sections and their headings.
    * @type {{ id: string, text: string }[]}
    */
   const tocLinks = [
-    { id: 'intro', text: 'Introduction' },
-    { id: 'collect', text: 'Information We Collect' },
-    { id: 'tracking', text: 'Web Analytics and Tracking' },
-    { id: 'hcaptcha', text: 'Security & Anti-Abuse Measures (hCaptcha)' },
-    { id: 'payment', text: 'Payment Information' },
-    { id: 'use', text: 'Use of Information' },
-    { id: 'legal', text: 'Legal Requests and Data Disclosure' },
-    { id: 'security', text: 'Data Security' },
-    { id: 'rights', text: 'User Rights' },
-    { id: 'third-party', text: 'Third-Party Links' },
-    { id: 'disclaimers', text: 'Disclaimers and Limitations' },
-    { id: 'changes', text: 'Policy Changes' },
-    { id: 'contact', text: 'Contact' },
+    { id: "intro", text: "Introduction" },
+    { id: "collect", text: "Information We Collect" },
+    { id: "tracking", text: "Web Analytics and Tracking" },
+    { id: "hcaptcha", text: "Security & Anti-Abuse Measures (hCaptcha)" },
+    { id: "payment", text: "Payment Information" },
+    { id: "use", text: "Use of Information" },
+    { id: "legal", text: "Legal Requests and Data Disclosure" },
+    { id: "security", text: "Data Security" },
+    { id: "rights", text: "User Rights" },
+    { id: "third-party", text: "Third-Party Links" },
+    { id: "disclaimers", text: "Disclaimers and Limitations" },
+    { id: "changes", text: "Policy Changes" },
+    { id: "contact", text: "Contact" },
   ];
 
   /** @type {string} */
-  const effectiveDate = 'August 2, 2026';
+  const effectiveDate = "August 2, 2026";
 
   /** @type {string} */
-  const classSmall = 'small-text';
+  const classSmall = "small-text";
 
   /** @type {boolean} */
   let optedOut = $derived($trackingPreferences.optedOut);
@@ -81,10 +81,10 @@ This file is part of Network Pro.
    */
   function toggleTracking(value) {
     if (value) {
-      console.log('[Tracking] User opted out');
+      console.log("[Tracking] User opted out");
       setOptOut();
     } else {
-      console.log('[Tracking] User cleared opt-out');
+      console.log("[Tracking] User cleared opt-out");
       clearPrefs();
     }
   }
@@ -95,16 +95,16 @@ This file is part of Network Pro.
    */
   function toggleOptIn(value) {
     if (value) {
-      console.log('[Tracking] User opted in');
+      console.log("[Tracking] User opted in");
       setOptIn();
     } else {
-      console.log('[Tracking] User cleared opt-in');
+      console.log("[Tracking] User cleared opt-in");
       clearPrefs();
     }
   }
 
   onMount(() => {
-    console.log('[Tracking] Store initialized:', $trackingPreferences.status);
+    console.log("[Tracking] Store initialized:", $trackingPreferences.status);
   });
 </script>
 
@@ -147,8 +147,9 @@ This file is part of Network Pro.
 <section id="formats">
   <p>
     <sup>
-      <strong>Formats Available:</strong> &nbsp;<span class="visited"
-        >HTML</span>
+      <strong>Formats Available:</strong> &nbsp;<span class="visited">
+        HTML
+      </span>
       |
       <a href={privacyLink} target={PAGE.SELF}>Docs</a>
     </sup>
@@ -161,7 +162,7 @@ This file is part of Network Pro.
     <h2>{i + 1}. {link.text}</h2>
 
     <!-- Dynamic Content for Each Section -->
-    {#if link.id === 'intro'}
+    {#if link.id === "intro"}
       <p>
         {COMPANY_INFO.NAME} ("Company," "we," "us," or "our") is committed to protecting
         the privacy of clients and website visitors. This Privacy Policy outlines
@@ -177,7 +178,7 @@ This file is part of Network Pro.
           </a>
         </strong> §§ 18-551, 18-552.
       </p>
-    {:else if link.id === 'collect'}
+    {:else if link.id === "collect"}
       <ul>
         <li>
           <strong>Personal Identifiers</strong> (e.g., name, email, phone number)
@@ -193,16 +194,17 @@ This file is part of Network Pro.
           <strong>Client-Submitted Content</strong> related to our services
         </li>
       </ul>
-    {:else if link.id === 'tracking'}
+    {:else if link.id === "tracking"}
       <p>
         Website analytics are collected through <a
           rel={PAGE.REL}
           href={matomoLink}
-          target={PAGE.BLANK}>Matomo</a
-        >, which runs on our own infrastructure, only when permitted by your
+          target={PAGE.BLANK}>
+          Matomo
+        </a>, which runs on our own infrastructure, only when permitted by your
         tracking preferences and browser privacy signals.
       </p>
-      <p> When analytics are enabled, they may include: </p>
+      <p>When analytics are enabled, they may include:</p>
       <ul>
         <li>Pages visited and navigation behavior</li>
         <li>Device type, browser version, and operating system</li>
@@ -213,33 +215,35 @@ This file is part of Network Pro.
         <li>General geolocation (approximate, based on IP address)</li>
       </ul>
       <p>
-        We configure analytics preferences to prioritize user privacy. <strong
-          >When your browser sends a "Do Not Track" (DNT) or <a
+        We configure analytics preferences to prioritize user privacy. <strong>
+          When your browser sends a "Do Not Track" (DNT) or <a
             rel={PAGE.REL}
             href={gpcLink}
-            target={PAGE.BLANK}>"Global Privacy Control" (GPC/Sec-GPC)</a> signal,
-          we honor that preference by default.</strong> If you make a manual tracking
-        choice on this site, that choice is stored in a browser cookie and takes precedence
-        over the browser signal.
+            target={PAGE.BLANK}>
+            "Global Privacy Control" (GPC/Sec-GPC)
+          </a> signal, we honor that preference by default.
+        </strong> If you make a manual tracking choice on this site, that choice is
+        stored in a browser cookie and takes precedence over the browser signal.
       </p>
       <p>
         You can view your current tracking status below, along with manual
-        opt-out and opt-in settings. <strong
-          >If you opt out, analytics tracking remains disabled; if you opt in,
-          analytics tracking is enabled.</strong> Your selection will persist until
-        manually updated.
+        opt-out and opt-in settings. <strong>
+          If you opt out, analytics tracking remains disabled; if you opt in,
+          analytics tracking is enabled.
+        </strong> Your selection will persist until manually updated.
       </p>
       <p class="emphasis">
         For convenient access, you can manage these settings through our <a
-          href={pdashLink}>Privacy Dashboard</a
-        >.
+          href={pdashLink}>
+          Privacy Dashboard
+        </a>.
       </p>
 
       <div class="spacer"></div>
 
       <h3>Tracking Preferences</h3>
 
-      {#if trackingStatus && trackingStatus !== '⏳ Checking tracking preferences...'}
+      {#if trackingStatus && trackingStatus !== "⏳ Checking tracking preferences..."}
         <p id="tracking-status" aria-live="polite">
           <strong>Tracking Status:</strong>
           {trackingStatus}
@@ -295,7 +299,7 @@ This file is part of Network Pro.
         In addition to analytics tools, we also use security measures to protect
         our site from spam and abuse.
       </p>
-    {:else if link.id === 'hcaptcha'}
+    {:else if link.id === "hcaptcha"}
       <p>
         We use the hCaptcha security service on certain forms and interactive
         features to protect our website from spam and automated abuse. When
@@ -308,25 +312,28 @@ This file is part of Network Pro.
         hCaptcha, and is processed in accordance with their <a
           rel={PAGE.REL}
           href="https://www.hcaptcha.com/privacy"
-          target={PAGE.BLANK}>Privacy Policy</a>
+          target={PAGE.BLANK}>
+          Privacy Policy
+        </a>
         and
         <a
           rel={PAGE.REL}
           href="https://www.hcaptcha.com/terms"
-          target={PAGE.BLANK}>Terms of Service</a
-        >.
+          target={PAGE.BLANK}>
+          Terms of Service
+        </a>.
       </p>
       <p>
         The use of hCaptcha is necessary to maintain the security, integrity,
         and availability of our services.
       </p>
-    {:else if link.id === 'payment'}
+    {:else if link.id === "payment"}
       <p>
         When processing payments, we may collect credit card details and billing
         contact information. All credit card data is encrypted via TLS and
         shared only with PCI-compliant processors.
       </p>
-    {:else if link.id === 'use'}
+    {:else if link.id === "use"}
       <p>Information is used to:</p>
       <ul>
         <li><strong>Provide and improve services</strong></li>
@@ -334,7 +341,7 @@ This file is part of Network Pro.
         <li><strong>Conduct analytics and enhance user experience</strong></li>
         <li><strong>Ensure legal and regulatory compliance</strong></li>
       </ul>
-    {:else if link.id === 'legal'}
+    {:else if link.id === "legal"}
       <p>
         We do not sell personal or business information. We disclose such data
         only when required by law, and under limited, clearly defined
@@ -378,7 +385,7 @@ This file is part of Network Pro.
         situations, we do not share, sell, or otherwise provide access to user
         information.
       </p>
-    {:else if link.id === 'security'}
+    {:else if link.id === "security"}
       <p>
         We implement industry-standard security measures to protect your data.
         However, no method of transmission over the internet or electronic
@@ -387,13 +394,14 @@ This file is part of Network Pro.
         affected individuals in the event of a data breach involving personal
         information.
       </p>
-    {:else if link.id === 'rights'}
+    {:else if link.id === "rights"}
       <h3>Your Rights and Choices</h3>
 
-      <p
-        ><em
-          >We do not sell your personal information under any circumstances.</em
-        ></p>
+      <p>
+        <em>
+          We do not sell your personal information under any circumstances.
+        </em>
+      </p>
       <p>
         However, under applicable state, federal, and international privacy
         laws, you may have the right to:
@@ -405,8 +413,9 @@ This file is part of Network Pro.
           to legal and contractual limitations;
         </li>
         <li>
-          <strong
-            >Restrict or object to the processing of your personal data</strong>
+          <strong>
+            Restrict or object to the processing of your personal data
+          </strong>
           in certain circumstances, as permitted by law;
         </li>
         <li><strong>Opt out</strong> of direct marketing communications.</li>
@@ -417,48 +426,54 @@ This file is part of Network Pro.
         California and the European Union under laws such as the <a
           rel={PAGE.REL}
           href="https://oag.ca.gov/privacy/ccpa"
-          target={PAGE.BLANK}>California Consumer Privacy Act (CCPA)</a
-        >, the California Privacy Rights Act (CPRA), and the
+          target={PAGE.BLANK}>
+          California Consumer Privacy Act (CCPA)
+        </a>, the California Privacy Rights Act (CPRA), and the
         <a
           rel={PAGE.REL}
           href="https://gdpr.eu/what-is-gdpr/"
-          target={PAGE.BLANK}>EU General Data Protection Regulation (GDPR)</a
-        >, we voluntarily extend these rights to all users, regardless of
+          target={PAGE.BLANK}>
+          EU General Data Protection Regulation (GDPR)
+        </a>, we voluntarily extend these rights to all users, regardless of
         residency.
       </p>
       <p>
         To exercise any of these rights, you may submit a request through our <a
           href={prightsLink}
-          target={PAGE.BLANK}>Privacy Rights Request Form</a
-        >. Alternatively, you can email us at
-        <strong
-          ><a href={`mailto:${CONTACT.PRIVACY_LINK}`} target={PAGE.BLANK}
-            >{CONTACT.PRIVACY_LINK}</a
-          ></strong>
+          target={PAGE.BLANK}>
+          Privacy Rights Request Form
+        </a>. Alternatively, you can email us at
+        <strong>
+          <a href={`mailto:${CONTACT.PRIVACY_LINK}`} target={PAGE.BLANK}>
+            {CONTACT.PRIVACY_LINK}
+          </a>
+        </strong>
         with the subject line: "<strong>Privacy Rights Preferences</strong>".
       </p>
-    {:else if link.id === 'third-party'}
+    {:else if link.id === "third-party"}
       <p>
         Our site may contain links to third-party sites. We are not responsible
         for their privacy practices.
       </p>
-    {:else if link.id === 'disclaimers'}
+    {:else if link.id === "disclaimers"}
       <p>
         {COMPANY_INFO.NAME} offers informational content as a public service. No warranties
         are made regarding the accuracy or completeness of such content. Consulting
         services are governed by separate contracts. We disclaim liability for third-party
         services integrated or referenced.
       </p>
-    {:else if link.id === 'changes'}
+    {:else if link.id === "changes"}
       <p>
         We may update this policy periodically. Changes are effective upon
         posting.
       </p>
-    {:else if link.id === 'contact'}
+    {:else if link.id === "contact"}
       <p>
         For questions, please utilize our <a
           href={contactLink}
-          target={PAGE.BLANK}>Contact Form</a> or contact us directly:
+          target={PAGE.BLANK}>
+          Contact Form
+        </a> or contact us directly:
       </p>
       <p>
         <strong>{COMPANY_INFO.NAME}</strong><br />

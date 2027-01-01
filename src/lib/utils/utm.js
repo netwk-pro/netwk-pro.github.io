@@ -14,8 +14,8 @@ This file is part of Network Pro.
  * @updated 2025-10-10
  */
 
-import { browser } from '$app/env';
-import { page } from '$app/state';
+import { browser } from "$app/env";
+import { page } from "$app/state";
 
 /**
  * @param {string} url - The target URL to append UTM parameters to
@@ -26,22 +26,22 @@ export function appendUTM(url) {
 
   const pathname = page.url.pathname;
 
-  let campaign = 'internal'; // default fallback
+  let campaign = "internal"; // default fallback
 
-  if (pathname.startsWith('/contact')) campaign = 'contact';
-  else if (pathname.startsWith('/links')) campaign = 'links';
-  else if (pathname.startsWith('/posts')) campaign = 'posts';
-  else if (pathname.startsWith('/privacy-rights')) campaign = 'prights';
-  else if (pathname.startsWith('/consultation')) campaign = 'consult';
+  if (pathname.startsWith("/contact")) campaign = "contact";
+  else if (pathname.startsWith("/links")) campaign = "links";
+  else if (pathname.startsWith("/posts")) campaign = "posts";
+  else if (pathname.startsWith("/privacy-rights")) campaign = "prights";
+  else if (pathname.startsWith("/consultation")) campaign = "consult";
   // add more if needed
 
   const utmParams = new URLSearchParams({
-    utm_source: 'netwk.pro',
-    utm_medium: 'redirect',
+    utm_source: "netwk.pro",
+    utm_medium: "redirect",
     utm_campaign: campaign,
   });
 
-  const separator = url.includes('?') ? '&' : '?';
+  const separator = url.includes("?") ? "&" : "?";
   return `${url}${separator}${utmParams.toString()}`;
 }
 

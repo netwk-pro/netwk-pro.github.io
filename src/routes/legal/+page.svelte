@@ -12,8 +12,8 @@ This file is part of Network Pro.
     FullWidthSection,
     LegalNav,
     SocialMedia,
-  } from '#lib/components/index.js';
-  import { LicenseContent } from '#lib/pages/index.js';
+  } from "#lib/components/index.js";
+  import { LicenseContent } from "#lib/pages/index.js";
 </script>
 
 <section id="license">

@@ -16,6 +16,6 @@ This file is part of Network Pro.
  * @updated 2025-10-05
  */
 
-export { default as Footer } from './Footer.svelte';
-export { default as HeaderDefault } from './HeaderDefault.svelte';
-export { default as HeaderHome } from './HeaderHome.svelte';
+export { default as Footer } from "./Footer.svelte";
+export { default as HeaderDefault } from "./HeaderDefault.svelte";
+export { default as HeaderHome } from "./HeaderHome.svelte";

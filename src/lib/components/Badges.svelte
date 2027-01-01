@@ -7,12 +7,12 @@ This file is part of Network Pro.
 ========================================================================== -->
 
 <script>
-  import { resolve } from '$app/paths';
+  import { resolve } from "$app/paths";
   // Import badges for licenses
-  import { ccBadge, gplBadge } from '#lib';
+  import { ccBadge, gplBadge } from "#lib";
 
-  const ccbyLink = resolve('/legal#cc-by');
-  const gplLink = resolve('/legal#gnu-gpl');
+  const ccbyLink = resolve("/legal#cc-by");
+  const gplLink = resolve("/legal#gnu-gpl");
 
   /**
    * Badge link object.
@@ -31,14 +31,14 @@ This file is part of Network Pro.
     {
       href: ccbyLink,
       src: ccBadge,
-      alt: 'Creative Commons BY',
-      class: 'badge badge--cc',
+      alt: "Creative Commons BY",
+      class: "badge badge--cc",
     },
     {
       href: gplLink,
       src: gplBadge,
-      alt: 'GPL 3.0 or Later',
-      class: 'badge badge--gpl',
+      alt: "GPL 3.0 or Later",
+      class: "badge badge--gpl",
     },
   ];
 </script>

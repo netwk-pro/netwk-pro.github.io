@@ -14,15 +14,15 @@ This file is part of Network Pro.
 -->
 
 <script>
-  import { resolve } from '$app/paths';
+  import { resolve } from "$app/paths";
 
   /** @type {string} */
-  const trackingLink = resolve('/privacy-dashboard#tracking');
+  const trackingLink = resolve("/privacy-dashboard#tracking");
 </script>
 
 <aside class="tracking-reminder" aria-label="Tracking preference reminder">
   It's time to review your analytics tracking preference.
-  <a class="tracking-reminder__link" href={trackingLink}
-    >Review or confirm it in the Privacy Dashboard</a
-  >.
+  <a class="tracking-reminder__link" href={trackingLink}>
+    Review or confirm it in the Privacy Dashboard
+  </a>.
 </aside>

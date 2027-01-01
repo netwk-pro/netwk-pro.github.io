@@ -14,12 +14,12 @@ This file is part of Network Pro.
  * @updated 2025-09-17
  */
 
-import { describe, expect, it } from 'vitest';
-import { load } from '../../src/routes/+layout.js';
+import { describe, expect, it } from "vitest";
+import { load } from "../../src/routes/+layout.js";
 
 const routes = [
   {
-    path: '/',
+    path: "/",
     title: /Security, Networking, Privacy/,
     description: /Locking Down Networks/,
   },
@@ -27,7 +27,7 @@ const routes = [
   // { path: '/about', title: /About/, description: /Network Pro/ }
 ];
 
-describe('Meta checks', () => {
+describe("Meta checks", () => {
   for (const route of routes) {
     it(`should return correct meta for ${route.path}`, () => {
       const mockUrl = new URL(`http://localhost${route.path}`);

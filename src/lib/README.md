@@ -8,15 +8,15 @@ This file is part of Network Pro.
 
 # `/src/lib` Overview
 
-This directory contains all reusable **modules**, **assets**, and **constants** used across the app.
-It acts as the project’s _internal library_.
+This directory contains all reusable **modules**, **assets**, and **constants**
+used across the app. It acts as the project’s _internal library_.
 
 ---
 
 ## 📦 Importing from `#lib`
 
-SvelteKit 3 no longer generates the `$lib` alias. This project declares a
-`#lib` [package subpath import](https://nodejs.org/api/packages.html#subpath-imports)
+SvelteKit 3 no longer generates the `$lib` alias. This project declares a `#lib`
+[package subpath import](https://nodejs.org/api/packages.html#subpath-imports)
 in `package.json`, which Vite, Vitest, TypeScript, and Node resolve natively:
 
 ```json
@@ -26,18 +26,18 @@ in `package.json`, which Vite, Vitest, TypeScript, and Node resolve natively:
 }
 ```
 
-Import the main export hub with `#lib`, or a specific module with its
-**explicit file extension**:
+Import the main export hub with `#lib`, or a specific module with its **explicit
+file extension**:
 
 ```js
-import { something } from '#lib';
-import { detectEnvironment } from '#lib/utils/env.js';
-import { Footer } from '#lib/components/layout/index.js';
+import { something } from "#lib";
+import { detectEnvironment } from "#lib/utils/env.js";
+import { Footer } from "#lib/components/layout/index.js";
 ```
 
-> 💡 You don’t need relative paths like `../../../lib/...`. Subpath imports
-> do not add extensions or resolve directories, so always include `.js`,
-> `.svelte`, or `/index.js`.
+> 💡 You don’t need relative paths like `../../../lib/...`. Subpath imports do
+> not add extensions or resolve directories, so always include `.js`, `.svelte`,
+> or `/index.js`.
 >
 > Vite's `import.meta.glob()` cannot use `#lib`; use a path relative to the
 > importing file instead (see `images.js`).
@@ -59,19 +59,20 @@ src/lib/
 
 ## 🖼️ Image Imports
 
-All image assets are re-exported via `images.js` and then made available in `src/lib/index.js`.
+All image assets are re-exported via `images.js` and then made available in
+`src/lib/index.js`.
 
 This allows images to be imported directly from `#lib`:
 
 ```js
-import { logoPng, faviconSvg } from '#lib';
+import { logoPng, faviconSvg } from "#lib";
 ```
 
 **Example (Svelte component):**
 
 ```svelte
 <script>
-  import { logoPng } from '#lib';
+  import { logoPng } from "#lib";
 </script>
 
 <img src={logoPng} alt="Network Pro Logo" />
@@ -80,7 +81,7 @@ import { logoPng, faviconSvg } from '#lib';
 If you prefer, you can still import by full path:
 
 ```js
-import logoPng from '#lib/img/logo-web.png';
+import logoPng from "#lib/img/logo-web.png";
 ```
 
 Both are valid — the re-exports simply make imports cleaner and centralized.
@@ -89,11 +90,11 @@ Both are valid — the re-exports simply make imports cleaner and centralized.
 
 ## ⚙️ Constants and Utilities
 
-`index.js` defines and exports a `CONSTANTS` object for consistent app-wide values.
-These are grouped into logical categories for easy reference.
+`index.js` defines and exports a `CONSTANTS` object for consistent app-wide
+values. These are grouped into logical categories for easy reference.
 
 ```js
-import { CONSTANTS } from '#lib';
+import { CONSTANTS } from "#lib";
 
 console.log(CONSTANTS.COMPANY_INFO.APP_NAME); // "Network Pro"
 ```
@@ -154,10 +155,11 @@ extend `CONSTANTS` here and update this table for quick reference.
 Reusable components can also be exported from this directory:
 
 ```js
-import { Logo } from '#lib';
+import { Logo } from "#lib";
 ```
 
-If you add more UI components later, re-export them from `index.js` for easy access.
+If you add more UI components later, re-export them from `index.js` for easy
+access.
 
 ---
 
@@ -166,7 +168,8 @@ If you add more UI components later, re-export them from `index.js` for easy acc
 `#lib` is a package subpath import declared in `package.json`, not a relative
 path. It points directly to `src/lib/`.
 
-`export * from './images.js';` re-exports all image imports so you can reference them easily.
+`export * from './images.js';` re-exports all image imports so you can reference
+them easily.
 
 Keep asset imports centralized in `images.js` to simplify maintenance.
 
@@ -177,6 +180,11 @@ No need to modify imports when adding new images — just add them to `images.js
 Copyright &copy; 2025, 2026  
 **[Network Pro Strategies, LLC](https://netwk.pro) (Network Pro&trade;)**
 
-Network Pro&trade;, the shield logo, and the "Locking Down Networks...&trade;" slogan are [trademarks](https://netwk.pro/legal#trademark) of Network Pro Strategies, LLC.
+Network Pro&trade;, the shield logo, and the "Locking Down Networks...&trade;"
+slogan are [trademarks](https://netwk.pro/legal#trademark) of Network Pro
+Strategies, LLC.
 
-Licensed under **[CC BY 4.0](https://netwk.pro/legal#cc-by)** and the **[GNU GPL](https://netwk.pro/legal#gnu-gpl)**, as published by the [Free Software Foundation](https://www.fsf.org), either version 3 of the License, or (at your option) any later version.
+Licensed under **[CC BY 4.0](https://netwk.pro/legal#cc-by)** and the
+**[GNU GPL](https://netwk.pro/legal#gnu-gpl)**, as published by the
+[Free Software Foundation](https://www.fsf.org), either version 3 of the
+License, or (at your option) any later version.

@@ -10,6 +10,7 @@ This file is part of Network Pro.
  * @typedef {object} MetaData
  * @property {string} title - The title of the page
  * @property {string} description - The description of the page
+ * @property {boolean} [markdown] - Whether static/<route>/index.md exists
  */
 
 /**
@@ -18,48 +19,57 @@ This file is part of Network Pro.
 const meta = {
   '/': {
     title:
-      'Security, Networking, Privacy',
+      'Network Pro™ — Security, Networking, Privacy',
     description:
       'Locking Down Networks, Unlocking Confidence™',
+    markdown: true,
   },
   '/about': {
     title: 'About Us',
     description: 'About Us',
+    markdown: true,
   },
   '/privacy': {
     title: 'Privacy Policy',
     description:
       'Privacy Policy',
+    markdown: true,
   },
   '/terms-of-use': {
     title: 'Website Terms of Use',
     description:
       'Website Terms of Use',
+    markdown: true,
   },
   '/legal': {
     title: 'Legal, Copyright, and Licensing',
     description:
       'Legal, Copyright, and Licensing',
+    markdown: true,
   },
   '/terms-conditions': {
     title: 'Consulting Terms and Conditions',
     description:
       'Terms and Conditions',
+    markdown: true,
   },
   '/foss': {
     title: 'FOSS Spotlight',
     description:
       'FOSS Spotlight',
+    markdown: true,
   },
   '/privacy-dashboard': {
     title: 'Privacy Dashboard',
     description:
       'Privacy Dashboard',
+    markdown: true,
   },
   '/pgp': {
     title: 'Public PGP Keys',
     description:
       'Public encryption keys for secure communication',
+    markdown: true,
   },
   // Excludes redirect-only routes like /contact, /consultation, /privacy-rights
 };
