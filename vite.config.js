@@ -6,6 +6,7 @@ SPDX-License-Identifier: CC-BY-4.0 OR GPL-3.0-or-later
 This file is part of Network Pro.
 ========================================================================= */
 
+import { sveltelens } from "@mmdjamali/sveltelens";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -70,6 +71,8 @@ export default defineConfig(
           normalizeForWindowsContainer: true,
           uuid: "ad0db4f4-6172-4c1e-ae17-26b1bee53764",
         }),
+
+        sveltelens(),
 
         sveltekit(createSvelteKitConfig(environment)),
 

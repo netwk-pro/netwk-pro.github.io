@@ -8,6 +8,11 @@ This file is part of Network Pro.
 
 import { isProbelyScanner } from "#lib/security/probely.js";
 import { detectEnvironment } from "#lib/utils/env.js";
+import {
+  sveltelensHandle,
+  sveltelensHandleError,
+} from "@mmdjamali/sveltelens/hook";
+import { sequence } from "@sveltejs/kit/hooks";
 
 const cspReportUri = "https://csp.netwk.pro/.netlify/functions/csp-report";
 
@@ -17,7 +22,7 @@ const cspReportUri = "https://csp.netwk.pro/.netlify/functions/csp-report";
  * so SvelteKit can manage nonces/hashes.
  * @type {import('@sveltejs/kit/hooks').Handle}
  */
-export async function handle({ event, resolve }) {
+async function securityHandle({ event, resolve }) {
   // Probely scanner detection is diagnostic only. Audit mode may use this log
   // to confirm scanner traffic without changing the request handling path.
   /** @type {string} */
@@ -93,6 +98,8 @@ export async function handle({ event, resolve }) {
   return response;
 }
 
+export const handle = sequence(sveltelensHandle, securityHandle);
+
 /**
  * SvelteKit server-side error handler.
  *
@@ -114,6 +121,8 @@ export async function handle({ event, resolve }) {
  * @type {import('@sveltejs/kit/hooks').HandleServerError}
  */
 export function handleError(input) {
+  sveltelensHandleError(input);
+
   const { event } = input;
 
   switch (input.kind) {

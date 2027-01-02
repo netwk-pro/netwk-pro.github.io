@@ -8,26 +8,24 @@ This file is part of Network Pro.
 
 <script>
   /**
-   * Optional: Allows vertical centering of the section
-   * @type {boolean}
+   * @typedef {Object} Props
+   * @property {boolean} [centered] - Optional: Allows vertical centering of the section
+   * @property {string} [outerClass] - Additional classes for the outer full-width wrapper
+   * @property {string} [containerClass] - Additional classes for the inner container
+   * @property {import('svelte').Snippet} [children]
    */
-  export let centered = false;
 
-  /**
-   * Additional classes for the outer full-width wrapper
-   * @type {string}
-   */
-  export let outerClass = "";
-
-  /**
-   * Additional classes for the inner container
-   * @type {string}
-   */
-  export let containerClass = "";
+  /** @type {Props} */
+  let {
+    centered = false,
+    outerClass = "",
+    containerClass = "",
+    children,
+  } = $props();
 </script>
 
 <div class={`full-width-section ${centered ? "centered" : ""} ${outerClass}`}>
   <div class={`container ${containerClass}`}>
-    <slot></slot>
+    {@render children?.()}
   </div>
 </div>

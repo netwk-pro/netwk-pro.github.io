@@ -24,6 +24,56 @@ version increments reflecting both user-visible and operational impact.
 
 ---
 
+## [1.33.1] - 2027-01-02
+
+### Added
+
+- Added `@mmdjamali/sveltelens` `^0.1.0` as a dev dependency. It records
+  requests, logs, and errors while the dev server runs, and shows them at
+  `/__sveltelens`. It is connected through a Vite plugin in `vite.config.js` and
+  through `handle` and `handleError` in `src/hooks.server.js`. The plugin loads
+  only with the dev server. The hooks are also part of production builds, where
+  they pass requests through without recording anything.
+- Enabled the `modern-web-guidance` plugin in `.claude/settings.json`, and
+  turned on automatic updates for the Svelte and Google Chrome plugin
+  marketplaces.
+- Added `.mwgrc`, which turns off telemetry for Modern Web Guidance.
+- Added copyright headers to the `THIRD_PARTY_NOTICES.md` files in
+  `.agents/skills/` and `.claude/skills/`.
+- Added a unit test that fails if a route using `RedirectPage` does not include
+  `noindex, nofollow` in its server-rendered HTML.
+
+### Changed
+
+- Converted the remaining legacy Svelte components, including the root layout,
+  to Svelte 5 syntax (`$props`, `$state`, `$derived`, snippets, and `onclick`).
+  `npm run check` no longer reports the 17 deprecation warnings noted in
+  `v1.33.0`.
+- `CodeBlock` now takes its content as children instead of a `text` prop.
+- The `twitter:creator` meta tag is now `@ScottGLopez` (was `@NetEng_Pro`).
+  `twitter:site` is unchanged.
+- `README.md` setup steps now use `npm install` instead of `npm ci`.
+- `CLAUDE.md` and `.claude/rules/svelte.md` now refer to the Svelte plugin as
+  well as the MCP server.
+- Made minor wording, comment, and formatting corrections in `README.md`,
+  `bootstrap.local.sh`, `jsconfig.template.jsonc`, `src/app.html`, and
+  `src/lib/data/fossData.js`, and added new terms to `cspell.json`.
+- Bumped project version to `v1.33.1`.
+
+### Removed
+
+- Removed the Keep Android Open banner from the site layout, now that its
+  deadline has passed. The component and its styles are still in the repository.
+- Removed the duplicate `noindex, nofollow` robots meta tag from `RedirectPage`.
+  The redirect routes each set their own.
+- Removed the `alt` prop from `Logo`. The logo's alt text is now always the
+  company name.
+- Removed `esModuleInterop` from `jsconfig.template.jsonc`, to match
+  `jsconfig.json`.
+- Removed the unused `src/lib/components/ui/` placeholder folder.
+
+---
+
 ## [1.33.0] - 2027-01-01
 
 ### Added
@@ -4639,7 +4689,8 @@ This enables analytics filtering and CSP hardening for the audit environment.
 <!-- Link references -->
 
 [Unreleased]:
-  https://github.com/netwk-pro/netwk-pro.github.io/compare/v1.33.0...HEAD
+  https://github.com/netwk-pro/netwk-pro.github.io/compare/v1.33.1...HEAD
+[1.33.1]: https://github.com/netwk-pro/netwk-pro.github.io/releases/tag/v1.33.1
 [1.33.0]: https://github.com/netwk-pro/netwk-pro.github.io/releases/tag/v1.33.0
 [1.32.3]: https://github.com/netwk-pro/netwk-pro.github.io/releases/tag/v1.32.3
 [1.32.2]: https://github.com/netwk-pro/netwk-pro.github.io/releases/tag/v1.32.2

@@ -10,7 +10,7 @@ This file is part of Network Pro.
   import { onMount } from "svelte";
   import { fade } from "svelte/transition";
 
-  let show = false;
+  let show = $state(false);
 
   /** @type {BeforeInstallPromptEvent | null} */
   let deferredPrompt = null;
@@ -49,7 +49,7 @@ This file is part of Network Pro.
   <button
     id="pwa-install"
     class="pwa-install-button"
-    on:click={promptInstall}
+    onclick={promptInstall}
     transition:fade={{ duration: 600 }}>
     Install App
   </button>

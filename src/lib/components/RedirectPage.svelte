@@ -11,18 +11,26 @@ This file is part of Network Pro.
   import { redirectWithBrowserAwareness } from "#lib/utils/redirect.js";
   import { FullWidthSection } from "#lib/components/index.js";
 
-  export let to;
-  export let rel = ""; // Accepts optional rel value
-  export let delay = 3;
+  /**
+   * @typedef {Object} Props
+   * @property {any} to
+   * @property {string} [rel] - Accepts optional rel value
+   * @property {number} [delay]
+   */
+
+  /** @type {Props} */
+  let { to, rel = "", delay = 3 } = $props();
 
   onMount(() => {
     redirectWithBrowserAwareness(to, delay);
   });
 </script>
 
+<!-- Each route that uses this component must set its own noindex robots tag.
+     Routes render it only after mount, so a tag here would be missing from the
+     server-rendered HTML. -->
 <svelte:head>
   <title>Redirecting…</title>
-  <meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
 <!-- MAIN CONTENT -->

@@ -1,7 +1,7 @@
 {
   "name": "@networkpro/web",
   "private": false,
-  "version": "1.33.0",
+  "version": "1.33.1",
   "description": "This package powers the official web presence of Network Pro Strategies — a research- and infrastructure-focused technology initiative working across cybersecurity, digital systems, and privacy.",
   "keywords": [
     "advocacy",
@@ -110,6 +110,7 @@
     "@eslint/js": "10.0.1",
     "@eslint/json": "^2.1.2",
     "@lhci/cli": "^0.18.0",
+    "@mmdjamali/sveltelens": "^0.1.0",
     "@playwright/test": "^1.66.1",
     "@sveltejs/adapter-netlify": "^7.1.2",
     "@sveltejs/adapter-vercel": "^7.0.6",
