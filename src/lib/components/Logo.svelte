@@ -8,64 +8,36 @@ This file is part of Network Pro.
 
 <script>
   import { CONSTANTS } from "#lib";
-  // Import logo images
   import { logoPng, logoWbp } from "#lib";
 
   const { COMPANY_INFO } = CONSTANTS;
 
   /**
-   * Decoding mode for the image.
-   * @type {"sync" | "async" | "auto"}
+   * @typedef {Object} Props
+   * @property {"sync" | "async" | "auto"} [decoding] - Decoding mode for the
+   * image.
+   * @property {"eager" | "lazy"} [loading] - Loading mode for the image.
+   * @property {string} [className] - Optional extra CSS classes for the logo
+   * image.
+   * @property {string} [sloganA] - First part of the company slogan.
+   * @property {string} [sloganB] - Second part of the company slogan.
+   * @property {boolean} [showSlogan] - Enable/disable display of the slogan.
+   * @property {boolean} [showTagline] - Enable/disable display of the tagline.
+   * @property {"high" | "low" | "auto"} [fetchpriority] - Fetch priority for
+   * the logo image.
    */
-  export let decoding = "sync";
 
-  /**
-   * Loading mode for the image.
-   * @type {"eager" | "lazy"}
-   */
-  export let loading = "eager";
-
-  /**
-   * Optional extra CSS classes for the logo image.
-   * @type {string}
-   */
-  export let className = "";
-
-  /**
-   * Alt text for the logo image.
-   * @type {string}
-   */
-  export let alt = COMPANY_INFO.NAME;
-
-  /**
-   * First part of the company slogan.
-   * @type {string}
-   */
-  export let sloganA = "Locking Down Networks";
-
-  /**
-   * Second part of the company slogan.
-   * @type {string}
-   */
-  export let sloganB = "Unlocking Confidence™";
-
-  /**
-   * Enable/disable display of the slogan.
-   * @type {boolean}
-   */
-  export let showSlogan = true;
-
-  /**
-   * Enable/disable display of the tagline.
-   * @type {boolean}
-   */
-  export let showTagline = true;
-
-  /**
-   * Fetch priority for the logo image.
-   * @type {"high" | "low" | "auto"}
-   */
-  export let fetchpriority = "high";
+  /** @type {Props} */
+  let {
+    decoding = "sync",
+    loading = "eager",
+    className = "",
+    sloganA = "Locking Down Networks",
+    sloganB = "Unlocking Confidence™",
+    showSlogan = true,
+    showTagline = true,
+    fetchpriority = "high",
+  } = $props();
 </script>
 
 <!-- BEGIN LOGO AND SITE TITLE -->
@@ -76,7 +48,7 @@ This file is part of Network Pro.
     {loading}
     class={`logo${className ? ` ${className}` : ""}`}
     src={logoPng}
-    {alt}
+    alt={COMPANY_INFO.NAME}
     {fetchpriority} />
 </picture>
 

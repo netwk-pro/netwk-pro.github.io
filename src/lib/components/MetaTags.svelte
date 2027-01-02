@@ -7,15 +7,28 @@ This file is part of Network Pro.
 ========================================================================== -->
 
 <script>
-  export let title;
-  export let description;
-  export let url = "https://netwk.pro";
-  export let image = `${url}/img/banner-og-1200x630.png`;
-  export let pathname = "";
-  /** Whether the route has a Markdown version at static/<route>/index.md */
-  export let markdown = false;
-
   import { CONSTANTS } from "#lib";
+
+  /**
+   * @typedef {Object} Props
+   * @property {any} title
+   * @property {any} description
+   * @property {string} [url]
+   * @property {any} [image]
+   * @property {string} [pathname]
+   * @property {boolean} [markdown] - Whether the route has a Markdown version
+   * at static/<route>/index.md
+   */
+
+  /** @type {Props} */
+  let {
+    title,
+    description,
+    url = "https://netwk.pro",
+    image = `${url}/img/banner-og-1200x630.png`,
+    pathname = "",
+    markdown = false,
+  } = $props();
 
   const { COMPANY_INFO } = CONSTANTS;
 
@@ -24,24 +37,33 @@ This file is part of Network Pro.
   const defaultDescription = "Locking Down Networks, Unlocking Confidence™";
 
   // computed title/description with fallback
-  $: metaTitle = title
-    ? `${title}${title.includes(COMPANY_INFO.APP_NAME) ? "" : ` — ${COMPANY_INFO.APP_NAME}`}`
-    : defaultTitle;
+  let metaTitle = $derived(
+    title
+      ? `${title}${title.includes(COMPANY_INFO.APP_NAME) ? "" : ` — ${COMPANY_INFO.APP_NAME}`}`
+      : defaultTitle,
+  );
 
-  $: metaDescription = description
-    ? `${description}${description.includes(COMPANY_INFO.NAME) ? "" : ` | Security, Networking, Privacy — ${COMPANY_INFO.NAME}`}`
-    : defaultDescription;
+  let metaDescription = $derived(
+    description
+      ? `${description}${description.includes(COMPANY_INFO.NAME) ? "" : ` | Security, Networking, Privacy — ${COMPANY_INFO.NAME}`}`
+      : defaultDescription,
+  );
 
   // Compute canonical URL
-  $: canonicalUrl = pathname
-    ? `${url.replace(/\/$/, "")}${pathname.startsWith("/") ? pathname : `/${pathname}`}`
-    : url;
+  let canonicalUrl = $derived(
+    pathname
+      ? `${url.replace(/\/$/, "")}${pathname.startsWith("/") ? pathname : `/${pathname}`}`
+      : url,
+  );
 
   // Root-relative Markdown URL. "/" becomes "", giving /index.md, not //index.md
-  $: markdownUrl = markdown ? `${pathname.replace(/\/+$/, "")}/index.md` : null;
+  let markdownUrl = $derived(
+    markdown ? `${pathname.replace(/\/+$/, "")}/index.md` : null,
+  );
 
   // Static shared values
-  const twitterAct = "@NetEng_Pro";
+  const twitterSite = "@NetEng_Pro";
+  const twitterCreator = "@ScottGLopez";
 </script>
 
 <svelte:head>
@@ -62,8 +84,8 @@ This file is part of Network Pro.
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={metaTitle} />
   <meta name="twitter:description" content={metaDescription} />
-  <meta name="twitter:site" content={twitterAct} />
-  <meta name="twitter:creator" content={twitterAct} />
+  <meta name="twitter:site" content={twitterSite} />
+  <meta name="twitter:creator" content={twitterCreator} />
   <meta property="twitter:domain" content={url} />
   <meta property="twitter:url" content={url} />
   <meta name="twitter:image" content={image} />

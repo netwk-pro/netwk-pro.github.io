@@ -10,12 +10,18 @@ This file is part of Network Pro.
 
 <script>
   /// <reference path="#lib/types/fossTypes.js" />
-  /** @type {{ href: string; download: string; label: string; isFirst?: boolean }} */
-  export let obtainium;
-  export let isFirst = false;
 
   import { obtainiumPng, obtainiumWbp } from "#lib";
   import { CONSTANTS } from "#lib";
+
+  /**
+   * @typedef {Object} Props
+   * @property {{ href: string; download: string; label: string; isFirst?: boolean }} obtainium
+   * @property {boolean} [isFirst]
+   */
+
+  /** @type {Props} */
+  let { obtainium, isFirst = false } = $props();
 
   const { PAGE } = CONSTANTS;
 

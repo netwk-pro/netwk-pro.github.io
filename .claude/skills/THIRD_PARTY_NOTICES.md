@@ -1,3 +1,11 @@
+<!-- =====================================================================
+.claude/skills/THIRD_PARTY_NOTICES.md
+
+Copyright © 2025-2026 Network Pro Strategies (Network Pro™)
+SPDX-License-Identifier: CC-BY-4.0 OR GPL-3.0-or-later
+This file is part of Network Pro.
+====================================================================== -->
+
 # Third-Party Notices
 
 The agent skills in this directory are third-party works. They are redistributed

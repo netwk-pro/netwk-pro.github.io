@@ -8,7 +8,6 @@ This file is part of Network Pro.
 
 <script>
   import { resolve } from "$app/paths";
-  // Import badges for licenses
   import { ccBadge, gplBadge } from "#lib";
 
   const ccbyLink = resolve("/legal#cc-by");

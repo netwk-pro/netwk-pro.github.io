@@ -56,8 +56,8 @@ context and tool guidance.
 
 ## Svelte MCP Server
 
-Claude Code may use the Svelte MCP server for current Svelte 5 and SvelteKit
-documentation, implementation guidance, and code validation.
+Claude Code may use the Svelte plugin/MCP server for current Svelte 5 and
+SvelteKit documentation, implementation guidance, and code validation.
 
 Additionally, Skills are present in `.claude/skills` that provide instructions
 on using the Svelte MCP tools.

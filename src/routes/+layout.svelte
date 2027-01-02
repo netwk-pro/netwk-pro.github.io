@@ -6,7 +6,7 @@ SPDX-License-Identifier: CC-BY-4.0 OR GPL-3.0-or-later
 This file is part of Network Pro.
 ========================================================================== -->
 <script>
-  export let data;
+  let { data, children } = $props();
   import { afterNavigate, beforeNavigate } from "$app/navigation";
   import { onMount } from "svelte";
   import {
@@ -18,7 +18,6 @@ This file is part of Network Pro.
   import { showReminder } from "#lib/stores/posthog.js";
   import {
     ContainerSection,
-    KeepAndroidOpenBanner,
     MetaTags,
     PWAInstallButton,
     TrackingReminderBanner,
@@ -58,9 +57,12 @@ This file is part of Network Pro.
 
   // fallback values if data.meta not set. Reactive so the title and
   // description follow client-side navigation (the layout stays mounted).
-  $: metaTitle = data?.meta?.title || "Security, Networking, Privacy";
-  $: metaDescription =
-    data?.meta?.description || "Locking Down Networks, Unlocking Confidence™";
+  let metaTitle = $derived(
+    data?.meta?.title || "Security, Networking, Privacy",
+  );
+  let metaDescription = $derived(
+    data?.meta?.description || "Locking Down Networks, Unlocking Confidence™",
+  );
 </script>
 
 <!-- Injects proper <title> and <meta> tags -->
@@ -84,11 +86,7 @@ This file is part of Network Pro.
 
   <link rel="icon" href={faviconSvg} type="image/svg+xml" />
   <link rel="apple-touch-icon" href={appleTouchIcon} />
-
-  <!-- Static moved to app.html 2025-05-21 -->
 </svelte:head>
-
-<KeepAndroidOpenBanner />
 
 {#if $showReminder}
   <TrackingReminderBanner />
@@ -111,7 +109,7 @@ This file is part of Network Pro.
 <!-- END HEADER -->
 
 <main>
-  <slot />
+  {@render children?.()}
 </main>
 
 <!-- BEGIN FOOTER -->
