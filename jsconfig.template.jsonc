@@ -17,7 +17,6 @@ This file is part of Network Pro.
   "compilerOptions": {
     "allowJs": true,
     "checkJs": true,
-    "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
@@ -34,6 +33,6 @@ This file is part of Network Pro.
   "include": ["src", "config"]
 
   // Internal imports use the #lib package subpath import declared in
-  // package.json "imports" (https://svelte.dev/docs/kit/$lib), with explicit
+  // package.json "imports" (https://svelte.dev/docs/kit/), with explicit
   // file extensions, e.g. `import { x } from '#lib/utils/env.js'`.
 }

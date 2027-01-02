@@ -14,7 +14,7 @@ This file is part of Network Pro.
 &nbsp;
 
 [![Vercel](https://img.shields.io/github/deployments/netwk-pro/netwk-pro.github.io/Production?label=vercel&logo=vercel "Vercel")](https://vercel.com)
-[![NPM Version](https://img.shields.io/npm/v/%40networkpro%2Fweb?registry_uri=https%3A%2F%2Fregistry.npmjs.com&style=flat&logo=npm&logoSize=auto&color=%23CB3837 "NPM Version")](https://www.npmjs.com/package/@networkpro/web)
+[![npm Version](https://img.shields.io/npm/v/%40networkpro%2Fweb?registry_uri=https%3A%2F%2Fregistry.npmjs.com&style=flat&logo=npm&logoSize=auto&color=%23CB3837 "npm Version")](https://www.npmjs.com/package/@networkpro/web)
 [![Build and Publish to Registries](https://github.com/netwk-pro/netwk-pro.github.io/actions/workflows/build-and-publish.yml/badge.svg "Build and Publish to Registries")](https://github.com/netwk-pro/netwk-pro.github.io/actions/workflows/build-and-publish.yml)  
 [![Code Style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg?style=flat "Code Style: Prettier")](https://github.com/prettier/prettier)
 [![stylelint](https://img.shields.io/badge/stylelint-%23747474?style=flat&logo=stylelint&logoSize=auto&labelColor=%23263238 "stylelint")](https://stylelint.io/)
@@ -24,7 +24,7 @@ This file is part of Network Pro.
 
 ## 🚀 Project Overview
 
-This GitHub repository powers the official web presence of
+This repository powers the official web presence of
 **[Network Pro Strategies](https://netwk.pro/about)** — a research- and
 infrastructure-focused technology initiative working across cybersecurity,
 digital systems, and privacy. Our work spans applied research and development,
@@ -253,7 +253,7 @@ in `config/sveltekit.js`.
 git clone https://github.com/netwk-pro/netwk-pro.github.io.git
 cd netwk-pro.github.io
 cp .env.template .env
-npm ci
+npm install
 npx playwright install
 ```
 

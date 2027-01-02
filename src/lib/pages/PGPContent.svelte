@@ -16,7 +16,7 @@ This file is part of Network Pro.
    * Tracks which PGP key's fingerprint was last copied.
    * @type {string | null}
    */
-  let copiedKey = null;
+  let copiedKey = $state(null);
 
   /**
    * Copies the fingerprint of a given PGP key and shows temporary feedback.
@@ -74,11 +74,11 @@ This file is part of Network Pro.
         {/if}
         &gt;
       </h3>
-      <CodeBlock text={key.fingerprint} />
+      <CodeBlock>{key.fingerprint}</CodeBlock>
       <p>
         <button
           type="button"
-          on:click={() => handleCopy(key)}
+          onclick={() => handleCopy(key)}
           aria-label={`Copy PGP fingerprint for ${key.name}`}
           title="Copy fingerprint to clipboard">
           {copiedKey === key.email ? "Copied!" : "Copy fingerprint"}

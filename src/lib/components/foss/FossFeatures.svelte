@@ -8,10 +8,12 @@ This file is part of Network Pro.
 
 <script>
   /**
-   * Array of feature objects that describe the FOSS item
-   * @type {Array<{ emoji: string, label: string, description: string }>}
+   * @typedef {Object} Props
+   * @property {Array<{ emoji: string, label: string, description: string }>} [features] - Array of feature objects that describe the FOSS item
    */
-  export let features = [];
+
+  /** @type {Props} */
+  let { features = [] } = $props();
 </script>
 
 <!-- BEGIN FOSS FEATURES -->

@@ -12,10 +12,8 @@ This file is part of Network Pro.
 
   import ObtainiumBlock from "#lib/components/foss/ObtainiumBlock.svelte";
   import FossFeatures from "#lib/components/foss/FossFeatures.svelte";
-
   import { onMount } from "svelte";
   import { sanitizeHtml } from "#lib/utils/purify.js";
-
   import { CONSTANTS } from "#lib";
 
   const { PAGE, NAV } = CONSTANTS;
@@ -28,20 +26,21 @@ This file is part of Network Pro.
 
   // $app/tsconfig sets moduleDetection: "force", so typedefs in
   // fossTypes.js are no longer global and must be imported explicitly.
-  /** @type {import('#lib/types/fossTypes.js').FossItem} */
-  export let fossItem;
-
   /**
-   * Flag indicating if this is the first FOSS item in the list.
-   * Only the first item should use eager loading.
-   * @type {boolean}
+   * @typedef {Object} Props
+   * @property {import('#lib/types/fossTypes.js').FossItem} fossItem
+   * @property {boolean} [isFirst] - Flag indicating if this is the first FOSS
+   * item in the list. Only the first item should use eager loading.
    */
-  export let isFirst = false;
 
-  let safeHeadlineDescription = "";
-  let safeDetailsDescription = "";
+  /** @type {Props} */
+  let { fossItem, isFirst = false } = $props();
+
+  let safeHeadlineDescription = $state("");
+  let safeDetailsDescription = $state("");
+
   /** @type {string[]} */
-  let safeNotes = [];
+  let safeNotes = $state([]);
 
   // Sanitize everything on mount
   onMount(async () => {

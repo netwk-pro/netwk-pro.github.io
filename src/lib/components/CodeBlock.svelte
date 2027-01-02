@@ -7,7 +7,7 @@ This file is part of Network Pro.
 ========================================================================== -->
 
 <script>
-  export let text = "";
+  let { children } = $props();
 </script>
 
-<code class="block">{text}</code>
+<code class="block">{@render children?.()}</code>

@@ -8,13 +8,17 @@ This file is part of Network Pro.
 
 <script>
   /**
-   * Optional: Allows passing additional classes to the container.
-   * @type {string}
+   * @typedef {Object} Props
+   * @property {string} [className] - Optional: Allows passing additional
+   * classes to the container.
+   * @property {import('svelte').Snippet} [children]
    */
-  export let className = "";
+
+  /** @type {Props} */
+  let { className = "", children } = $props();
 </script>
 
 <div class={`container ${className}`}>
-  <slot></slot>
   <!-- Slot to allow child content -->
+  {@render children?.()}
 </div>

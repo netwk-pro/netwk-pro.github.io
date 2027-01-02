@@ -7,7 +7,7 @@ paths:
 
 # Svelte MCP Tools
 
-You are able to use the Svelte MCP server, where you have access to
+You are able to use the Svelte plugin/MCP server, where you have access to
 comprehensive Svelte 5 and SvelteKit 3 documentation. Here's how to use the
 available tools effectively:
 
